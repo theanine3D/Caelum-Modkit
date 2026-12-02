@@ -11,7 +11,10 @@ from caelum_modkit.expansion import export_probe
 
 def main(argv=None):
     import sys
-    from caelum_modkit import game_dir
+    from caelum_modkit import game_dir, user_data
+    # portable: settings, caches and temporary files stay in modkit_data beside tools/ (user_data.py)
+    user_data.use_private_temp()
+    user_data.adopt_old_settings()
     # -gamedir PATH (or --gamedir): Caelum's folder, for a Modkit that does not run from it (game_dir.py)
     gamedir, argv = game_dir.split_argv(list(sys.argv[1:] if argv is None else argv))
     game_dir.set_explicit(gamedir)

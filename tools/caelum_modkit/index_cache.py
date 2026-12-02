@@ -19,9 +19,9 @@ CACHE_SCHEMA = 1
 
 
 def default_directory():
-    if os.name == "nt":
-        return Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData/Local")) / "CaelumModkit/index"
-    return Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "CaelumModkit/index"
+    """modkit_data/index inside the Modkit's folder (user_data.py; its parent holds the settings files)"""
+    from .user_data import folder
+    return folder() / "index"
 
 
 def parser_fingerprint():

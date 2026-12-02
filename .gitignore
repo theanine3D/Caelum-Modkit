@@ -12,6 +12,8 @@
 /tools/caelum_modkit/Caelum Modkit.exe
 /tools/caelum_modkit/runtime.ini
 /tools/caelum_modkit/caelum-modkit
+# The Modkit's own settings, caches and temporary files (tools/caelum_modkit/user_data.py)
+/modkit_data/
 build/
 build_*/
 *.o

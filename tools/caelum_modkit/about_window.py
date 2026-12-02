@@ -7,7 +7,7 @@ from tkinter import ttk
 
 from . import VERSION
 
-GITHUB_URL = "https://www.github.com/theanine3d/caelum"
+GITHUB_URL = "https://github.com/theanine3D/Caelum-Modkit"
 CREATOR = "Theanine3D"
 DESCRIPTION = ("A mod editor for Caelum, the PC version of Phantasy Star Online Episode III: C.A.R.D. Revolution. "
                "Browse the game disc, edit its textures, models, scenes, cards, text, battle data and story, and build "
