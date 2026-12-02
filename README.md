@@ -7,6 +7,8 @@ quests and more, and builds modpacks that Caelum loads.
 This repository holds the Modkit's source code only. No game files are included: the Modkit reads everything from a
 disc image you provide (ISO, GCM, or RVZ).
 
+If you need help with the Modkit, you can ask for help on [Discord](https://discord.gg/j58wXpf2Ru).
+
 ## Requirements
 
 - Python 3.11 or newer, with Tk and Pillow (`pip install pillow`).
