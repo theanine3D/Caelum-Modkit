@@ -1,0 +1,2576 @@
+{
+"source": "PAL PsoV3.dol quest VM dispatch table 0x80453614 ({argument decoder, handler} per opcode; tools/questvm_table.json); inline argument signatures from the decoders (tools/questdis.py DECODERS); names from newserv QuestScript.cc, decoder-verified (tools/qop_join.json)",
+"signatures": {
+"0x8010a134": "",
+"0x8010a0f4": "",
+"0x8010a0ac": "b",
+"0x8010a054": "bb",
+"0x80109ffc": "bw",
+"0x80109fb4": "w",
+"0x80109f6c": "h",
+"0x80109f14": "bh",
+"0x80109eb0": "bbh",
+"0x80109e4c": "bwh",
+"0x80109ca0": "h",
+"0x80109c48": "hb",
+"0x80109ce8": "s",
+"0x80109d40": "bL",
+"0x80109dc8": "hR"
+},
+"arglist_decoder": "0x8010a0f4",
+"label_tail": [
+"0x80109dc8",
+"0x80109e4c",
+"0x80109eb0"
+],
+"label_names": [
+"arg_pusho",
+"call",
+"jmp",
+"set_mainwarp",
+"thread",
+"thread_stg"
+],
+"ops": {
+"0000": [
+"nop",
+"0x8010a134",
+"0x80109c44"
+],
+"0001": [
+"ret",
+"0x8010a134",
+"0x80109bf4"
+],
+"0002": [
+"sync",
+"0x8010a134",
+"0x80109bdc"
+],
+"0003": [
+"exit",
+"0x80109fb4",
+"0x80109be8"
+],
+"0004": [
+"thread",
+"0x80109f6c",
+"0x80109bb8"
+],
+"0005": [
+"va_start",
+"0x8010a134",
+"0x800ffae4"
+],
+"0006": [
+"va_end",
+"0x8010a134",
+"0x800ffabc"
+],
+"0007": [
+"va_call",
+"0x80109f6c",
+"0x800ffa1c"
+],
+"0008": [
+"let",
+"0x8010a054",
+"0x80109b7c"
+],
+"0009": [
+"leti",
+"0x80109ffc",
+"0x80109b6c"
+],
+"000A": [
+"letb",
+"0x8010a054",
+"0x80109b58"
+],
+"000B": [
+"letw",
+"0x80109f14",
+"0x80109b44"
+],
+"000C": [
+"leta",
+"0x8010a054",
+"0x80109b2c"
+],
+"000D": [
+"leto",
+"0x80109f14",
+"0x80109b10"
+],
+"0010": [
+"set",
+"0x8010a0ac",
+"0x80109afc"
+],
+"0011": [
+"clear",
+"0x8010a0ac",
+"0x80109ae8"
+],
+"0012": [
+"rev",
+"0x8010a0ac",
+"0x80109acc"
+],
+"0013": [
+"gset",
+"0x80109ca0",
+"0x80109aa8"
+],
+"0014": [
+"gclear",
+"0x80109ca0",
+"0x80109a84"
+],
+"0015": [
+"grev",
+"0x80109ca0",
+"0x80109a38"
+],
+"0016": [
+"glet",
+"0x80109c48",
+"0x801099f4"
+],
+"0017": [
+"gget",
+"0x80109c48",
+"0x80109998"
+],
+"0018": [
+"add",
+"0x8010a054",
+"0x80109978"
+],
+"0019": [
+"addi",
+"0x80109ffc",
+"0x80109960"
+],
+"001A": [
+"sub",
+"0x8010a054",
+"0x80109940"
+],
+"001B": [
+"subi",
+"0x80109ffc",
+"0x80109928"
+],
+"001C": [
+"mul",
+"0x8010a054",
+"0x80109908"
+],
+"001D": [
+"muli",
+"0x80109ffc",
+"0x801098f0"
+],
+"001E": [
+"div",
+"0x8010a054",
+"0x801098d0"
+],
+"001F": [
+"divi",
+"0x80109ffc",
+"0x801098b8"
+],
+"0020": [
+"and",
+"0x8010a054",
+"0x80109898"
+],
+"0021": [
+"andi",
+"0x80109ffc",
+"0x80109880"
+],
+"0022": [
+"or",
+"0x8010a054",
+"0x80109860"
+],
+"0023": [
+"ori",
+"0x80109ffc",
+"0x80109848"
+],
+"0024": [
+"xor",
+"0x8010a054",
+"0x80109828"
+],
+"0025": [
+"xori",
+"0x80109ffc",
+"0x80109810"
+],
+"0026": [
+"mod",
+"0x8010a054",
+"0x801097d4"
+],
+"0027": [
+"modi",
+"0x80109ffc",
+"0x801097b4"
+],
+"0028": [
+"jmp",
+"0x80109f6c",
+"0x801097fc"
+],
+"0029": [
+"call",
+"0x80109f6c",
+"0x80109774"
+],
+"002A": [
+"jmp_on",
+"0x80109dc8",
+"0x80109734"
+],
+"002B": [
+"jmp_off",
+"0x80109dc8",
+"0x801096e4"
+],
+"002C": [
+"jmp_eq",
+"0x80109eb0",
+"0x801096b4"
+],
+"002D": [
+"jmpi_eq",
+"0x80109e4c",
+"0x8010968c"
+],
+"002E": [
+"jmp_ne",
+"0x80109eb0",
+"0x8010965c"
+],
+"002F": [
+"jmpi_ne",
+"0x80109e4c",
+"0x80109634"
+],
+"0030": [
+"ujmp_gt",
+"0x80109eb0",
+"0x80109604"
+],
+"0031": [
+"ujmpi_gt",
+"0x80109e4c",
+"0x801095dc"
+],
+"0032": [
+"jmp_gt",
+"0x80109eb0",
+"0x801095ac"
+],
+"0033": [
+"jmpi_gt",
+"0x80109e4c",
+"0x80109584"
+],
+"0034": [
+"ujmp_lt",
+"0x80109eb0",
+"0x80109554"
+],
+"0035": [
+"ujmpi_lt",
+"0x80109e4c",
+"0x8010952c"
+],
+"0036": [
+"jmp_lt",
+"0x80109eb0",
+"0x801094fc"
+],
+"0037": [
+"jmpi_lt",
+"0x80109e4c",
+"0x801094d4"
+],
+"0038": [
+"ujmp_ge",
+"0x80109eb0",
+"0x801094a4"
+],
+"0039": [
+"ujmpi_ge",
+"0x80109e4c",
+"0x8010947c"
+],
+"003A": [
+"jmp_ge",
+"0x80109eb0",
+"0x8010944c"
+],
+"003B": [
+"jmpi_ge",
+"0x80109e4c",
+"0x80109424"
+],
+"003C": [
+"ujmp_le",
+"0x80109eb0",
+"0x801093f4"
+],
+"003D": [
+"ujmpi_le",
+"0x80109e4c",
+"0x801093cc"
+],
+"003E": [
+"jmp_le",
+"0x80109eb0",
+"0x8010939c"
+],
+"003F": [
+"jmpi_le",
+"0x80109e4c",
+"0x80109374"
+],
+"0040": [
+"switch_jmp",
+"0x80109d40",
+"0x8010932c"
+],
+"0041": [
+"switch_call",
+"0x80109d40",
+"0x801092e4"
+],
+"0042": [
+"stack_push",
+"0x8010a0ac",
+"0x801092b8"
+],
+"0043": [
+"stack_pop",
+"0x8010a0ac",
+"0x80109280"
+],
+"0044": [
+"stack_pushm",
+"0x80109ffc",
+"0x8010922c"
+],
+"0045": [
+"stack_popm",
+"0x80109ffc",
+"0x801091d8"
+],
+"0048": [
+"arg_pushr",
+"0x8010a0ac",
+"0x800ff9f0"
+],
+"0049": [
+"arg_pushl",
+"0x80109fb4",
+"0x800ff9d0"
+],
+"004A": [
+"arg_pushb",
+"0x8010a0ac",
+"0x800ff9ac"
+],
+"004B": [
+"arg_pushw",
+"0x80109f6c",
+"0x800ff988"
+],
+"004C": [
+"arg_pusha",
+"0x8010a0ac",
+"0x800ff95c"
+],
+"004D": [
+"arg_pusho",
+"0x80109f6c",
+"0x800ff930"
+],
+"004E": [
+"arg_pushs",
+"0x80109ce8",
+"0x800ff910"
+],
+"0050": [
+"message",
+"0x8010a0f4",
+"0x801090e4"
+],
+"0051": [
+"list",
+"0x8010a0f4",
+"0x80108fac"
+],
+"0052": [
+"fadein",
+"0x8010a134",
+"0x80108f80"
+],
+"0053": [
+"fadeout",
+"0x8010a134",
+"0x80108f54"
+],
+"0054": [
+"sound_effect",
+"0x8010a0f4",
+"0x80108f0c"
+],
+"0055": [
+"bgm",
+"0x8010a0f4",
+"0x80108ed4"
+],
+"005A": [
+"window_msg",
+"0x8010a0f4",
+"0x80108e68"
+],
+"005B": [
+"add_msg",
+"0x8010a0f4",
+"0x80108d2c"
+],
+"005C": [
+"message_end",
+"0x8010a134",
+"0x80108c74"
+],
+"005D": [
+"gettime",
+"0x8010a0ac",
+"0x80107364"
+],
+"005E": [
+"window_msg_end",
+"0x8010a134",
+"0x80108c2c"
+],
+"0060": [
+"npc_crt",
+"0x8010a0f4",
+"0x80108bf4"
+],
+"0061": [
+"npc_stop",
+"0x8010a0f4",
+"0x801082c0"
+],
+"0062": [
+"npc_play",
+"0x8010a0f4",
+"0x80108294"
+],
+"0063": [
+"npc_kill",
+"0x8010a0f4",
+"0x80108120"
+],
+"0064": [
+"npc_talk_off",
+"0x8010a134",
+"0x80108100"
+],
+"0065": [
+"npc_talk_on",
+"0x8010a134",
+"0x801080e0"
+],
+"0066": [
+"npc_crp",
+"0x8010a0ac",
+"0x80108404"
+],
+"0068": [
+"create_pipe",
+"0x8010a0f4",
+"0x80107624"
+],
+"0069": [
+"p_hpstat",
+"0x8010a0f4",
+"0x801078a8"
+],
+"006A": [
+"p_dead",
+"0x8010a0f4",
+"0x801077fc"
+],
+"006B": [
+"p_disablewarp",
+"0x8010a134",
+"0x801077b0"
+],
+"006C": [
+"p_enablewarp",
+"0x8010a134",
+"0x80107768"
+],
+"006D": [
+"p_move",
+"0x8010a0ac",
+"0x801079d8"
+],
+"006E": [
+"p_look",
+"0x8010a0f4",
+"0x8010801c"
+],
+"0070": [
+"p_action_disable",
+"0x8010a134",
+"0x80107534"
+],
+"0071": [
+"p_action_enable",
+"0x8010a134",
+"0x801074f4"
+],
+"0072": [
+"disable_movement1",
+"0x8010a0f4",
+"0x801080b4"
+],
+"0073": [
+"enable_movement1",
+"0x8010a0f4",
+"0x80108088"
+],
+"0074": [
+"clear_unused_flag_74",
+"0x8010a134",
+"0x80108068"
+],
+"0075": [
+"set_unused_flag_75",
+"0x8010a134",
+"0x80108048"
+],
+"0076": [
+"set_player_start_position",
+"0x8010a0f4",
+"0x80107650"
+],
+"0077": [
+"p_return_guild",
+"0x8010a134",
+"0x80106a6c"
+],
+"0078": [
+"p_talk_guild",
+"0x8010a0f4",
+"0x80106a34"
+],
+"0079": [
+"npc_talk_pl",
+"0x8010a0ac",
+"0x801068f4"
+],
+"007A": [
+"npc_talk_kill",
+"0x8010a0f4",
+"0x801068c8"
+],
+"007B": [
+"npc_crtpk",
+"0x8010a0f4",
+"0x801089a8"
+],
+"007C": [
+"npc_crppk",
+"0x8010a0ac",
+"0x80108890"
+],
+"007D": [
+"npc_crptalk",
+"0x8010a0ac",
+"0x801086d4"
+],
+"007E": [
+"p_look_at",
+"0x8010a0f4",
+"0x80107abc"
+],
+"007F": [
+"npc_crp_id",
+"0x8010a0ac",
+"0x801082ec"
+],
+"0080": [
+"cam_quake",
+"0x8010a134",
+"0x80108270"
+],
+"0081": [
+"cam_adj",
+"0x8010a134",
+"0x8010814c"
+],
+"0082": [
+"cam_zmin",
+"0x8010a134",
+"0x80108250"
+],
+"0083": [
+"cam_zmout",
+"0x8010a134",
+"0x80108230"
+],
+"0084": [
+"cam_pan",
+"0x8010a0ac",
+"0x8010816c"
+],
+"0085": [
+"nop_85",
+"0x8010a134",
+"0x8010822c"
+],
+"0086": [
+"nop_86",
+"0x8010a134",
+"0x80108228"
+],
+"0087": [
+"pos_pipe",
+"0x8010a0ac",
+"0x80107574"
+],
+"0088": [
+"if_zone_clear",
+"0x8010a054",
+"0x80107480"
+],
+"0089": [
+"chk_ene_num",
+"0x8010a0ac",
+"0x80107448"
+],
+"008A": [
+"construct_delayed_object",
+"0x8010a0ac",
+"0x801073fc"
+],
+"008B": [
+"construct_delayed_enemy",
+"0x8010a0ac",
+"0x801073b0"
+],
+"008C": [
+"at_coords_call",
+"0x8010a0ac",
+"0x8010727c"
+],
+"008D": [
+"at_coords_talk",
+"0x8010a0ac",
+"0x80107194"
+],
+"008E": [
+"npc_coords_call",
+"0x8010a0ac",
+"0x801070ac"
+],
+"008F": [
+"party_coords_call",
+"0x8010a0ac",
+"0x80106f9c"
+],
+"0090": [
+"switch_on",
+"0x8010a0f4",
+"0x8010689c"
+],
+"0091": [
+"switch_off",
+"0x8010a0f4",
+"0x80106870"
+],
+"0092": [
+"playbgm_epi",
+"0x8010a0f4",
+"0x80106844"
+],
+"0093": [
+"set_mainwarp",
+"0x8010a0f4",
+"0x801067d0"
+],
+"0094": [
+"set_obj_param",
+"0x8010a054",
+"0x80106e84"
+],
+"0095": [
+"set_floor_handler",
+"0x8010a0f4",
+"0x80106638"
+],
+"0096": [
+"clr_floor_handler",
+"0x8010a0f4",
+"0x8010660c"
+],
+"0097": [
+"check_npc_straggle",
+"0x8010a0ac",
+"0x80106ce8"
+],
+"0098": [
+"hud_hide",
+"0x8010a134",
+"0x80106c60"
+],
+"0099": [
+"hud_show",
+"0x8010a134",
+"0x80106c38"
+],
+"009A": [
+"cine_enable",
+"0x8010a134",
+"0x80106c14"
+],
+"009B": [
+"cine_disable",
+"0x8010a134",
+"0x80106bf0"
+],
+"00A0": [
+"nop_A0_debug",
+"0x8010a0f4",
+"0x80106b40"
+],
+"00A1": [
+"set_qt_failure",
+"0x80109f6c",
+"0x801065e8"
+],
+"00A2": [
+"set_qt_success",
+"0x80109f6c",
+"0x801065c4"
+],
+"00A3": [
+"clr_qt_failure",
+"0x8010a134",
+"0x80106570"
+],
+"00A4": [
+"clr_qt_success",
+"0x8010a134",
+"0x8010653c"
+],
+"00A5": [
+"set_qt_cancel",
+"0x80109f6c",
+"0x801065a0"
+],
+"00A6": [
+"clr_qt_cancel",
+"0x8010a134",
+"0x80106508"
+],
+"00A8": [
+"pl_walk",
+"0x8010a0ac",
+"0x80107f2c"
+],
+"00B0": [
+"pl_add_meseta",
+"0x8010a0f4",
+"0x801064c0"
+],
+"00B1": [
+"thread_stg",
+"0x80109f6c",
+"0x80109b94"
+],
+"00B2": [
+"del_obj_param",
+"0x8010a0ac",
+"0x80106450"
+],
+"00B3": [
+"item_create",
+"0x8010a054",
+"0x80106374"
+],
+"00B4": [
+"item_create2",
+"0x8010a054",
+"0x80106204"
+],
+"00B5": [
+"item_delete",
+"0x8010a054",
+"0x80106044"
+],
+"00B6": [
+"item_delete_by_type",
+"0x8010a054",
+"0x80105e58"
+],
+"00B7": [
+"find_inventory_item",
+"0x8010a054",
+"0x80105d78"
+],
+"00B8": [
+"setevt",
+"0x8010a0f4",
+"0x80105a40"
+],
+"00B9": [
+"get_difficulty_level_v1",
+"0x8010a0ac",
+"0x80105a14"
+],
+"00BA": [
+"set_qt_exit",
+"0x80109f6c",
+"0x801059f0"
+],
+"00BB": [
+"clr_qt_exit",
+"0x8010a134",
+"0x801059bc"
+],
+"00BC": [
+"nop_BC",
+"0x80109ce8",
+"0x801059b8"
+],
+"00C0": [
+"particle",
+"0x8010a0ac",
+"0x80107dec"
+],
+"00C1": [
+"npc_text",
+"0x8010a0f4",
+"0x80106b10"
+],
+"00C2": [
+"npc_chkwarp",
+"0x8010a134",
+"0x80106cc8"
+],
+"00C3": [
+"pl_pkoff",
+"0x8010a134",
+"0x80106ca8"
+],
+"00C4": [
+"map_designate",
+"0x8010a0ac",
+"0x80105c34"
+],
+"00C5": [
+"masterkey_on",
+"0x8010a134",
+"0x80105bf8"
+],
+"00C6": [
+"masterkey_off",
+"0x8010a134",
+"0x80105bd4"
+],
+"00C7": [
+"show_timer",
+"0x8010a134",
+"0x80105bb4"
+],
+"00C8": [
+"hide_timer",
+"0x8010a134",
+"0x80105b94"
+],
+"00C9": [
+"winset_time",
+"0x8010a0ac",
+"0x80105b68"
+],
+"00CA": [
+"getmtime",
+"0x8010a0ac",
+"0x80105b30"
+],
+"00CB": [
+"set_quest_board_handler",
+"0x8010a0f4",
+"0x80105ae0"
+],
+"00CC": [
+"clear_quest_board_handler",
+"0x8010a0f4",
+"0x80105a98"
+],
+"00CD": [
+"particle_id",
+"0x8010a0ac",
+"0x80107c50"
+],
+"00CE": [
+"npc_crptalk_id",
+"0x8010a0ac",
+"0x8010850c"
+],
+"00CF": [
+"npc_text_clear_all",
+"0x8010a134",
+"0x80106aa0"
+],
+"00D0": [
+"pl_pkon",
+"0x8010a134",
+"0x80106c88"
+],
+"00D1": [
+"find_inventory_item_ex",
+"0x8010a054",
+"0x80105c88"
+],
+"00D2": [
+"enable_mainmenu",
+"0x8010a134",
+"0x80105994"
+],
+"00D3": [
+"disable_mainmenu",
+"0x8010a134",
+"0x80105970"
+],
+"00D4": [
+"start_battlebgm",
+"0x8010a134",
+"0x80105930"
+],
+"00D5": [
+"end_battlebgm",
+"0x8010a134",
+"0x801058f0"
+],
+"00D6": [
+"disp_msg_qb",
+"0x8010a0f4",
+"0x80108dd8"
+],
+"00D7": [
+"close_msg_qb",
+"0x8010a134",
+"0x80108da4"
+],
+"00D8": [
+"set_eventflag",
+"0x8010a0f4",
+"0x801058a4"
+],
+"00D9": [
+"sync_register",
+"0x8010a0f4",
+"0x80105788"
+],
+"00DA": [
+"set_returnhunter",
+"0x8010a134",
+"0x80105610"
+],
+"00DB": [
+"set_returncity",
+"0x8010a134",
+"0x801055e0"
+],
+"00DC": [
+"load_pvr",
+"0x8010a134",
+"0x80106ae8"
+],
+"00DD": [
+"load_midi",
+"0x8010a134",
+"0x80106ac0"
+],
+"00DE": [
+"delete_bank_item",
+"0x8010a0ac",
+"0x80105514"
+],
+"00DF": [
+"npc_param",
+"0x8010a0f4",
+"0x801089f0"
+],
+"00E0": [
+"pad_dragon",
+"0x8010a134",
+"0x80105510"
+],
+"00E1": [
+"clear_mainwarp",
+"0x8010a0f4",
+"0x801067a4"
+],
+"00E2": [
+"pcam_param",
+"0x8010a0ac",
+"0x8010666c"
+],
+"00E3": [
+"start_setevt",
+"0x8010a0f4",
+"0x801054bc"
+],
+"00E4": [
+"warp_on",
+"0x8010a134",
+"0x8010549c"
+],
+"00E5": [
+"warp_off",
+"0x8010a134",
+"0x80105470"
+],
+"00E6": [
+"get_client_id",
+"0x8010a0ac",
+"0x8010545c"
+],
+"00E7": [
+"get_leader_id",
+"0x8010a0ac",
+"0x80105448"
+],
+"00E8": [
+"set_eventflag2",
+"0x8010a0f4",
+"0x80105858"
+],
+"00E9": [
+"mod2",
+"0x8010a054",
+"0x801097d4"
+],
+"00EA": [
+"modi2",
+"0x80109ffc",
+"0x801097b4"
+],
+"00EB": [
+"set_bgm",
+"0x8010a0f4",
+"0x80106818"
+],
+"00EC": [
+"update_switch_flag",
+"0x8010a0ac",
+"0x801053cc"
+],
+"00ED": [
+"create_bgmctrl",
+"0x8010a134",
+"0x80105398"
+],
+"00EE": [
+"pl_add_meseta2",
+"0x8010a0f4",
+"0x8010647c"
+],
+"00EF": [
+"sync_register2",
+"0x8010a0f4",
+"0x80105788"
+],
+"00F1": [
+"leti_fixed_camera",
+"0x8010a0ac",
+"0x80105678"
+],
+"00F2": [
+"default_camera_pos1",
+"0x8010a134",
+"0x80105640"
+],
+"F801": [
+"set_chat_callback",
+"0x8010a0f4",
+"0x801031ac"
+],
+"F808": [
+"get_difficulty_level_v2",
+"0x8010a0ac",
+"0x8010536c"
+],
+"F809": [
+"get_number_of_players",
+"0x8010a0ac",
+"0x80105334"
+],
+"F80A": [
+"get_coord_of_player",
+"0x8010a054",
+"0x8010528c"
+],
+"F80B": [
+"enable_map",
+"0x8010a134",
+"0x80105268"
+],
+"F80C": [
+"disable_map",
+"0x8010a134",
+"0x8010523c"
+],
+"F80D": [
+"map_designate_ex",
+"0x8010a0ac",
+"0x801051dc"
+],
+"F80E": [
+"disable_weapon_drop",
+"0x8010a0f4",
+"0x801051a4"
+],
+"F80F": [
+"enable_weapon_drop",
+"0x8010a0f4",
+"0x8010516c"
+],
+"F810": [
+"ba_initial_floor",
+"0x8010a0f4",
+"0x801050f8"
+],
+"F811": [
+"clear_ba_rules",
+"0x8010a134",
+"0x801050c8"
+],
+"F812": [
+"ba_set_tech_disk_mode",
+"0x8010a0f4",
+"0x80105084"
+],
+"F813": [
+"ba_set_weapon_and_armor_mode",
+"0x8010a0f4",
+"0x8010503c"
+],
+"F814": [
+"ba_set_forbid_mags",
+"0x8010a0f4",
+"0x80104ff4"
+],
+"F815": [
+"ba_set_tool_mode",
+"0x8010a0f4",
+"0x80104fac"
+],
+"F816": [
+"ba_set_trap_mode",
+"0x8010a0f4",
+"0x80104f64"
+],
+"F817": [
+"ba_set_unused_F817",
+"0x8010a0f4",
+"0x80104f1c"
+],
+"F818": [
+"ba_set_respawn",
+"0x8010a0f4",
+"0x80104ed0"
+],
+"F819": [
+"ba_set_replace_char",
+"0x8010a0f4",
+"0x80104e84"
+],
+"F81A": [
+"ba_dropwep",
+"0x8010a0f4",
+"0x80104e3c"
+],
+"F81B": [
+"ba_teams",
+"0x8010a0f4",
+"0x80104df4"
+],
+"F81C": [
+"ba_start",
+"0x8010a0f4",
+"0x80104df0"
+],
+"F81D": [
+"ba_death_lvl_up",
+"0x8010a0f4",
+"0x801046a4"
+],
+"F81E": [
+"ba_set_meseta_drop_mode",
+"0x8010a0f4",
+"0x80104674"
+],
+"F820": [
+"cmode_stage",
+"0x8010a0f4",
+"0x80104dec"
+],
+"F821": [
+"nop_F821",
+"0x8010a0ac",
+"0x80104de8"
+],
+"F822": [
+"nop_F822",
+"0x8010a0ac",
+"0x80104de4"
+],
+"F823": [
+"set_cmode_char_template",
+"0x8010a0f4",
+"0x80104de0"
+],
+"F824": [
+"set_cmode_difficulty",
+"0x8010a0f4",
+"0x80104ddc"
+],
+"F825": [
+"exp_multiplication",
+"0x8010a0ac",
+"0x80104dd8"
+],
+"F826": [
+"cmode_check_all_players_dead",
+"0x8010a0ac",
+"0x80104dd4"
+],
+"F827": [
+"cmode_check_any_player_dead",
+"0x8010a0ac",
+"0x80104dd0"
+],
+"F828": [
+"go_floor",
+"0x8010a054",
+"0x80104d24"
+],
+"F829": [
+"get_num_kills",
+"0x8010a054",
+"0x80104cbc"
+],
+"F82A": [
+"reset_kills",
+"0x8010a0ac",
+"0x80104c78"
+],
+"F82B": [
+"set_switch_flag_sync",
+"0x8010a0f4",
+"0x80104c14"
+],
+"F82C": [
+"clear_switch_flag_sync",
+"0x8010a0f4",
+"0x80104bb4"
+],
+"F82D": [
+"read_switch_flag",
+"0x8010a0ac",
+"0x80104b64"
+],
+"F82E": [
+"read_switch_flag_on_floor",
+"0x8010a0ac",
+"0x80104b10"
+],
+"F830": [
+"control_dragon",
+"0x8010a0ac",
+"0x80104dcc"
+],
+"F831": [
+"release_dragon",
+"0x8010a134",
+"0x80104dc8"
+],
+"F838": [
+"shrink",
+"0x8010a0ac",
+"0x80104ac0"
+],
+"F839": [
+"unshrink",
+"0x8010a0ac",
+"0x80104a70"
+],
+"F83A": [
+"set_shrink_cam1",
+"0x8010a0ac",
+"0x80104980"
+],
+"F83B": [
+"set_shrink_cam2",
+"0x8010a0ac",
+"0x80104870"
+],
+"F83C": [
+"disp_time_cmode",
+"0x8010a0ac",
+"0x80104814"
+],
+"F83D": [
+"set_area_total",
+"0x8010a0f4",
+"0x80104640"
+],
+"F83E": [
+"set_current_area_number",
+"0x8010a0f4",
+"0x8010460c"
+],
+"F840": [
+"enable_npc_visual",
+"0x8010a134",
+"0x80104850"
+],
+"F841": [
+"prepare_npc_visual",
+"0x80109f6c",
+"0x80104818"
+],
+"F848": [
+"ba_player_give_damage_score",
+"0x8010a0ac",
+"0x80104810"
+],
+"F849": [
+"ba_player_take_damage_score",
+"0x8010a0ac",
+"0x8010480c"
+],
+"F84A": [
+"ba_enemy_give_damage_score",
+"0x8010a0ac",
+"0x80104808"
+],
+"F84B": [
+"ba_enemy_take_damage_score",
+"0x8010a0ac",
+"0x80104804"
+],
+"F84C": [
+"ba_player_kill_score",
+"0x8010a0ac",
+"0x80104800"
+],
+"F84D": [
+"ba_player_death_score",
+"0x8010a0ac",
+"0x801047fc"
+],
+"F84E": [
+"ba_enemy_kill_score",
+"0x8010a0ac",
+"0x801047f8"
+],
+"F84F": [
+"ba_enemy_death_score",
+"0x8010a0ac",
+"0x801047f4"
+],
+"F850": [
+"ba_meseta_score",
+"0x8010a0ac",
+"0x801047f0"
+],
+"F851": [
+"ba_set_trap_count",
+"0x8010a0ac",
+"0x801047a4"
+],
+"F852": [
+"ba_hide_target_reticle",
+"0x8010a0f4",
+"0x80104784"
+],
+"F853": [
+"override_warp_dest_floor",
+"0x8010a134",
+"0x801045e0"
+],
+"F854": [
+"restore_warp_dest_floor",
+"0x8010a134",
+"0x801045c0"
+],
+"F855": [
+"set_ult_map",
+"0x8010a134",
+"0x80104594"
+],
+"F856": [
+"unset_ult_map",
+"0x8010a134",
+"0x80104574"
+],
+"F857": [
+"set_area_title",
+"0x8010a0f4",
+"0x80104570"
+],
+"F858": [
+"ba_show_self_traps",
+"0x8010a134",
+"0x8010454c"
+],
+"F859": [
+"ba_hide_self_traps",
+"0x8010a134",
+"0x80104528"
+],
+"F85A": [
+"equip_item",
+"0x8010a0ac",
+"0x801044a8"
+],
+"F85B": [
+"unequip_item",
+"0x8010a0f4",
+"0x80104478"
+],
+"F85C": [
+"p_talk_guild_local",
+"0x8010a134",
+"0x80104448"
+],
+"F85D": [
+"set_allow_item_flags",
+"0x8010a0f4",
+"0x8010441c"
+],
+"F85E": [
+"ba_enable_sonar",
+"0x8010a0f4",
+"0x801043ec"
+],
+"F85F": [
+"ba_sonar_count",
+"0x8010a0f4",
+"0x801043d4"
+],
+"F860": [
+"clear_score_announce",
+"0x8010a134",
+"0x801043d0"
+],
+"F861": [
+"set_score_announce",
+"0x8010a0f4",
+"0x801043cc"
+],
+"F862": [
+"give_s_rank_weapon",
+"0x8010a0f4",
+"0x80104328"
+],
+"F863": [
+"get_mag_levels",
+"0x8010a0ac",
+"0x8010427c"
+],
+"F864": [
+"set_cmode_rank_result",
+"0x8010a0f4",
+"0x80104278"
+],
+"F865": [
+"award_item_name",
+"0x8010a134",
+"0x80104248"
+],
+"F866": [
+"award_item_select",
+"0x8010a134",
+"0x80104218"
+],
+"F867": [
+"award_item_give",
+"0x8010a0ac",
+"0x80104214"
+],
+"F868": [
+"set_cmode_rank_threshold",
+"0x8010a054",
+"0x80104210"
+],
+"F869": [
+"check_rank_time",
+"0x8010a054",
+"0x80104120"
+],
+"F86A": [
+"item_create_cmode",
+"0x8010a054",
+"0x8010411c"
+],
+"F86B": [
+"ba_set_box_drop_area",
+"0x8010a0ac",
+"0x801040f0"
+],
+"F86C": [
+"award_item_ok",
+"0x8010a0ac",
+"0x801040a0"
+],
+"F86D": [
+"ba_set_trapself",
+"0x8010a134",
+"0x8010407c"
+],
+"F86E": [
+"ba_clear_trapself",
+"0x8010a134",
+"0x80104058"
+],
+"F86F": [
+"ba_set_lives",
+"0x8010a0f4",
+"0x80104760"
+],
+"F870": [
+"ba_set_max_tech_level",
+"0x8010a0f4",
+"0x80104734"
+],
+"F871": [
+"ba_set_char_level",
+"0x8010a0f4",
+"0x801046ec"
+],
+"F872": [
+"ba_set_time_limit",
+"0x8010a0f4",
+"0x801046bc"
+],
+"F873": [
+"dark_falz_is_dead",
+"0x8010a0ac",
+"0x80104054"
+],
+"F874": [
+"set_cmode_rank_override",
+"0x8010a0f4",
+"0x80104050"
+],
+"F875": [
+"enable_stealth_suit_effect",
+"0x8010a0ac",
+"0x80104000"
+],
+"F876": [
+"disable_stealth_suit_effect",
+"0x8010a0ac",
+"0x80103fb0"
+],
+"F877": [
+"enable_techs",
+"0x8010a0ac",
+"0x80103f74"
+],
+"F878": [
+"disable_techs",
+"0x8010a0ac",
+"0x80103f10"
+],
+"F879": [
+"get_gender",
+"0x8010a054",
+"0x80103e70"
+],
+"F87A": [
+"get_chara_class",
+"0x8010a054",
+"0x80103d30"
+],
+"F87B": [
+"take_slot_meseta",
+"0x8010a054",
+"0x80103c90"
+],
+"F87C": [
+"get_guild_card_file_creation_time",
+"0x8010a0ac",
+"0x80103c34"
+],
+"F87D": [
+"kill_player",
+"0x8010a0ac",
+"0x80103bfc"
+],
+"F87E": [
+"get_serial_number",
+"0x8010a0ac",
+"0x80103ba8"
+],
+"F87F": [
+"get_eventflag",
+"0x8010a054",
+"0x80103b44"
+],
+"F880": [
+"set_trap_damage",
+"0x8010a0ac",
+"0x80103ab0"
+],
+"F881": [
+"get_pl_name",
+"0x8010a0ac",
+"0x80103a24"
+],
+"F882": [
+"get_pl_job",
+"0x8010a0ac",
+"0x801039a0"
+],
+"F883": [
+"get_player_proximity",
+"0x8010a054",
+"0x80104124"
+],
+"F884": [
+"set_eventflag16",
+"0x8010a0f4",
+"0x80103940"
+],
+"F885": [
+"set_eventflag32",
+"0x8010a0f4",
+"0x801037f0"
+],
+"F886": [
+"ba_get_place",
+"0x8010a054",
+"0x801037ec"
+],
+"F887": [
+"ba_get_score",
+"0x8010a054",
+"0x801037e8"
+],
+"F888": [
+"enable_win_pfx",
+"0x8010a134",
+"0x801037e4"
+],
+"F889": [
+"disable_win_pfx",
+"0x8010a134",
+"0x801037e0"
+],
+"F88A": [
+"get_player_state",
+"0x8010a054",
+"0x8010341c"
+],
+"F88B": [
+"send_mail",
+"0x8010a0f4",
+"0x801032cc"
+],
+"F88C": [
+"get_game_version",
+"0x8010a0ac",
+"0x801032b8"
+],
+"F88D": [
+"chl_set_timerecord",
+"0x8010a0ac",
+"0x801032b4"
+],
+"F88E": [
+"chl_get_timerecord",
+"0x8010a0ac",
+"0x801032b0"
+],
+"F88F": [
+"set_cmode_grave_rates",
+"0x8010a0ac",
+"0x801032ac"
+],
+"F890": [
+"clear_mainwarp_all",
+"0x8010a134",
+"0x80106784"
+],
+"F891": [
+"set_override_enemy_bp_index",
+"0x8010a0f4",
+"0x80103180"
+],
+"F892": [
+"set_enemy_physical_data",
+"0x80109f6c",
+"0x8010311c"
+],
+"F893": [
+"set_enemy_attack_data",
+"0x80109f6c",
+"0x801030c0"
+],
+"F894": [
+"set_enemy_resist_data",
+"0x80109f6c",
+"0x80103064"
+],
+"F895": [
+"set_enemy_movement_data",
+"0x80109f6c",
+"0x80102fb4"
+],
+"F896": [
+"get_eventflag16",
+"0x8010a054",
+"0x80102f34"
+],
+"F897": [
+"get_eventflag32",
+"0x8010a054",
+"0x80102eb4"
+],
+"F898": [
+"shift_left",
+"0x8010a054",
+"0x80102e94"
+],
+"F899": [
+"shift_right",
+"0x8010a054",
+"0x80102e74"
+],
+"F89A": [
+"get_random",
+"0x8010a054",
+"0x80102dcc"
+],
+"F89B": [
+"reset_map",
+"0x8010a134",
+"0x80102d80"
+],
+"F89C": [
+"get_chl_retry_choice",
+"0x8010a0ac",
+"0x80102d7c"
+],
+"F89D": [
+"chl_create_retry_menu",
+"0x8010a134",
+"0x80102d78"
+],
+"F89E": [
+"ba_forbid_scape_dolls",
+"0x8010a0f4",
+"0x80102d48"
+],
+"F89F": [
+"player_recovery",
+"0x8010a0ac",
+"0x80102d00"
+],
+"F8A0": [
+"disable_bosswarp_option",
+"0x8010a134",
+"0x80102cfc"
+],
+"F8A1": [
+"enable_bosswarp_option",
+"0x8010a134",
+"0x80102cf8"
+],
+"F8A2": [
+"is_bosswarp_opt_disabled",
+"0x8010a0ac",
+"0x80102cf4"
+],
+"F8A3": [
+"load_serial_number_to_flag_buf",
+"0x8010a134",
+"0x80102cc0"
+],
+"F8A4": [
+"write_flag_buf_to_event_flags",
+"0x8010a0ac",
+"0x80102c60"
+],
+"F8A5": [
+"set_chat_callback_no_filter",
+"0x8010a0ac",
+"0x80102b6c"
+],
+"F8A6": [
+"set_symbol_chat_collision",
+"0x8010a0ac",
+"0x801029ec"
+],
+"F8A7": [
+"set_shrink_size",
+"0x8010a054",
+"0x801028f8"
+],
+"F8A8": [
+"ba_death_tech_level_up",
+"0x8010a0f4",
+"0x801028d8"
+],
+"F8A9": [
+"vol_opt_is_dead",
+"0x8010a0ac",
+"0x801028d4"
+],
+"F8AA": [
+"is_there_grave_message",
+"0x8010a0ac",
+"0x801028d0"
+],
+"F8AB": [
+"get_ba_record",
+"0x8010a0ac",
+"0x801028a8"
+],
+"F8AC": [
+"get_cmode_prize_rank",
+"0x8010a0ac",
+"0x801028a4"
+],
+"F8AD": [
+"get_number_of_players2",
+"0x8010a0ac",
+"0x8010286c"
+],
+"F8AE": [
+"party_has_name",
+"0x8010a0ac",
+"0x80102868"
+],
+"F8AF": [
+"someone_has_spoken",
+"0x8010a0ac",
+"0x80102808"
+],
+"F8B0": [
+"read1",
+"0x8010a0f4",
+"0x801027e0"
+],
+"F8B1": [
+"read2",
+"0x8010a0f4",
+"0x801027bc"
+],
+"F8B2": [
+"read4",
+"0x8010a0f4",
+"0x80102798"
+],
+"F8B3": [
+"write1",
+"0x8010a0f4",
+"0x80102780"
+],
+"F8B4": [
+"write2",
+"0x8010a0f4",
+"0x80102768"
+],
+"F8B5": [
+"write4",
+"0x8010a0f4",
+"0x80102750"
+],
+"F8B6": [
+"check_for_hacking",
+"0x8010a0ac",
+"0x80102658"
+],
+"F8B7": [
+"chl_set_min_time_online",
+"0x8010a0ac",
+"0x80102654"
+],
+"F8B8": [
+"disable_retry_menu",
+"0x8010a134",
+"0x80102650"
+],
+"F8B9": [
+"chl_show_dead_player_list",
+"0x8010a134",
+"0x8010264c"
+],
+"F8BA": [
+"load_guild_card_file_creation_time_to_flag_buf",
+"0x8010a134",
+"0x80102610"
+],
+"F8BB": [
+"write_flag_buf_to_event_flags2",
+"0x8010a0ac",
+"0x801025f0"
+],
+"F8BC": [
+"set_episode",
+"0x80109fb4",
+"0x8010259c"
+],
+"F8C0": [
+"file_dl_req",
+"0x8010a0f4",
+"0x80102554"
+],
+"F8C1": [
+"get_dl_status",
+"0x8010a0ac",
+"0x801024cc"
+],
+"F8C2": [
+"prepare_gba_rom_from_download",
+"0x8010a134",
+"0x8010249c"
+],
+"F8C3": [
+"start_or_update_gba_joyboot",
+"0x8010a0ac",
+"0x801023f4"
+],
+"F8C4": [
+"congrats_msg_multi_cm",
+"0x8010a0ac",
+"0x801023f0"
+],
+"F8C5": [
+"stage_in_progress_multi_cm",
+"0x8010a0ac",
+"0x801023ec"
+],
+"F8C6": [
+"qexit",
+"0x8010a134",
+"0x801023a4"
+],
+"F8C7": [
+"use_animation",
+"0x8010a054",
+"0x8010233c"
+],
+"F8C8": [
+"stop_animation",
+"0x8010a0ac",
+"0x8010230c"
+],
+"F8C9": [
+"run_to_coord",
+"0x8010a054",
+"0x80102238"
+],
+"F8CA": [
+"set_slot_invincible",
+"0x8010a054",
+"0x80102200"
+],
+"F8CB": [
+"clear_slot_invincible",
+"0x8010a0ac",
+"0x801021d0"
+],
+"F8CC": [
+"set_slot_poison",
+"0x8010a0ac",
+"0x801021a0"
+],
+"F8CD": [
+"set_slot_paralyze",
+"0x8010a0ac",
+"0x80102170"
+],
+"F8CE": [
+"set_slot_shock",
+"0x8010a0ac",
+"0x80102140"
+],
+"F8CF": [
+"set_slot_freeze",
+"0x8010a0ac",
+"0x80102110"
+],
+"F8D0": [
+"set_slot_slow",
+"0x8010a0ac",
+"0x801020e0"
+],
+"F8D1": [
+"set_slot_confuse",
+"0x8010a0ac",
+"0x801020b0"
+],
+"F8D2": [
+"set_slot_shifta",
+"0x8010a0ac",
+"0x80102080"
+],
+"F8D3": [
+"set_slot_deband",
+"0x8010a0ac",
+"0x80102050"
+],
+"F8D4": [
+"set_slot_jellen",
+"0x8010a0ac",
+"0x80102020"
+],
+"F8D5": [
+"set_slot_zalure",
+"0x8010a0ac",
+"0x80101ff0"
+],
+"F8D6": [
+"fleti_fixed_camera",
+"0x8010a0f4",
+"0x80101de8"
+],
+"F8D7": [
+"fleti_locked_camera",
+"0x8010a0f4",
+"0x80101d8c"
+],
+"F8D8": [
+"default_camera_pos2",
+"0x8010a134",
+"0x80101d6c"
+],
+"F8D9": [
+"set_motion_blur",
+"0x8010a134",
+"0x80101f6c"
+],
+"F8DA": [
+"set_screen_bw",
+"0x8010a134",
+"0x80101f3c"
+],
+"F8DB": [
+"get_vector_from_path",
+"0x8010a0f4",
+"0x80101c00"
+],
+"F8DC": [
+"npc_text_id",
+"0x80109eb0",
+"0x80101a4c"
+],
+"F8DD": [
+"get_held_buttons",
+"0x8010a054",
+"0x80101d40"
+],
+"F8DE": [
+"get_pressed_buttons",
+"0x8010a054",
+"0x80101d14"
+],
+"F8DF": [
+"toggle_freeze_enemies",
+"0x8010a134",
+"0x80101a20"
+],
+"F8E0": [
+"unfreeze_enemies",
+"0x8010a134",
+"0x801019f4"
+],
+"F8E1": [
+"toggle_freeze_everything",
+"0x8010a134",
+"0x801019cc"
+],
+"F8E2": [
+"unfreeze_everything",
+"0x8010a134",
+"0x801019a4"
+],
+"F8E3": [
+"restore_hp",
+"0x8010a0ac",
+"0x80101fc0"
+],
+"F8E4": [
+"restore_tp",
+"0x8010a0ac",
+"0x80101f90"
+],
+"F8E5": [
+"close_chat_bubble",
+"0x8010a0ac",
+"0x80101f0c"
+],
+"F8E6": [
+"move_coords_object",
+"0x8010a054",
+"0x80101e58"
+],
+"F8E7": [
+"at_coords_call_ex",
+"0x8010a054",
+"0x8010189c"
+],
+"F8E8": [
+"at_coords_talk_ex",
+"0x8010a054",
+"0x80101794"
+],
+"F8E9": [
+"npc_coords_call_ex",
+"0x8010a054",
+"0x8010168c"
+],
+"F8EA": [
+"party_coords_call_ex",
+"0x8010a054",
+"0x8010155c"
+],
+"F8EB": [
+"set_obj_param_ex",
+"0x8010a054",
+"0x80101430"
+],
+"F8EC": [
+"check_npc_straggle_ex",
+"0x8010a054",
+"0x80101254"
+],
+"F8ED": [
+"animation_check",
+"0x8010a054",
+"0x801038ec"
+],
+"F8EE": [
+"call_image_data",
+"0x8010a0f4",
+"0x80103894"
+],
+"F8EF": [
+"nop_F8EF",
+"0x8010a134",
+"0x80103890"
+],
+"F8F0": [
+"turn_off_bgm_p2",
+"0x8010a134",
+"0x80103870"
+],
+"F8F1": [
+"turn_on_bgm_p2",
+"0x8010a134",
+"0x80103850"
+],
+"F8F2": [
+"compute_bezier_curve_point",
+"0x8010a0f4",
+"0x80101aa4"
+],
+"F8F3": [
+"particle2",
+"0x8010a0f4",
+"0x80107eb0"
+],
+"F901": [
+"dec2float",
+"0x8010a054",
+"0x8010120c"
+],
+"F902": [
+"float2dec",
+"0x8010a054",
+"0x801011e0"
+],
+"F903": [
+"flet",
+"0x8010a054",
+"0x80109b7c"
+],
+"F904": [
+"fleti",
+"0x80109ffc",
+"0x80109b6c"
+],
+"F908": [
+"fadd",
+"0x8010a054",
+"0x801011ac"
+],
+"F909": [
+"faddi",
+"0x80109ffc",
+"0x80101178"
+],
+"F90A": [
+"fsub",
+"0x8010a054",
+"0x80101144"
+],
+"F90B": [
+"fsubi",
+"0x80109ffc",
+"0x80101110"
+],
+"F90C": [
+"fmul",
+"0x8010a054",
+"0x801010dc"
+],
+"F90D": [
+"fmuli",
+"0x80109ffc",
+"0x801010a8"
+],
+"F90E": [
+"fdiv",
+"0x8010a054",
+"0x80101074"
+],
+"F90F": [
+"fdivi",
+"0x80109ffc",
+"0x80101040"
+],
+"F910": [
+"get_total_deaths",
+"0x8010a0f4",
+"0x80100e84"
+],
+"F911": [
+"get_stackable_item_count",
+"0x8010a054",
+"0x80100df4"
+],
+"F912": [
+"toggle_freeze_and_hide_equip",
+"0x8010a134",
+"0x80100db8"
+],
+"F913": [
+"thaw_and_show_equip",
+"0x8010a134",
+"0x80100d8c"
+],
+"F914": [
+"set_palettex_callback",
+"0x8010a0f4",
+"0x80100d54"
+],
+"F915": [
+"activate_palettex",
+"0x8010a0f4",
+"0x80100d28"
+],
+"F916": [
+"enable_palettex",
+"0x8010a0f4",
+"0x80100cfc"
+],
+"F917": [
+"restore_palettex",
+"0x8010a0f4",
+"0x80100cd0"
+],
+"F918": [
+"disable_palettex",
+"0x8010a0f4",
+"0x80100ca4"
+],
+"F919": [
+"get_palettex_activated",
+"0x8010a0f4",
+"0x80100c58"
+],
+"F91A": [
+"get_palettex_enabled",
+"0x8010a0f4",
+"0x80100c0c"
+],
+"F91B": [
+"disable_movement2",
+"0x8010a0f4",
+"0x80100bd4"
+],
+"F91C": [
+"enable_movement2",
+"0x8010a0f4",
+"0x80100b9c"
+],
+"F91D": [
+"get_time_played",
+"0x8010a0ac",
+"0x80100764"
+],
+"F91E": [
+"get_guildcard_total",
+"0x8010a0ac",
+"0x8010072c"
+],
+"F91F": [
+"get_slot_meseta",
+"0x8010a0ac",
+"0x80100690"
+],
+"F920": [
+"get_player_level",
+"0x8010a0f4",
+"0x80100610"
+],
+"F921": [
+"get_section_id",
+"0x8010a0f4",
+"0x80100560"
+],
+"F922": [
+"get_player_hp_tp",
+"0x8010a0f4",
+"0x80100468"
+],
+"F923": [
+"get_player_room",
+"0x8010a0f4",
+"0x801003cc"
+],
+"F924": [
+"get_coord_player_detect",
+"0x8010a054",
+"0x801002c0"
+],
+"F925": [
+"read_counter",
+"0x8010a0f4",
+"0x80100238"
+],
+"F926": [
+"write_counter",
+"0x8010a0f4",
+"0x801001d8"
+],
+"F927": [
+"find_bank_item",
+"0x8010a054",
+"0x80100114"
+],
+"F928": [
+"get_players_present",
+"0x8010a0ac",
+"0x801000a4"
+],
+"F929": [
+"prepare_gba_rom_from_disk",
+"0x8010a0f4",
+"0x80100004"
+],
+"F92A": [
+"open_pack_select",
+"0x8010a0f4",
+"0x800fff90"
+],
+"F92B": [
+"prevent_item_select",
+"0x8010a0ac",
+"0x800fff54"
+],
+"F92C": [
+"get_chosen_item_id",
+"0x8010a0ac",
+"0x800fff08"
+],
+"F92D": [
+"add_color_overlay",
+"0x8010a0f4",
+"0x800ffe9c"
+],
+"F92E": [
+"send_statistic",
+"0x8010a0f4",
+"0x800ff8d8"
+],
+"F92F": [
+"gba_write_identifiers",
+"0x8010a0f4",
+"0x801005d0"
+],
+"F930": [
+"chat_box",
+"0x8010a0f4",
+"0x800ffd7c"
+],
+"F931": [
+"chat_bubble",
+"0x8010a0f4",
+"0x800ffca4"
+],
+"F932": [
+"delayed_switch_episode",
+"0x8010a0ac",
+"0x800ffc50"
+],
+"F933": [
+"item_create_multi_cm",
+"0x8010a0ac",
+"0x800ffc4c"
+],
+"F934": [
+"scroll_text",
+"0x8010a0f4",
+"0x800ffb14"
+],
+"F935": [
+"gba_create_dl_graph",
+"0x8010a0f4",
+"0x80100b7c"
+],
+"F936": [
+"gba_destroy_dl_graph",
+"0x8010a0f4",
+"0x80100b5c"
+],
+"F937": [
+"gba_update_dl_graph",
+"0x8010a0f4",
+"0x80100b3c"
+],
+"F938": [
+"add_damage_to",
+"0x8010a0f4",
+"0x80100ab0"
+],
+"F939": [
+"item_delete_noreturn",
+"0x8010a0f4",
+"0x80100a68"
+],
+"F93A": [
+"get_item_info",
+"0x8010a0f4",
+"0x80100914"
+],
+"F93B": [
+"wrap_item",
+"0x8010a0f4",
+"0x80100884"
+],
+"F93C": [
+"wrap_item_with_color",
+"0x8010a0f4",
+"0x801007e0"
+],
+"F93D": [
+"get_lang_setting",
+"0x8010a0f4",
+"0x801007c4"
+],
+"F93E": [
+"prepare_statistic",
+"0x8010a0f4",
+"0x800ff8b4"
+],
+"F93F": [
+"enable_keyword_detect",
+"0x8010a0f4",
+"0x800ff890"
+],
+"F940": [
+"check_for_keyword",
+"0x8010a0f4",
+"0x800ff820"
+],
+"F941": [
+"get_guildcard_num",
+"0x8010a0f4",
+"0x800ff7b8"
+],
+"F942": [
+"get_recent_symbol_chat",
+"0x8010a0f4",
+"0x800ff75c"
+],
+"F943": [
+"create_symbol_chat_capture_buffer",
+"0x8010a0f4",
+"0x800ff738"
+],
+"F944": [
+"get_item_stackability",
+"0x8010a0f4",
+"0x800ff6b0"
+],
+"F945": [
+"initial_floor",
+"0x8010a0f4",
+"0x800ff63c"
+],
+"F946": [
+"sin",
+"0x8010a0f4",
+"0x80100ff4"
+],
+"F947": [
+"cos",
+"0x8010a0f4",
+"0x80100fa8"
+],
+"F948": [
+"tan",
+"0x8010a0f4",
+"0x80100f38"
+],
+"F949": [
+"atan2_int",
+"0x8010a0f4",
+"0x80100ed8"
+],
+"F94A": [
+"olga_flow_is_dead",
+"0x8010a0ac",
+"0x800ff638"
+],
+"F94B": [
+"particle_effect_nc",
+"0x8010a0ac",
+"0x80107d18"
+],
+"F94C": [
+"player_effect_nc",
+"0x8010a0ac",
+"0x80107b78"
+],
+"F94D": [
+"give_or_take_card",
+"0x8010a0ac",
+"0x80107af4"
+]
+}
+}

@@ -1,0 +1,153 @@
+{
+ "note": "Episode I&II builds the Modkit knows (pso_ep3_caelum_modkit_ep12.md section 2.6). A build is matched by disc ID, header revision and the SHA-256 of its PsoV3.dol. tables: executable table addresses per feature (game_profiles.TABLE_FEATURES), added as each feature is traced; empty = that feature stays off. The non-Plus Japan release (GPOJ8P) is not listed yet (no disc on hand).",
+ "builds": [
+  {
+   "id": "ep12_usa_v1",
+   "label": "Episode I&II (USA)",
+   "disc_id": "GPOE8P",
+   "revision": 0,
+   "plus": false,
+   "dol_sha256": "4d821f4f185cb2927bebfbba979a67b8ec3d63a7ec8a83e5526253bb52ea993c",
+   "dol_size": 5212864,
+   "tables": {
+    "quest_opcodes": {
+     "dispatch_table": "0x804c1f58",
+     "entries": 768,
+     "same_as_episode3_except": {
+      "F94D": "undefined"
+     },
+     "evidence": "temp/ep12_phase4_1113/find_qvm3.py: decoder block found by body, table by its decoders; every decoder maps unanimously to one Episode III decoder (0x80453614)"
+    },
+    "quest_types": {
+     "object_table": "0x804bd434",
+     "areas": 36,
+     "evidence": "temp/ep12_phase4_1113/find_types.py + make_types_ep12.py (quest_types_ep12.json); the same object types on every build"
+    },
+    "character_tables": {
+     "descriptors": "0x804d42a8",
+     "texture_partitions": "0x804d3d40",
+     "morph_stride": "0x804cec10",
+     "morph_start": "0x804cec5c",
+     "classes": 19,
+     "evidence": "temp/ep12_phase7_1113/find_char_tables.py: descriptors = the 0x2C-byte records whose +0x1C names pl?bdy00.nj, texture partitions = the 16-byte records naming PL?TEX.AFS, morph arrays = the Episode III PAL words byte for byte; the same search returns the known Episode III PAL / USA / Japan addresses. No story-model table (Episode III story characters)."
+    },
+    "motion_sets": {
+     "lobby": "0x804e8bd0",
+     "field": "0x804d9058",
+     "evidence": "temp/ep12_phase7_1113/find_motion_tables.py: every Episode III PAL lobby / field motion list (56 / 16 chunk numbers per row and weapon kind) found byte for byte, then the per-row pointer arrays and the row table, one match each. PlyMotionData.rlc is byte-identical to Episode III. No card-battle set."
+    }
+   }
+  },
+  {
+   "id": "ep12_pal",
+   "label": "Episode I&II (Europe)",
+   "disc_id": "GPOP8P",
+   "revision": 0,
+   "plus": false,
+   "dol_sha256": "027fbbfa250dbf47913ff8db7ec5c02cf81a4bf3669b6ce21cbdf67fb0468c66",
+   "dol_size": 5237184,
+   "tables": {
+    "quest_opcodes": {
+     "dispatch_table": "0x804c6e78",
+     "entries": 768,
+     "same_as_episode3_except": {
+      "F94D": "undefined"
+     },
+     "evidence": "temp/ep12_phase4_1113/find_qvm3.py: decoder block found by body, table by its decoders; every decoder maps unanimously to one Episode III decoder (0x80453614)"
+    },
+    "quest_types": {
+     "object_table": "0x804c2354",
+     "areas": 36,
+     "evidence": "temp/ep12_phase4_1113/find_types.py + make_types_ep12.py (quest_types_ep12.json); the same object types on every build"
+    },
+    "character_tables": {
+     "descriptors": "0x804d91e0",
+     "texture_partitions": "0x804d8c78",
+     "morph_stride": "0x804d3b48",
+     "morph_start": "0x804d3b94",
+     "classes": 19,
+     "evidence": "temp/ep12_phase7_1113/find_char_tables.py: descriptors = the 0x2C-byte records whose +0x1C names pl?bdy00.nj, texture partitions = the 16-byte records naming PL?TEX.AFS, morph arrays = the Episode III PAL words byte for byte; the same search returns the known Episode III PAL / USA / Japan addresses. No story-model table (Episode III story characters)."
+    },
+    "motion_sets": {
+     "lobby": "0x804ee6a0",
+     "field": "0x804deb28",
+     "evidence": "temp/ep12_phase7_1113/find_motion_tables.py: every Episode III PAL lobby / field motion list (56 / 16 chunk numbers per row and weapon kind) found byte for byte, then the per-row pointer arrays and the row table, one match each. PlyMotionData.rlc is byte-identical to Episode III. No card-battle set."
+    }
+   }
+  },
+  {
+   "id": "ep12_usa_plus",
+   "label": "Episode I&II Plus (USA, Rev 2)",
+   "disc_id": "GPOE8P",
+   "revision": 2,
+   "plus": true,
+   "dol_sha256": "1f80fb82b41c05b26b6d0545b1ba9c0aa60b52e6589cf32fbb2ffe644692a61a",
+   "dol_size": 5233088,
+   "tables": {
+    "quest_opcodes": {
+     "dispatch_table": "0x804c69d8",
+     "entries": 768,
+     "same_as_episode3_except": {
+      "F94D": "argument list"
+     },
+     "evidence": "temp/ep12_phase4_1113/find_qvm3.py: decoder block found by body, table by its decoders; every decoder maps unanimously to one Episode III decoder (0x80453614)"
+    },
+    "quest_types": {
+     "object_table": "0x804c1ed4",
+     "areas": 36,
+     "evidence": "temp/ep12_phase4_1113/find_types.py + make_types_ep12.py (quest_types_ep12.json); the same object types on every build"
+    },
+    "character_tables": {
+     "descriptors": "0x804d8e20",
+     "texture_partitions": "0x804d88b8",
+     "morph_stride": "0x804d3788",
+     "morph_start": "0x804d37d4",
+     "classes": 19,
+     "evidence": "temp/ep12_phase7_1113/find_char_tables.py: descriptors = the 0x2C-byte records whose +0x1C names pl?bdy00.nj, texture partitions = the 16-byte records naming PL?TEX.AFS, morph arrays = the Episode III PAL words byte for byte; the same search returns the known Episode III PAL / USA / Japan addresses. No story-model table (Episode III story characters)."
+    },
+    "motion_sets": {
+     "lobby": "0x804ed7c8",
+     "field": "0x804ddbd8",
+     "evidence": "temp/ep12_phase7_1113/find_motion_tables.py: every Episode III PAL lobby / field motion list (56 / 16 chunk numbers per row and weapon kind) found byte for byte, then the per-row pointer arrays and the row table, one match each. PlyMotionData.rlc is byte-identical to Episode III. No card-battle set."
+    }
+   }
+  },
+  {
+   "id": "ep12_jp_plus",
+   "label": "Episode I&II Plus (Japan, Rev 5)",
+   "disc_id": "GPOJ8P",
+   "revision": 5,
+   "plus": true,
+   "dol_sha256": "1cd2cb17d5d4fd9b867414e5fca6ebac674be758b58e6cdc9cbfe95b6dbf01d8",
+   "dol_size": 5234880,
+   "tables": {
+    "quest_opcodes": {
+     "dispatch_table": "0x804c7100",
+     "entries": 768,
+     "same_as_episode3_except": {
+      "F94D": "argument list"
+     },
+     "evidence": "temp/ep12_phase4_1113/find_qvm3.py: decoder block found by body, table by its decoders; every decoder maps unanimously to one Episode III decoder (0x80453614)"
+    },
+    "quest_types": {
+     "object_table": "0x804c25fc",
+     "areas": 36,
+     "evidence": "temp/ep12_phase4_1113/find_types.py + make_types_ep12.py (quest_types_ep12.json); the same object types on every build"
+    },
+    "character_tables": {
+     "descriptors": "0x804d9570",
+     "texture_partitions": "0x804d9008",
+     "morph_stride": "0x804d3ed8",
+     "morph_start": "0x804d3f24",
+     "classes": 19,
+     "evidence": "temp/ep12_phase7_1113/find_char_tables.py: descriptors = the 0x2C-byte records whose +0x1C names pl?bdy00.nj, texture partitions = the 16-byte records naming PL?TEX.AFS, morph arrays = the Episode III PAL words byte for byte; the same search returns the known Episode III PAL / USA / Japan addresses. No story-model table (Episode III story characters)."
+    },
+    "motion_sets": {
+     "lobby": "0x804edf18",
+     "field": "0x804de328",
+     "evidence": "temp/ep12_phase7_1113/find_motion_tables.py: every Episode III PAL lobby / field motion list (56 / 16 chunk numbers per row and weapon kind) found byte for byte, then the per-row pointer arrays and the row table, one match each. PlyMotionData.rlc is byte-identical to Episode III. No card-battle set."
+    }
+   }
+  }
+ ]
+}

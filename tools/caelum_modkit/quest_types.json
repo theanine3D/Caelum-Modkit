@@ -1,0 +1,517 @@
+{
+ "source": "PAL PsoV3.dol: per-area type tables 0x804502F8 (objects) and 0x80438CE0 (NPCs), 16-byte records {s16 type, u16, constructor, f32}; constructor names from ghidra_scripts/ApplyPsoNames.txt; Caelum additionally appends city types 697, 723, 729 and 739 to area 15 at runtime (lobby_warps.h)",
+ "objects": {
+  "0": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "constructor": "0x800BE1D0"
+   },
+   "1": {
+    "class": "TObjParticle",
+    "constructor": "0x800BE168"
+   },
+   "721": {
+    "class": "TObj_FloatingCardMaterial_Dark",
+    "constructor": "0x800C6374"
+   },
+   "722": {
+    "class": "TObj_FloatingCardMaterial_Hero",
+    "constructor": "0x800C63C0"
+   },
+   "723": {
+    "class": "TObjCardCityMapWarpVariant0",
+    "constructor": "0x800B996C"
+   },
+   "729": {
+    "class": "TObjCardCityMapWarpVariant1",
+    "constructor": "0x800B991C"
+   },
+   "739": {
+    "class": "TObjCardCityMapWarpVariant2",
+    "constructor": "0x800B98CC"
+   },
+   "724": {
+    "class": "TObjCardCityDoorVariant0",
+    "constructor": "0x800B9084"
+   },
+   "725": {
+    "class": "TObjCardCityDoorVariant1",
+    "constructor": "0x800B9034"
+   },
+   "728": {
+    "class": "TObjCardCityDoorVariant2",
+    "constructor": "0x800B8FE4"
+   },
+   "735": {
+    "class": "TObjCardCityDoorVariant3",
+    "constructor": "0x800B8F94"
+   },
+   "736": {
+    "class": "TObjCardCityDoorVariant4",
+    "constructor": "0x800B8F44"
+   },
+   "732": {
+    "class": "TObjCardCityDoor_ClosedVariant0",
+    "constructor": "0x800B8C90"
+   },
+   "733": {
+    "class": "TObjCardCityDoor_ClosedVariant1",
+    "constructor": "0x800B8C40"
+   },
+   "734": {
+    "class": "TObjCardCityDoor_ClosedVariant2",
+    "constructor": "0x800B8BF0"
+   },
+   "737": {
+    "class": "TObjCardCityDoor_ClosedVariant3",
+    "constructor": "0x800B8BA0"
+   },
+   "738": {
+    "class": "TObjCardCityDoor_ClosedVariant4",
+    "constructor": "0x800B8B50"
+   },
+   "730": {
+    "class": "TOFlyMekaHero",
+    "constructor": "0x802E0824"
+   },
+   "731": {
+    "class": "TOFlyMekaDark",
+    "constructor": "0x802E05B8"
+   },
+   "689": {
+    "class": "TObjLaboDesignBaseF",
+    "constructor": "0x801D7EBC"
+   },
+   "690": {
+    "class": "TObjLaboDesignBaseE",
+    "constructor": "0x801D7E6C"
+   },
+   "691": {
+    "class": "TObjLaboDesignBaseD",
+    "constructor": "0x801D7E1C"
+   },
+   "692": {
+    "class": "TObjLaboDesignBaseC",
+    "constructor": "0x801D7DCC"
+   },
+   "693": {
+    "class": "TObjLaboDesignBaseB",
+    "constructor": "0x801D7D7C"
+   },
+   "694": {
+    "class": "TObjLaboDesignBaseA",
+    "constructor": "0x801D7D2C"
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "constructor": "0x800C640C"
+   },
+   "26": {
+    "class": "TObjSinBoard",
+    "constructor": "0x800C0B30"
+   },
+   "4": {
+    "class": "TObjLight",
+    "constructor": "0x800BD8F4"
+   },
+   "64": {
+    "class": "TShopGenerator",
+    "constructor": "0x8012DCBC"
+   },
+   "65": {
+    "class": "TObjLuker",
+    "constructor": "0x800C58C8"
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "constructor": "0x800BC498"
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "constructor": "0x800BC058"
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "constructor": "0x800BBDE4"
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "constructor": "0x800B0064"
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "constructor": "0x800BC804"
+   },
+   "18": {
+    "class": "TObjQuestColAlt",
+    "constructor": "0x800BF670"
+   },
+   "21": {
+    "class": "TObjQuestColAAlt",
+    "constructor": "0x800BF464"
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "constructor": "0x800BE52C"
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "constructor": "0x800BE35C"
+   },
+   "9": {
+    "class": "TObjCollision",
+    "constructor": "0x8001D2C4"
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "constructor": "0x800BDC18"
+   },
+   "66": {
+    "class": "TObjBgmCol",
+    "constructor": "0x800C6458"
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "constructor": "0x800C64A4"
+   },
+   "68": {
+    "class": "TObjCityAreaWarp",
+    "constructor": "0x800B9D64"
+   },
+   "87": {
+    "class": "TObjTradeCollision",
+    "constructor": "0x801A08A8"
+   },
+   "88": {
+    "class": "TObjDeckCollision",
+    "constructor": "0x80297D04"
+   },
+   "740": {
+    "class": "TObjSinBoardCard",
+    "constructor": "0x8030A244"
+   },
+   "741": {
+    "class": "TObjCityMoji",
+    "constructor": "0x8030EAEC"
+   },
+   "742": {
+    "class": "TObjCityWarpOff",
+    "constructor": "0x8030E7AC"
+   },
+   "743": {
+    "class": "TObjFlyCom",
+    "constructor": "0x8031184C"
+   },
+   "744": {
+    "class": "TObjPathObjRandomAlt_2",
+    "constructor": "0x8019ABC0"
+   }
+  },
+  "1": {
+   "1": {
+    "class": "TObjParticle",
+    "constructor": "0x800BE168"
+   },
+   "4": {
+    "class": "TObjLight",
+    "constructor": "0x800BD8F4"
+   },
+   "544": {
+    "class": "TObjFish",
+    "constructor": "0x80191A48"
+   },
+   "387": {
+    "class": "TObjPathObjRandomAlt2_2",
+    "constructor": "0x8019B2A0"
+   },
+   "388": {
+    "class": "TObjButterflyLobby",
+    "constructor": "0x801D057C"
+   },
+   "389": {
+    "class": "TObjRainbowLobby",
+    "constructor": "0x801CF688"
+   },
+   "720": {
+    "class": "TObjKazariCardNoDelete",
+    "constructor": "0x8026D098"
+   },
+   "726": {
+    "class": "TObjKazariGeyserMizu",
+    "constructor": "0x8027970C"
+   },
+   "530": {
+    "class": "TObjPathObjRandom3",
+    "constructor": "0x8019BC68"
+   },
+   "727": {
+    "class": "TObjCardSetColi",
+    "constructor": "0x802BD93C"
+   },
+   "529": {
+    "class": "TOBiwaMushi",
+    "constructor": "0x801986C0"
+   },
+   "136": {
+    "class": "TObjContainerItem",
+    "constructor": "0x800BB454"
+   }
+  },
+  "15": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "constructor": "0x800BE1D0"
+   },
+   "384": {
+    "class": "TObjInfoCol",
+    "constructor": "0x800C6290"
+   },
+   "385": {
+    "class": "TObjWarpLobby",
+    "constructor": "0x800C62DC"
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "constructor": "0x800C64A4"
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "constructor": "0x800C6328"
+   },
+   "1": {
+    "class": "TObjParticle",
+    "constructor": "0x800BE168"
+   },
+   "4": {
+    "class": "TObjLight",
+    "constructor": "0x800BD8F4"
+   },
+   "386": {
+    "class": "TObjLobbyMain_New",
+    "constructor": "0x801D12B8"
+   },
+   "544": {
+    "class": "TObjFish",
+    "constructor": "0x80191A48"
+   },
+   "387": {
+    "class": "TObjPathObjRandomAlt2_2",
+    "constructor": "0x8019B2A0"
+   },
+   "388": {
+    "class": "TObjButterflyLobby",
+    "constructor": "0x801D057C"
+   },
+   "389": {
+    "class": "TObjRainbowLobby",
+    "constructor": "0x801CF688"
+   },
+   "390": {
+    "class": "TObjKabochaLobby",
+    "constructor": "0x801D1CF0"
+   },
+   "391": {
+    "class": "TObjStendGlassLobby",
+    "constructor": "0x801D48E4"
+   },
+   "392": {
+    "class": "TObjCurtainLobby",
+    "constructor": "0x801D53EC"
+   },
+   "393": {
+    "class": "TObjWeddingLobby",
+    "constructor": "0x801D57DC"
+   },
+   "394": {
+    "class": "TObjTreeLobby",
+    "constructor": "0x801D7A28"
+   },
+   "395": {
+    "class": "TObjSuisouLobby",
+    "constructor": "0x801D8C00"
+   },
+   "396": {
+    "class": "TObjParticleLobby",
+    "constructor": "0x801D88A8"
+   },
+   "397": {
+    "class": "TObjLobbyTable",
+    "constructor": "0x802C12A0"
+   },
+   "398": {
+    "class": "TObjJukeBox",
+    "constructor": "0x8030E508"
+   },
+   "740": {
+    "class": "TObjSinBoardCard",
+    "constructor": "0x8030A244"
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "constructor": "0x800C640C",
+    "runtime": "Caelum lobby Map Force Warp extension"
+   },
+   "723": {
+    "class": "TObjCardCityMapWarpVariant0",
+    "constructor": "0x800B996C",
+    "runtime": "Caelum lobby Card City Map Warp pad extension"
+   },
+   "729": {
+    "class": "TObjCardCityMapWarpVariant1",
+    "constructor": "0x800B991C",
+    "runtime": "Caelum lobby Card City Map Warp pad extension"
+   },
+   "739": {
+    "class": "TObjCardCityMapWarpVariant2",
+    "constructor": "0x800B98CC",
+    "runtime": "Caelum lobby Card City Map Warp pad extension"
+   }
+  }
+ },
+ "npcs": {
+  "0": {
+   "272": {
+    "class": "TObjNpcWalkingMeka_Hero",
+    "constructor": "0x802726AC"
+   },
+   "273": {
+    "class": "TObjNpcWalkingMeka_Dark",
+    "constructor": "0x8027208C"
+   },
+   "1": {
+    "class": "TObjNpcFemaleBase",
+    "constructor": "0x800A6F24"
+   },
+   "2": {
+    "class": "TObjNpcFemaleChild",
+    "constructor": "0x800A7100"
+   },
+   "3": {
+    "class": "TObjNpcFemaleDwarf",
+    "constructor": "0x800A72DC"
+   },
+   "4": {
+    "class": "TObjNpcFemaleFat",
+    "constructor": "0x800A74B8"
+   },
+   "5": {
+    "class": "TObjNpcFemaleMacho",
+    "constructor": "0x800A7694"
+   },
+   "6": {
+    "class": "TObjNpcFemaleOld",
+    "constructor": "0x800A7870"
+   },
+   "7": {
+    "class": "TObjNpcFemaleTall",
+    "constructor": "0x800A7A4C"
+   },
+   "8": {
+    "class": "TObjNpcMaleBase",
+    "constructor": "0x800A81C8"
+   },
+   "9": {
+    "class": "TObjNpcMaleChild",
+    "constructor": "0x800A83A4"
+   },
+   "10": {
+    "class": "TObjNpcMaleDwarf",
+    "constructor": "0x800A8580"
+   },
+   "11": {
+    "class": "TObjNpcMaleFat",
+    "constructor": "0x800A875C"
+   },
+   "12": {
+    "class": "TObjNpcMaleMacho",
+    "constructor": "0x800A8938"
+   },
+   "13": {
+    "class": "TObjNpcMaleOld",
+    "constructor": "0x800A8B14"
+   },
+   "14": {
+    "class": "TObjNpcMaleTall",
+    "constructor": "0x800A8CF0"
+   },
+   "25": {
+    "class": "TObjNpcSoldierBase",
+    "constructor": "0x800A961C"
+   },
+   "26": {
+    "class": "TObjNpcSoldierMacho",
+    "constructor": "0x800A97F8"
+   },
+   "27": {
+    "class": "TObjNpcGovernorBase",
+    "constructor": "0x80307458"
+   },
+   "32": {
+    "class": "TObjNpcSecretaryBase",
+    "constructor": "0x802FCC94"
+   },
+   "33": {
+    "class": "TObjNpcHHM00",
+    "constructor": "0x800A7EF8"
+   },
+   "34": {
+    "class": "TObjNpcNHW00",
+    "constructor": "0x800A9448"
+   },
+   "38": {
+    "class": "TObjNpcARW00",
+    "constructor": "0x800A54F4"
+   },
+   "39": {
+    "class": "TObjNpcHFW00",
+    "constructor": "0x800A7D24"
+   },
+   "40": {
+    "class": "TObjNpcNFM00",
+    "constructor": "0x800A8ECC"
+   },
+   "41": {
+    "class": "TObjNpcNFW00",
+    "constructor": "0x800A9274"
+   },
+   "49": {
+    "class": "TObjNpcNFM01",
+    "constructor": "0x800A90A0"
+   },
+   "212": {
+    "class": "TObjNpcHeroScientist",
+    "constructor": "0x802E0C04"
+   },
+   "213": {
+    "class": "TObjNpcHeroScientist",
+    "constructor": "0x802E0C04"
+   },
+   "214": {
+    "class": "TObjNpcHeroGovernor",
+    "constructor": "0x802E7900"
+   },
+   "215": {
+    "class": "TObjNpcHeroGovernor",
+    "constructor": "0x802E7900"
+   },
+   "274": {
+    "class": "TObjNpcHeroAide",
+    "constructor": "0x802F548C"
+   },
+   "51": {
+    "class": "TObjNpcEnemy",
+    "constructor": "0x801A55EC"
+   }
+  },
+  "15": {
+   "8": {
+    "class": "TObjNpcMaleBase",
+    "constructor": "0x800A81C8"
+   },
+   "51": {
+    "class": "TObjNpcEnemy",
+    "constructor": "0x801A55EC"
+   }
+  }
+ }
+}

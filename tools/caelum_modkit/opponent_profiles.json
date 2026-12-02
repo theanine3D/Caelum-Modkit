@@ -1,0 +1,4176 @@
+{
+  "schema": 1,
+  "sources": {
+    "pal": {
+      "card_table_sha256": "fde9ab0e6b8d75bc1939ce6722dcf6d856f80390dba6ca1c87844d25d7b0748f",
+      "ai_sha256": "b39b3d807b75249f4ed8b92da45dd6756a28d47f1f140d70721353953afbc395"
+    },
+    "usa": {
+      "card_table_sha256": "73daae7b347cce468de99c584675bf783c2787f4728f393d071dbb92162f3ac7",
+      "ai_sha256": "b39b3d807b75249f4ed8b92da45dd6756a28d47f1f140d70721353953afbc395"
+    },
+    "japan": {
+      "card_table_sha256": "c88b4a69a5f9915d27ece2fe89c07157ff7d7339df1f8ae19ab5f4ef96717efc",
+      "ai_sha256": "b39b3d807b75249f4ed8b92da45dd6756a28d47f1f140d70721353953afbc395"
+    }
+  },
+  "cards": {
+    "1": {
+      "type": 0,
+      "name": "Orland"
+    },
+    "2": {
+      "type": 0,
+      "name": "Kranz"
+    },
+    "3": {
+      "type": 0,
+      "name": "Ino'lis"
+    },
+    "4": {
+      "type": 0,
+      "name": "Sil'fer"
+    },
+    "5": {
+      "type": 0,
+      "name": "Guykild"
+    },
+    "6": {
+      "type": 0,
+      "name": "Kylria"
+    },
+    "7": {
+      "type": 1,
+      "name": "Lura"
+    },
+    "8": {
+      "type": 1,
+      "name": "Break"
+    },
+    "9": {
+      "type": 2,
+      "name": "Saber"
+    },
+    "10": {
+      "type": 2,
+      "name": "Handgun"
+    },
+    "11": {
+      "type": 2,
+      "name": "Slicer"
+    },
+    "12": {
+      "type": 2,
+      "name": "Mechgun"
+    },
+    "13": {
+      "type": 2,
+      "name": "Double Saber"
+    },
+    "14": {
+      "type": 2,
+      "name": "Photon Claw"
+    },
+    "15": {
+      "type": 2,
+      "name": "DB's Saber"
+    },
+    "16": {
+      "type": 2,
+      "name": "Soul Eater"
+    },
+    "17": {
+      "type": 2,
+      "name": "Inferno Bazooka"
+    },
+    "18": {
+      "type": 2,
+      "name": "Agito"
+    },
+    "19": {
+      "type": 2,
+      "name": "Akiko's Frying Pan"
+    },
+    "20": {
+      "type": 2,
+      "name": "P-Arm's Blade"
+    },
+    "21": {
+      "type": 2,
+      "name": "P-Blade+"
+    },
+    "22": {
+      "type": 2,
+      "name": "Mag"
+    },
+    "23": {
+      "type": 2,
+      "name": "Shield"
+    },
+    "24": {
+      "type": 5,
+      "name": "Dice Fever +"
+    },
+    "25": {
+      "type": 5,
+      "name": "Rich +"
+    },
+    "26": {
+      "type": 5,
+      "name": "Charity +"
+    },
+    "27": {
+      "type": 3,
+      "name": "Assassin+"
+    },
+    "28": {
+      "type": 2,
+      "name": "Sonic Knuckle +"
+    },
+    "29": {
+      "type": 2,
+      "name": "BEARS CANE +"
+    },
+    "30": {
+      "type": 2,
+      "name": "Regenerate Gear"
+    },
+    "31": {
+      "type": 2,
+      "name": "WINDMILL +"
+    },
+    "32": {
+      "type": 2,
+      "name": "Madam's Umbrella +"
+    },
+    "33": {
+      "type": 2,
+      "name": "Meteor Smash +"
+    },
+    "34": {
+      "type": 2,
+      "name": "DB's Shield"
+    },
+    "35": {
+      "type": 2,
+      "name": "Combat Gear"
+    },
+    "36": {
+      "type": 2,
+      "name": "S-STILL SHIELD +"
+    },
+    "37": {
+      "type": 2,
+      "name": "Rika's Claw +"
+    },
+    "38": {
+      "type": 2,
+      "name": "C-Bringer's Rifle +"
+    },
+    "39": {
+      "type": 3,
+      "name": "Recon +"
+    },
+    "40": {
+      "type": 2,
+      "name": "Sword"
+    },
+    "41": {
+      "type": 2,
+      "name": "Partisan"
+    },
+    "42": {
+      "type": 3,
+      "name": "Gibbles +"
+    },
+    "43": {
+      "type": 3,
+      "name": "Mericarol +"
+    },
+    "44": {
+      "type": 2,
+      "name": "Dagger"
+    },
+    "45": {
+      "type": 2,
+      "name": "Twin Braze"
+    },
+    "46": {
+      "type": 2,
+      "name": "Oroti Agito"
+    },
+    "47": {
+      "type": 3,
+      "name": "Pofuilly Slime +"
+    },
+    "48": {
+      "type": 2,
+      "name": "Vayu"
+    },
+    "49": {
+      "type": 3,
+      "name": "Rag Rappy +"
+    },
+    "50": {
+      "type": 3,
+      "name": "Sinow Beat +"
+    },
+    "51": {
+      "type": 3,
+      "name": "Indi Belra +"
+    },
+    "52": {
+      "type": 2,
+      "name": "Rifle"
+    },
+    "53": {
+      "type": 2,
+      "name": "Shot"
+    },
+    "54": {
+      "type": 3,
+      "name": "Nano Dragon +"
+    },
+    "55": {
+      "type": 3,
+      "name": "Hallo Rappy +"
+    },
+    "56": {
+      "type": 2,
+      "name": "Suppressed Gun"
+    },
+    "57": {
+      "type": 2,
+      "name": "Flame Visit"
+    },
+    "58": {
+      "type": 2,
+      "name": "C-Bringer's Rifle"
+    },
+    "59": {
+      "type": 3,
+      "name": "Chaos Bringer +"
+    },
+    "60": {
+      "type": 4,
+      "name": "Berserk +"
+    },
+    "61": {
+      "type": 2,
+      "name": "Madhu"
+    },
+    "62": {
+      "type": 4,
+      "name": "Thread +"
+    },
+    "63": {
+      "type": 4,
+      "name": "Counter +"
+    },
+    "64": {
+      "type": 2,
+      "name": "Cane"
+    },
+    "65": {
+      "type": 2,
+      "name": "Wand"
+    },
+    "66": {
+      "type": 2,
+      "name": "Rod"
+    },
+    "67": {
+      "type": 4,
+      "name": "Gather +"
+    },
+    "68": {
+      "type": 4,
+      "name": "Beat +"
+    },
+    "69": {
+      "type": 2,
+      "name": "Magical Piece"
+    },
+    "70": {
+      "type": 2,
+      "name": "C-Sorcerer's Cane"
+    },
+    "71": {
+      "type": 1,
+      "name": "???"
+    },
+    "72": {
+      "type": 1,
+      "name": "???"
+    },
+    "73": {
+      "type": 2,
+      "name": "Naga"
+    },
+    "74": {
+      "type": 1,
+      "name": "???"
+    },
+    "75": {
+      "type": 1,
+      "name": "???"
+    },
+    "76": {
+      "type": 1,
+      "name": "???"
+    },
+    "77": {
+      "type": 1,
+      "name": "???"
+    },
+    "78": {
+      "type": 1,
+      "name": "???"
+    },
+    "79": {
+      "type": 1,
+      "name": "???"
+    },
+    "80": {
+      "type": 1,
+      "name": "???"
+    },
+    "81": {
+      "type": 1,
+      "name": "???"
+    },
+    "82": {
+      "type": 1,
+      "name": "???"
+    },
+    "83": {
+      "type": 1,
+      "name": "???"
+    },
+    "84": {
+      "type": 4,
+      "name": "Meteor"
+    },
+    "86": {
+      "type": 3,
+      "name": "Booma"
+    },
+    "87": {
+      "type": 3,
+      "name": "Gobooma"
+    },
+    "88": {
+      "type": 3,
+      "name": "Gigobooma"
+    },
+    "89": {
+      "type": 3,
+      "name": "Savage Wolf"
+    },
+    "90": {
+      "type": 3,
+      "name": "Barbarous Wolf"
+    },
+    "91": {
+      "type": 3,
+      "name": "Rag Rappy"
+    },
+    "92": {
+      "type": 3,
+      "name": "Al Rappy"
+    },
+    "93": {
+      "type": 3,
+      "name": "Monest"
+    },
+    "94": {
+      "type": 3,
+      "name": "Mothmant"
+    },
+    "95": {
+      "type": 3,
+      "name": "Hildebear"
+    },
+    "96": {
+      "type": 3,
+      "name": "Hildeblue"
+    },
+    "97": {
+      "type": 3,
+      "name": "Evil Shark"
+    },
+    "98": {
+      "type": 3,
+      "name": "Pal Shark"
+    },
+    "99": {
+      "type": 3,
+      "name": "Guil Shark"
+    },
+    "100": {
+      "type": 3,
+      "name": "Poison Lily"
+    },
+    "101": {
+      "type": 3,
+      "name": "Nar Lily"
+    },
+    "102": {
+      "type": 3,
+      "name": "Grass Assassin"
+    },
+    "103": {
+      "type": 3,
+      "name": "Nano Dragon"
+    },
+    "104": {
+      "type": 3,
+      "name": "Pan Arms"
+    },
+    "105": {
+      "type": 3,
+      "name": "Hidoom"
+    },
+    "106": {
+      "type": 3,
+      "name": "Migium"
+    },
+    "107": {
+      "type": 3,
+      "name": "Pofuilly Slime"
+    },
+    "108": {
+      "type": 3,
+      "name": "Pouilly Slime"
+    },
+    "109": {
+      "type": 3,
+      "name": "Dubchic"
+    },
+    "110": {
+      "type": 3,
+      "name": "Gillchic"
+    },
+    "111": {
+      "type": 3,
+      "name": "Canadine"
+    },
+    "112": {
+      "type": 3,
+      "name": "Canane"
+    },
+    "113": {
+      "type": 3,
+      "name": "Sinow Beat"
+    },
+    "114": {
+      "type": 3,
+      "name": "Sinow Gold"
+    },
+    "115": {
+      "type": 3,
+      "name": "Garanz"
+    },
+    "116": {
+      "type": 3,
+      "name": "Dimenian"
+    },
+    "117": {
+      "type": 3,
+      "name": "La Dimenian"
+    },
+    "118": {
+      "type": 3,
+      "name": "So Dimenian"
+    },
+    "119": {
+      "type": 3,
+      "name": "Delsaber"
+    },
+    "120": {
+      "type": 3,
+      "name": "Claw"
+    },
+    "121": {
+      "type": 3,
+      "name": "Bulk"
+    },
+    "122": {
+      "type": 3,
+      "name": "Bulclaw"
+    },
+    "123": {
+      "type": 3,
+      "name": "Dark Belra"
+    },
+    "124": {
+      "type": 3,
+      "name": "Dark Gunner"
+    },
+    "125": {
+      "type": 3,
+      "name": "Death Gunner"
+    },
+    "126": {
+      "type": 3,
+      "name": "Chaos Sorcerer"
+    },
+    "127": {
+      "type": 3,
+      "name": "Chaos Bringer"
+    },
+    "138": {
+      "type": 4,
+      "name": "Attack"
+    },
+    "139": {
+      "type": 4,
+      "name": "Heavy Attack"
+    },
+    "140": {
+      "type": 4,
+      "name": "Slash"
+    },
+    "141": {
+      "type": 4,
+      "name": "Heavy Slash"
+    },
+    "142": {
+      "type": 4,
+      "name": "Assault"
+    },
+    "143": {
+      "type": 4,
+      "name": "Split Boost"
+    },
+    "144": {
+      "type": 4,
+      "name": "Punch"
+    },
+    "145": {
+      "type": 4,
+      "name": "Right Heavy Punch"
+    },
+    "146": {
+      "type": 4,
+      "name": "Left Heavy Punch"
+    },
+    "147": {
+      "type": 4,
+      "name": "Long Arm"
+    },
+    "148": {
+      "type": 4,
+      "name": "Snipe"
+    },
+    "149": {
+      "type": 4,
+      "name": "Round Slay"
+    },
+    "151": {
+      "type": 4,
+      "name": "Double Attack"
+    },
+    "152": {
+      "type": 4,
+      "name": "Rush"
+    },
+    "153": {
+      "type": 4,
+      "name": "Chaotic Attack"
+    },
+    "154": {
+      "type": 4,
+      "name": "Stab"
+    },
+    "156": {
+      "type": 4,
+      "name": "Cross Slay"
+    },
+    "157": {
+      "type": 4,
+      "name": "Attack 6"
+    },
+    "158": {
+      "type": 4,
+      "name": "Thread"
+    },
+    "160": {
+      "type": 4,
+      "name": "Charge"
+    },
+    "161": {
+      "type": 4,
+      "name": "Concentration"
+    },
+    "162": {
+      "type": 4,
+      "name": "Guom Trap"
+    },
+    "163": {
+      "type": 4,
+      "name": "Bind"
+    },
+    "164": {
+      "type": 4,
+      "name": "Critical"
+    },
+    "165": {
+      "type": 4,
+      "name": "TP Attack"
+    },
+    "166": {
+      "type": 4,
+      "name": "HP Attack"
+    },
+    "167": {
+      "type": 4,
+      "name": "Penetrate"
+    },
+    "170": {
+      "type": 4,
+      "name": "Kamikaze Attack"
+    },
+    "171": {
+      "type": 4,
+      "name": "Drain"
+    },
+    "172": {
+      "type": 4,
+      "name": "Half Attack"
+    },
+    "173": {
+      "type": 4,
+      "name": "Card Back"
+    },
+    "174": {
+      "type": 4,
+      "name": "Heavy Blow"
+    },
+    "177": {
+      "type": 4,
+      "name": "Berserk"
+    },
+    "178": {
+      "type": 4,
+      "name": "Ghost Blast"
+    },
+    "179": {
+      "type": 4,
+      "name": "Double-Edged Dice"
+    },
+    "180": {
+      "type": 4,
+      "name": "Acid"
+    },
+    "182": {
+      "type": 4,
+      "name": "Overswing"
+    },
+    "183": {
+      "type": 4,
+      "name": "Mighty Knuckle"
+    },
+    "184": {
+      "type": 4,
+      "name": "Madness"
+    },
+    "185": {
+      "type": 4,
+      "name": "Damaged Blow"
+    },
+    "186": {
+      "type": 4,
+      "name": "Unit Blow"
+    },
+    "187": {
+      "type": 4,
+      "name": "Blood Suck"
+    },
+    "188": {
+      "type": 4,
+      "name": "Knock Out"
+    },
+    "192": {
+      "type": 4,
+      "name": "Curse"
+    },
+    "193": {
+      "type": 4,
+      "name": "Combo"
+    },
+    "195": {
+      "type": 4,
+      "name": "Technique"
+    },
+    "196": {
+      "type": 4,
+      "name": "Double Technique"
+    },
+    "197": {
+      "type": 4,
+      "name": "Guard"
+    },
+    "198": {
+      "type": 4,
+      "name": "Dodge"
+    },
+    "199": {
+      "type": 4,
+      "name": "Cancel"
+    },
+    "202": {
+      "type": 4,
+      "name": "Protection"
+    },
+    "203": {
+      "type": 4,
+      "name": "Wall"
+    },
+    "204": {
+      "type": 4,
+      "name": "Reduction"
+    },
+    "207": {
+      "type": 4,
+      "name": "Companion"
+    },
+    "208": {
+      "type": 4,
+      "name": "TP Defense"
+    },
+    "209": {
+      "type": 4,
+      "name": "HP Defense"
+    },
+    "210": {
+      "type": 4,
+      "name": "Defender"
+    },
+    "212": {
+      "type": 4,
+      "name": "Avert"
+    },
+    "213": {
+      "type": 4,
+      "name": "Friend Recovery"
+    },
+    "214": {
+      "type": 4,
+      "name": "Piety"
+    },
+    "216": {
+      "type": 4,
+      "name": "Foie"
+    },
+    "217": {
+      "type": 4,
+      "name": "Gifoie"
+    },
+    "218": {
+      "type": 4,
+      "name": "Rafoie"
+    },
+    "219": {
+      "type": 4,
+      "name": "Barta"
+    },
+    "220": {
+      "type": 4,
+      "name": "Gibarta"
+    },
+    "221": {
+      "type": 4,
+      "name": "Rabarta"
+    },
+    "222": {
+      "type": 4,
+      "name": "Zonde"
+    },
+    "223": {
+      "type": 4,
+      "name": "Gizonde"
+    },
+    "224": {
+      "type": 4,
+      "name": "Razonde"
+    },
+    "225": {
+      "type": 4,
+      "name": "Resta"
+    },
+    "226": {
+      "type": 4,
+      "name": "Anti"
+    },
+    "228": {
+      "type": 4,
+      "name": "Grants"
+    },
+    "229": {
+      "type": 4,
+      "name": "Megid"
+    },
+    "230": {
+      "type": 4,
+      "name": "Shifta"
+    },
+    "231": {
+      "type": 4,
+      "name": "Estlla"
+    },
+    "232": {
+      "type": 4,
+      "name": "Farlla"
+    },
+    "233": {
+      "type": 4,
+      "name": "Golla"
+    },
+    "234": {
+      "type": 4,
+      "name": "Pilla"
+    },
+    "235": {
+      "type": 4,
+      "name": "Leilla"
+    },
+    "236": {
+      "type": 4,
+      "name": "Mylla Youlla"
+    },
+    "237": {
+      "type": 4,
+      "name": "Earthquake"
+    },
+    "238": {
+      "type": 4,
+      "name": "Shock Wave"
+    },
+    "239": {
+      "type": 4,
+      "name": "Tornado"
+    },
+    "240": {
+      "type": 4,
+      "name": "Tempest"
+    },
+    "241": {
+      "type": 4,
+      "name": "Last Judgement"
+    },
+    "242": {
+      "type": 4,
+      "name": "Explosion"
+    },
+    "243": {
+      "type": 4,
+      "name": "Punishment"
+    },
+    "244": {
+      "type": 4,
+      "name": "Traitor"
+    },
+    "245": {
+      "type": 5,
+      "name": "Dice Half"
+    },
+    "246": {
+      "type": 5,
+      "name": "Dice+1"
+    },
+    "247": {
+      "type": 5,
+      "name": "Dice Fever"
+    },
+    "248": {
+      "type": 5,
+      "name": "Card Return"
+    },
+    "249": {
+      "type": 5,
+      "name": "Land Price"
+    },
+    "250": {
+      "type": 5,
+      "name": "Powerless Rain"
+    },
+    "251": {
+      "type": 5,
+      "name": "Brave Wind"
+    },
+    "252": {
+      "type": 5,
+      "name": "Silent Colosseum"
+    },
+    "253": {
+      "type": 5,
+      "name": "Resistance"
+    },
+    "254": {
+      "type": 5,
+      "name": "Independent"
+    },
+    "255": {
+      "type": 5,
+      "name": "Assistless"
+    },
+    "256": {
+      "type": 5,
+      "name": "ATK Dice 2"
+    },
+    "257": {
+      "type": 5,
+      "name": "Deflation"
+    },
+    "258": {
+      "type": 5,
+      "name": "Inflation"
+    },
+    "259": {
+      "type": 5,
+      "name": "Exchange"
+    },
+    "260": {
+      "type": 5,
+      "name": "Influence"
+    },
+    "261": {
+      "type": 5,
+      "name": "Skip Set"
+    },
+    "262": {
+      "type": 5,
+      "name": "Skip Move"
+    },
+    "263": {
+      "type": 5,
+      "name": "Fly"
+    },
+    "264": {
+      "type": 5,
+      "name": "Necromancer"
+    },
+    "265": {
+      "type": 5,
+      "name": "Permission"
+    },
+    "266": {
+      "type": 5,
+      "name": "Shuffle All"
+    },
+    "267": {
+      "type": 5,
+      "name": "Legacy"
+    },
+    "268": {
+      "type": 5,
+      "name": "Assist Reverse"
+    },
+    "269": {
+      "type": 5,
+      "name": "Stamina"
+    },
+    "270": {
+      "type": 5,
+      "name": "AP Absorption"
+    },
+    "271": {
+      "type": 5,
+      "name": "Heavy Fog"
+    },
+    "272": {
+      "type": 0,
+      "name": "Saligun"
+    },
+    "273": {
+      "type": 0,
+      "name": "Relmitos"
+    },
+    "274": {
+      "type": 0,
+      "name": "Viviana"
+    },
+    "275": {
+      "type": 0,
+      "name": "Teifu"
+    },
+    "276": {
+      "type": 0,
+      "name": "Stella"
+    },
+    "277": {
+      "type": 0,
+      "name": "Glustar"
+    },
+    "278": {
+      "type": 1,
+      "name": "Endu"
+    },
+    "279": {
+      "type": 1,
+      "name": "Hyze"
+    },
+    "280": {
+      "type": 1,
+      "name": "Rufina"
+    },
+    "281": {
+      "type": 1,
+      "name": "Peko"
+    },
+    "282": {
+      "type": 1,
+      "name": "Creinu"
+    },
+    "283": {
+      "type": 1,
+      "name": "Reiz"
+    },
+    "284": {
+      "type": 1,
+      "name": "Rio"
+    },
+    "285": {
+      "type": 1,
+      "name": "Memoru"
+    },
+    "286": {
+      "type": 1,
+      "name": "K.C."
+    },
+    "287": {
+      "type": 1,
+      "name": "Ohgun"
+    },
+    "289": {
+      "type": 5,
+      "name": "Skip Act"
+    },
+    "290": {
+      "type": 2,
+      "name": "Lavis Cannon"
+    },
+    "291": {
+      "type": 2,
+      "name": "Heaven Punisher"
+    },
+    "292": {
+      "type": 2,
+      "name": "Psycho Wand"
+    },
+    "293": {
+      "type": 5,
+      "name": "Trash 1"
+    },
+    "294": {
+      "type": 5,
+      "name": "Empty Hand"
+    },
+    "295": {
+      "type": 5,
+      "name": "Hitman"
+    },
+    "296": {
+      "type": 5,
+      "name": "Assist Trash"
+    },
+    "297": {
+      "type": 5,
+      "name": "Shuffle Group"
+    },
+    "298": {
+      "type": 5,
+      "name": "Assist Vanish"
+    },
+    "299": {
+      "type": 5,
+      "name": "Charity"
+    },
+    "300": {
+      "type": 5,
+      "name": "Inheritance"
+    },
+    "301": {
+      "type": 5,
+      "name": "Fix"
+    },
+    "302": {
+      "type": 5,
+      "name": "Muscular"
+    },
+    "303": {
+      "type": 5,
+      "name": "Change Body"
+    },
+    "304": {
+      "type": 5,
+      "name": "God Whim"
+    },
+    "305": {
+      "type": 5,
+      "name": "Gold Rush"
+    },
+    "306": {
+      "type": 5,
+      "name": "Assist Return"
+    },
+    "307": {
+      "type": 5,
+      "name": "Requiem"
+    },
+    "308": {
+      "type": 5,
+      "name": "Ransom"
+    },
+    "309": {
+      "type": 5,
+      "name": "Simple"
+    },
+    "310": {
+      "type": 5,
+      "name": "Slow Time"
+    },
+    "311": {
+      "type": 5,
+      "name": "Skip Draw"
+    },
+    "312": {
+      "type": 5,
+      "name": "Territory"
+    },
+    "313": {
+      "type": 5,
+      "name": "Old Type"
+    },
+    "314": {
+      "type": 5,
+      "name": "Flatland"
+    },
+    "315": {
+      "type": 5,
+      "name": "Immortality"
+    },
+    "316": {
+      "type": 5,
+      "name": "Snail Pace"
+    },
+    "317": {
+      "type": 5,
+      "name": "Tech Field"
+    },
+    "318": {
+      "type": 5,
+      "name": "Forest Rain"
+    },
+    "319": {
+      "type": 5,
+      "name": "Cave Wind"
+    },
+    "320": {
+      "type": 5,
+      "name": "Mine Brightness"
+    },
+    "321": {
+      "type": 5,
+      "name": "Ruin Darkness"
+    },
+    "322": {
+      "type": 5,
+      "name": "Saber Dance"
+    },
+    "323": {
+      "type": 5,
+      "name": "Bullet Storm"
+    },
+    "324": {
+      "type": 5,
+      "name": "Cane Palace"
+    },
+    "325": {
+      "type": 5,
+      "name": "Giant Garden"
+    },
+    "326": {
+      "type": 5,
+      "name": "March of the Meek"
+    },
+    "328": {
+      "type": 5,
+      "name": "Support"
+    },
+    "330": {
+      "type": 5,
+      "name": "Rich"
+    },
+    "331": {
+      "type": 5,
+      "name": "Reverse Card"
+    },
+    "332": {
+      "type": 5,
+      "name": "Vengeance"
+    },
+    "333": {
+      "type": 5,
+      "name": "Squeeze"
+    },
+    "334": {
+      "type": 5,
+      "name": "Homesick"
+    },
+    "335": {
+      "type": 2,
+      "name": "Diska of Liberator"
+    },
+    "336": {
+      "type": 2,
+      "name": "Custom Ray VOO"
+    },
+    "337": {
+      "type": 2,
+      "name": "LK14 Combat"
+    },
+    "338": {
+      "type": 2,
+      "name": "Sonic Knuckle"
+    },
+    "339": {
+      "type": 2,
+      "name": "Delsaber's Buster"
+    },
+    "340": {
+      "type": 2,
+      "name": "Harisen Battle Fan"
+    },
+    "341": {
+      "type": 2,
+      "name": "Akiko's Wok"
+    },
+    "342": {
+      "type": 2,
+      "name": "Toy Hammer"
+    },
+    "343": {
+      "type": 2,
+      "name": "Huge Battle Fan"
+    },
+    "344": {
+      "type": 2,
+      "name": "Crazy Tune"
+    },
+    "345": {
+      "type": 2,
+      "name": "Twin Chakram"
+    },
+    "346": {
+      "type": 2,
+      "name": "Akiko's Wok Set"
+    },
+    "347": {
+      "type": 2,
+      "name": "Flight Fan"
+    },
+    "348": {
+      "type": 2,
+      "name": "Samba Maracas"
+    },
+    "350": {
+      "type": 2,
+      "name": "Chameleon Scythe"
+    },
+    "351": {
+      "type": 2,
+      "name": "Morning Glory"
+    },
+    "352": {
+      "type": 2,
+      "name": "Rainbow Baton"
+    },
+    "353": {
+      "type": 2,
+      "name": "Rappy's Fan"
+    },
+    "354": {
+      "type": 2,
+      "name": "Booma's Claw"
+    },
+    "355": {
+      "type": 2,
+      "name": "Amore Rose"
+    },
+    "356": {
+      "type": 2,
+      "name": "Flowen's Sword"
+    },
+    "357": {
+      "type": 2,
+      "name": "Cross Scar"
+    },
+    "358": {
+      "type": 2,
+      "name": "Gae Bolg"
+    },
+    "359": {
+      "type": 2,
+      "name": "S-Beat's Blade"
+    },
+    "360": {
+      "type": 2,
+      "name": "Chain Sword"
+    },
+    "361": {
+      "type": 2,
+      "name": "Ancient Saber"
+    },
+    "362": {
+      "type": 2,
+      "name": "Yamigarasu"
+    },
+    "363": {
+      "type": 2,
+      "name": "Meteor Cudgel"
+    },
+    "364": {
+      "type": 2,
+      "name": "Monkey King Bar"
+    },
+    "365": {
+      "type": 2,
+      "name": "Double Cannon"
+    },
+    "366": {
+      "type": 2,
+      "name": "Tsumikiri J-Sword"
+    },
+    "367": {
+      "type": 2,
+      "name": "Lavis Blades"
+    },
+    "368": {
+      "type": 2,
+      "name": "Flight Cutter"
+    },
+    "369": {
+      "type": 2,
+      "name": "Rocket Punch"
+    },
+    "370": {
+      "type": 2,
+      "name": "Dragon's Claw"
+    },
+    "371": {
+      "type": 2,
+      "name": "Musashi"
+    },
+    "372": {
+      "type": 2,
+      "name": "Sange Yasha"
+    },
+    "373": {
+      "type": 2,
+      "name": "Sange"
+    },
+    "374": {
+      "type": 2,
+      "name": "Yasha"
+    },
+    "375": {
+      "type": 2,
+      "name": "Lightning Partisan"
+    },
+    "376": {
+      "type": 2,
+      "name": "Rika's Claw"
+    },
+    "377": {
+      "type": 2,
+      "name": "Demolition Comet"
+    },
+    "378": {
+      "type": 2,
+      "name": "Dark Flow"
+    },
+    "379": {
+      "type": 2,
+      "name": "T-Assassin's Sabers"
+    },
+    "380": {
+      "type": 2,
+      "name": "Visk-235W"
+    },
+    "381": {
+      "type": 2,
+      "name": "Meteor Smash"
+    },
+    "382": {
+      "type": 2,
+      "name": "Spread Needle"
+    },
+    "383": {
+      "type": 2,
+      "name": "Egg Blaster"
+    },
+    "384": {
+      "type": 2,
+      "name": "Frozen Shooter"
+    },
+    "385": {
+      "type": 2,
+      "name": "Anti-Android Rifle"
+    },
+    "386": {
+      "type": 2,
+      "name": "Guld Milla"
+    },
+    "387": {
+      "type": 2,
+      "name": "Belra Cannon"
+    },
+    "388": {
+      "type": 2,
+      "name": "Yasminkov 3000R"
+    },
+    "389": {
+      "type": 2,
+      "name": "Baranz Launcher"
+    },
+    "390": {
+      "type": 2,
+      "name": "Yasminkov 2000H"
+    },
+    "391": {
+      "type": 2,
+      "name": "Power Maser"
+    },
+    "392": {
+      "type": 2,
+      "name": "Guilty Light"
+    },
+    "393": {
+      "type": 2,
+      "name": "Red Scorpio"
+    },
+    "394": {
+      "type": 2,
+      "name": "NUG2000-Bazooka"
+    },
+    "395": {
+      "type": 2,
+      "name": "Gi Gue Bazooka"
+    },
+    "396": {
+      "type": 2,
+      "name": "Dark Meteor"
+    },
+    "397": {
+      "type": 2,
+      "name": "Club of Zumiuran"
+    },
+    "398": {
+      "type": 2,
+      "name": "Battle Verge"
+    },
+    "399": {
+      "type": 2,
+      "name": "Ice Staff Dagon"
+    },
+    "400": {
+      "type": 2,
+      "name": "Caduceus"
+    },
+    "401": {
+      "type": 2,
+      "name": "Sting Tip"
+    },
+    "402": {
+      "type": 2,
+      "name": "Prophets of Motav"
+    },
+    "403": {
+      "type": 2,
+      "name": "Twinkle Star"
+    },
+    "404": {
+      "type": 2,
+      "name": "Talis"
+    },
+    "405": {
+      "type": 2,
+      "name": "Mahu"
+    },
+    "406": {
+      "type": 2,
+      "name": "Hitogata Kosiki"
+    },
+    "407": {
+      "type": 2,
+      "name": "Guardianna"
+    },
+    "408": {
+      "type": 2,
+      "name": "Gal Wind"
+    },
+    "409": {
+      "type": 2,
+      "name": "Dark Bridge"
+    },
+    "410": {
+      "type": 2,
+      "name": "Technical Crozier"
+    },
+    "411": {
+      "type": 2,
+      "name": "Evil Curst"
+    },
+    "412": {
+      "type": 2,
+      "name": "Hildeblue's Cane"
+    },
+    "413": {
+      "type": 2,
+      "name": "Demonic Fork"
+    },
+    "414": {
+      "type": 2,
+      "name": "Plantain Fan"
+    },
+    "415": {
+      "type": 2,
+      "name": "Striker of Chao"
+    },
+    "416": {
+      "type": 2,
+      "name": "Broom"
+    },
+    "417": {
+      "type": 2,
+      "name": "Branch of Paku Paku"
+    },
+    "418": {
+      "type": 2,
+      "name": "Famitsu"
+    },
+    "419": {
+      "type": 2,
+      "name": "Barrier"
+    },
+    "420": {
+      "type": 2,
+      "name": "Soul Barrier"
+    },
+    "421": {
+      "type": 2,
+      "name": "Divinity Barrier"
+    },
+    "422": {
+      "type": 2,
+      "name": "Red Ring"
+    },
+    "423": {
+      "type": 2,
+      "name": "Tripolic Shield"
+    },
+    "424": {
+      "type": 2,
+      "name": "God's Shield Genbu"
+    },
+    "425": {
+      "type": 2,
+      "name": "Shifta Merge"
+    },
+    "426": {
+      "type": 2,
+      "name": "Custom Barrier V.OO"
+    },
+    "427": {
+      "type": 2,
+      "name": "Flowen's Shield"
+    },
+    "428": {
+      "type": 2,
+      "name": "Shield of Delsaber"
+    },
+    "429": {
+      "type": 2,
+      "name": "Garuda"
+    },
+    "430": {
+      "type": 2,
+      "name": "Bhirava"
+    },
+    "431": {
+      "type": 2,
+      "name": "Ravana"
+    },
+    "432": {
+      "type": 2,
+      "name": "Soniti"
+    },
+    "433": {
+      "type": 2,
+      "name": "Pitri"
+    },
+    "434": {
+      "type": 2,
+      "name": "Churel"
+    },
+    "435": {
+      "type": 2,
+      "name": "Preta"
+    },
+    "436": {
+      "type": 2,
+      "name": "Opa-Opa"
+    },
+    "437": {
+      "type": 2,
+      "name": "Omochao"
+    },
+    "438": {
+      "type": 2,
+      "name": "Kapu Kapu"
+    },
+    "439": {
+      "type": 2,
+      "name": "Chao"
+    },
+    "440": {
+      "type": 2,
+      "name": "Chu Chu"
+    },
+    "441": {
+      "type": 2,
+      "name": "Pian"
+    },
+    "442": {
+      "type": 2,
+      "name": "Diva"
+    },
+    "443": {
+      "type": 2,
+      "name": "Rati"
+    },
+    "444": {
+      "type": 2,
+      "name": "Savitri"
+    },
+    "445": {
+      "type": 2,
+      "name": "Pushan"
+    },
+    "446": {
+      "type": 2,
+      "name": "Rukmin"
+    },
+    "447": {
+      "type": 2,
+      "name": "Diwari"
+    },
+    "448": {
+      "type": 2,
+      "name": "Nidra"
+    },
+    "449": {
+      "type": 2,
+      "name": "Sato"
+    },
+    "450": {
+      "type": 2,
+      "name": "Bhima"
+    },
+    "451": {
+      "type": 2,
+      "name": "Genesis"
+    },
+    "452": {
+      "type": 2,
+      "name": "Sega Saturn"
+    },
+    "453": {
+      "type": 2,
+      "name": "Dreamcast"
+    },
+    "454": {
+      "type": 3,
+      "name": "Bartle"
+    },
+    "455": {
+      "type": 3,
+      "name": "Barble"
+    },
+    "456": {
+      "type": 3,
+      "name": "Tollaw"
+    },
+    "457": {
+      "type": 3,
+      "name": "El Rappy"
+    },
+    "458": {
+      "type": 3,
+      "name": "Pal Rappy"
+    },
+    "459": {
+      "type": 3,
+      "name": "Mothvert"
+    },
+    "460": {
+      "type": 3,
+      "name": "Mothvist"
+    },
+    "461": {
+      "type": 3,
+      "name": "Gulgus"
+    },
+    "462": {
+      "type": 3,
+      "name": "Gulgus-gue"
+    },
+    "463": {
+      "type": 3,
+      "name": "Hildelt"
+    },
+    "464": {
+      "type": 3,
+      "name": "Hildetorr"
+    },
+    "465": {
+      "type": 3,
+      "name": "Vulmer"
+    },
+    "466": {
+      "type": 3,
+      "name": "Govulmer"
+    },
+    "467": {
+      "type": 3,
+      "name": "Melqueek"
+    },
+    "468": {
+      "type": 3,
+      "name": "Ob Lily"
+    },
+    "469": {
+      "type": 3,
+      "name": "Mil Lily"
+    },
+    "470": {
+      "type": 3,
+      "name": "Crimson Assassin"
+    },
+    "471": {
+      "type": 3,
+      "name": "Dubchich"
+    },
+    "472": {
+      "type": 3,
+      "name": "Dark Bringer"
+    },
+    "473": {
+      "type": 3,
+      "name": "Gillchich"
+    },
+    "474": {
+      "type": 3,
+      "name": "Sinow Blue"
+    },
+    "475": {
+      "type": 3,
+      "name": "Sinow Red"
+    },
+    "476": {
+      "type": 3,
+      "name": "Canabin"
+    },
+    "477": {
+      "type": 3,
+      "name": "Canune"
+    },
+    "478": {
+      "type": 3,
+      "name": "Baranz"
+    },
+    "479": {
+      "type": 3,
+      "name": "Arlan"
+    },
+    "480": {
+      "type": 3,
+      "name": "Merlan"
+    },
+    "481": {
+      "type": 3,
+      "name": "Del-D"
+    },
+    "482": {
+      "type": 3,
+      "name": "Gran Sorcerer"
+    },
+    "483": {
+      "type": 3,
+      "name": "Indi Belra"
+    },
+    "484": {
+      "type": 3,
+      "name": "Love Rappy"
+    },
+    "485": {
+      "type": 3,
+      "name": "Gee"
+    },
+    "486": {
+      "type": 3,
+      "name": "Gi Gue"
+    },
+    "487": {
+      "type": 3,
+      "name": "Ul Gibbon"
+    },
+    "488": {
+      "type": 3,
+      "name": "Zol Gibbon"
+    },
+    "489": {
+      "type": 3,
+      "name": "Gibbles"
+    },
+    "490": {
+      "type": 3,
+      "name": "Merillia"
+    },
+    "491": {
+      "type": 3,
+      "name": "Meriltas"
+    },
+    "492": {
+      "type": 3,
+      "name": "Mericarol"
+    },
+    "493": {
+      "type": 3,
+      "name": "Dolmolm"
+    },
+    "494": {
+      "type": 3,
+      "name": "Dolmdarl"
+    },
+    "495": {
+      "type": 3,
+      "name": "Sinow Berill"
+    },
+    "496": {
+      "type": 3,
+      "name": "Sinow Spigell"
+    },
+    "497": {
+      "type": 3,
+      "name": "Recon"
+    },
+    "498": {
+      "type": 3,
+      "name": "Recobox"
+    },
+    "499": {
+      "type": 3,
+      "name": "Sinow Zoa"
+    },
+    "500": {
+      "type": 3,
+      "name": "Sinow Zele"
+    },
+    "501": {
+      "type": 3,
+      "name": "Deldepth"
+    },
+    "502": {
+      "type": 3,
+      "name": "Morfos"
+    },
+    "503": {
+      "type": 3,
+      "name": "Delbiter"
+    },
+    "504": {
+      "type": 3,
+      "name": "St. Rappy"
+    },
+    "505": {
+      "type": 3,
+      "name": "Hallo Rappy"
+    },
+    "506": {
+      "type": 3,
+      "name": "Egg Rappy"
+    },
+    "507": {
+      "type": 3,
+      "name": "Merikle"
+    },
+    "508": {
+      "type": 3,
+      "name": "Mericus"
+    },
+    "509": {
+      "type": 3,
+      "name": "Del Lily"
+    },
+    "510": {
+      "type": 3,
+      "name": "Il Gil"
+    },
+    "511": {
+      "type": 3,
+      "name": "Epsilon"
+    },
+    "512": {
+      "type": 3,
+      "name": "Dubwitch"
+    },
+    "513": {
+      "type": 3,
+      "name": "Duvuik"
+    },
+    "514": {
+      "type": 4,
+      "name": "Lock on 1"
+    },
+    "515": {
+      "type": 4,
+      "name": "Lock on 2"
+    },
+    "516": {
+      "type": 4,
+      "name": "Lock on 3"
+    },
+    "517": {
+      "type": 4,
+      "name": "Change Attack"
+    },
+    "518": {
+      "type": 4,
+      "name": "Shock Blow"
+    },
+    "519": {
+      "type": 4,
+      "name": "Bind Kill"
+    },
+    "520": {
+      "type": 4,
+      "name": "Rage"
+    },
+    "521": {
+      "type": 4,
+      "name": "Acceleration"
+    },
+    "522": {
+      "type": 4,
+      "name": "Snatch"
+    },
+    "523": {
+      "type": 4,
+      "name": "FL Attack"
+    },
+    "524": {
+      "type": 4,
+      "name": "NA Attack"
+    },
+    "525": {
+      "type": 4,
+      "name": "AB Attack"
+    },
+    "526": {
+      "type": 4,
+      "name": "MC Attack"
+    },
+    "527": {
+      "type": 4,
+      "name": "DK Attack"
+    },
+    "528": {
+      "type": 4,
+      "name": "SW Attack"
+    },
+    "529": {
+      "type": 4,
+      "name": "GN Attack"
+    },
+    "530": {
+      "type": 4,
+      "name": "CN Attack"
+    },
+    "531": {
+      "type": 4,
+      "name": "SH Attack"
+    },
+    "532": {
+      "type": 4,
+      "name": "Hand Break"
+    },
+    "533": {
+      "type": 4,
+      "name": "Virus"
+    },
+    "534": {
+      "type": 4,
+      "name": "Drop"
+    },
+    "535": {
+      "type": 4,
+      "name": "First Attack"
+    },
+    "536": {
+      "type": 4,
+      "name": "Duel Strike"
+    },
+    "537": {
+      "type": 4,
+      "name": "Invalid"
+    },
+    "538": {
+      "type": 4,
+      "name": "Survival"
+    },
+    "539": {
+      "type": 4,
+      "name": "Solid"
+    },
+    "540": {
+      "type": 4,
+      "name": "Patience"
+    },
+    "541": {
+      "type": 4,
+      "name": "Defense 7"
+    },
+    "542": {
+      "type": 4,
+      "name": "NA Guard"
+    },
+    "543": {
+      "type": 4,
+      "name": "AB Guard"
+    },
+    "544": {
+      "type": 4,
+      "name": "MC Guard"
+    },
+    "545": {
+      "type": 4,
+      "name": "DK Guard"
+    },
+    "546": {
+      "type": 4,
+      "name": "SW Guard"
+    },
+    "547": {
+      "type": 4,
+      "name": "GN Guard"
+    },
+    "548": {
+      "type": 4,
+      "name": "CN Guard"
+    },
+    "549": {
+      "type": 4,
+      "name": "Treatment"
+    },
+    "550": {
+      "type": 4,
+      "name": "Reflection"
+    },
+    "551": {
+      "type": 4,
+      "name": "Counter"
+    },
+    "552": {
+      "type": 4,
+      "name": "SP Counter"
+    },
+    "553": {
+      "type": 4,
+      "name": "Gather"
+    },
+    "554": {
+      "type": 4,
+      "name": "Revenge"
+    },
+    "555": {
+      "type": 4,
+      "name": "Escape"
+    },
+    "556": {
+      "type": 4,
+      "name": "Grow Guard"
+    },
+    "558": {
+      "type": 4,
+      "name": "Exist"
+    },
+    "559": {
+      "type": 4,
+      "name": "Penetrate Return"
+    },
+    "560": {
+      "type": 4,
+      "name": "Penetrate Guard"
+    },
+    "561": {
+      "type": 4,
+      "name": "Punch Return"
+    },
+    "562": {
+      "type": 4,
+      "name": "Punch Guard"
+    },
+    "563": {
+      "type": 4,
+      "name": "Change Guard"
+    },
+    "564": {
+      "type": 4,
+      "name": "Resist"
+    },
+    "565": {
+      "type": 4,
+      "name": "Decline"
+    },
+    "566": {
+      "type": 4,
+      "name": "Bequeath"
+    },
+    "567": {
+      "type": 4,
+      "name": "Weakness"
+    },
+    "568": {
+      "type": 4,
+      "name": "Together"
+    },
+    "569": {
+      "type": 4,
+      "name": "Reversal"
+    },
+    "570": {
+      "type": 4,
+      "name": "Inversion"
+    },
+    "571": {
+      "type": 4,
+      "name": "Cheer"
+    },
+    "572": {
+      "type": 4,
+      "name": "Seal"
+    },
+    "573": {
+      "type": 4,
+      "name": "Duel Guard"
+    },
+    "574": {
+      "type": 4,
+      "name": "Aegis Guard"
+    },
+    "575": {
+      "type": 5,
+      "name": "Quick Time"
+    },
+    "576": {
+      "type": 5,
+      "name": "Bomb"
+    },
+    "577": {
+      "type": 5,
+      "name": "Skip Turn"
+    },
+    "578": {
+      "type": 5,
+      "name": "Battle Royale"
+    },
+    "579": {
+      "type": 2,
+      "name": "Red Saber"
+    },
+    "580": {
+      "type": 2,
+      "name": "Elysion"
+    },
+    "581": {
+      "type": 2,
+      "name": "Flower Bouquet"
+    },
+    "582": {
+      "type": 2,
+      "name": "Durandal"
+    },
+    "583": {
+      "type": 2,
+      "name": "Kaladbolg"
+    },
+    "584": {
+      "type": 2,
+      "name": "Red Sword"
+    },
+    "585": {
+      "type": 2,
+      "name": "Victor Axe"
+    },
+    "586": {
+      "type": 2,
+      "name": "Zanba"
+    },
+    "587": {
+      "type": 2,
+      "name": "Sealed J-Sword"
+    },
+    "588": {
+      "type": 2,
+      "name": "Last Survivor"
+    },
+    "589": {
+      "type": 2,
+      "name": "Dragon Slayer"
+    },
+    "590": {
+      "type": 2,
+      "name": "Red Dagger"
+    },
+    "591": {
+      "type": 2,
+      "name": "S-Red's Blade"
+    },
+    "592": {
+      "type": 2,
+      "name": "Berill's Hands"
+    },
+    "593": {
+      "type": 2,
+      "name": "Bloody Art"
+    },
+    "594": {
+      "type": 2,
+      "name": "Blade Dance"
+    },
+    "595": {
+      "type": 2,
+      "name": "Red Partisan"
+    },
+    "596": {
+      "type": 2,
+      "name": "Imperial Pick"
+    },
+    "597": {
+      "type": 2,
+      "name": "Plantain Huge Fan"
+    },
+    "598": {
+      "type": 2,
+      "name": "Madam's Umbrella"
+    },
+    "599": {
+      "type": 2,
+      "name": "Madam's Parasol"
+    },
+    "600": {
+      "type": 2,
+      "name": "Soul Banish"
+    },
+    "601": {
+      "type": 2,
+      "name": "Berdysh"
+    },
+    "602": {
+      "type": 2,
+      "name": "Brionac"
+    },
+    "603": {
+      "type": 2,
+      "name": "Vjaya"
+    },
+    "604": {
+      "type": 2,
+      "name": "Red Slicer"
+    },
+    "605": {
+      "type": 2,
+      "name": "Slicer of Assassin"
+    },
+    "606": {
+      "type": 2,
+      "name": "Diska of Braveman"
+    },
+    "607": {
+      "type": 2,
+      "name": "Stag Cutlery"
+    },
+    "608": {
+      "type": 2,
+      "name": "Twin Brand"
+    },
+    "609": {
+      "type": 2,
+      "name": "Black King Bar"
+    },
+    "610": {
+      "type": 2,
+      "name": "Silence Claw"
+    },
+    "611": {
+      "type": 2,
+      "name": "Gobooma's Claw"
+    },
+    "612": {
+      "type": 2,
+      "name": "Gigobooma's Claw"
+    },
+    "613": {
+      "type": 2,
+      "name": "Nei's Claw"
+    },
+    "614": {
+      "type": 2,
+      "name": "Heart Of Poumn"
+    },
+    "615": {
+      "type": 2,
+      "name": "Panther's Claw"
+    },
+    "616": {
+      "type": 2,
+      "name": "Kamui"
+    },
+    "617": {
+      "type": 2,
+      "name": "Asuka"
+    },
+    "618": {
+      "type": 2,
+      "name": "Yamato"
+    },
+    "619": {
+      "type": 2,
+      "name": "God Hand"
+    },
+    "620": {
+      "type": 2,
+      "name": "Red Handgun"
+    },
+    "621": {
+      "type": 2,
+      "name": "Handgun:Guld"
+    },
+    "622": {
+      "type": 2,
+      "name": "Handgun:Milla"
+    },
+    "623": {
+      "type": 2,
+      "name": "Ruby Bullet"
+    },
+    "624": {
+      "type": 2,
+      "name": "Varista"
+    },
+    "625": {
+      "type": 2,
+      "name": "Bravace"
+    },
+    "626": {
+      "type": 2,
+      "name": "Ano Rifle"
+    },
+    "627": {
+      "type": 2,
+      "name": "Holy Ray"
+    },
+    "628": {
+      "type": 2,
+      "name": "Angel Harp"
+    },
+    "629": {
+      "type": 2,
+      "name": "Snow Queen"
+    },
+    "630": {
+      "type": 2,
+      "name": "Yasminkov 7000V"
+    },
+    "631": {
+      "type": 2,
+      "name": "Drill Launcher"
+    },
+    "632": {
+      "type": 2,
+      "name": "Wals-MK2"
+    },
+    "633": {
+      "type": 2,
+      "name": "Justy-23ST"
+    },
+    "634": {
+      "type": 2,
+      "name": "Red Mechgun"
+    },
+    "635": {
+      "type": 2,
+      "name": "Yasminkov 9000M"
+    },
+    "636": {
+      "type": 2,
+      "name": "Twin Psychogun"
+    },
+    "637": {
+      "type": 2,
+      "name": "MA60 Vise"
+    },
+    "638": {
+      "type": 2,
+      "name": "HS25 Justice"
+    },
+    "639": {
+      "type": 2,
+      "name": "Iron Faust"
+    },
+    "640": {
+      "type": 2,
+      "name": "Burning Visit"
+    },
+    "641": {
+      "type": 2,
+      "name": "Panzer Faust"
+    },
+    "642": {
+      "type": 2,
+      "name": "Maser Beam"
+    },
+    "643": {
+      "type": 2,
+      "name": "Crush Bullet"
+    },
+    "644": {
+      "type": 2,
+      "name": "Final Impact"
+    },
+    "645": {
+      "type": 2,
+      "name": "Photon Launcher"
+    },
+    "646": {
+      "type": 2,
+      "name": "Windmill"
+    },
+    "647": {
+      "type": 2,
+      "name": "Summit Moon"
+    },
+    "648": {
+      "type": 2,
+      "name": "Flower Cane"
+    },
+    "649": {
+      "type": 2,
+      "name": "Club Of Laconium"
+    },
+    "650": {
+      "type": 2,
+      "name": "Mace Of Adaman"
+    },
+    "651": {
+      "type": 2,
+      "name": "Plantain Leaf"
+    },
+    "652": {
+      "type": 2,
+      "name": "Fatsia"
+    },
+    "653": {
+      "type": 2,
+      "name": "Hildebear's Cane"
+    },
+    "654": {
+      "type": 2,
+      "name": "Rabbit Wand"
+    },
+    "655": {
+      "type": 2,
+      "name": "Brave Hammer"
+    },
+    "656": {
+      "type": 2,
+      "name": "Alive Aqhu"
+    },
+    "657": {
+      "type": 2,
+      "name": "The Sigh of a God"
+    },
+    "658": {
+      "type": 2,
+      "name": "Marina's Bag"
+    },
+    "659": {
+      "type": 2,
+      "name": "Fire Scepter:Agni"
+    },
+    "660": {
+      "type": 2,
+      "name": "Storm Wand:Indra"
+    },
+    "661": {
+      "type": 2,
+      "name": "Kasami Bracer"
+    },
+    "662": {
+      "type": 2,
+      "name": "Standstill Shield"
+    },
+    "663": {
+      "type": 2,
+      "name": "Safety Heart"
+    },
+    "664": {
+      "type": 4,
+      "name": "Half Defense"
+    },
+    "665": {
+      "type": 4,
+      "name": "Parry"
+    },
+    "666": {
+      "type": 4,
+      "name": "Beat"
+    },
+    "667": {
+      "type": 0,
+      "name": "Leukon Knight"
+    },
+    "668": {
+      "type": 0,
+      "name": "Castor"
+    },
+    "669": {
+      "type": 1,
+      "name": "Pollux"
+    },
+    "670": {
+      "type": 1,
+      "name": "Amplum Umbla"
+    },
+    "674": {
+      "type": 2,
+      "name": "Agito+"
+    },
+    "675": {
+      "type": 2,
+      "name": "Chao+"
+    },
+    "677": {
+      "type": 4,
+      "name": "Sudden Death"
+    },
+    "678": {
+      "type": 4,
+      "name": "Restrict Wave"
+    },
+    "679": {
+      "type": 4,
+      "name": "Death Ray"
+    },
+    "680": {
+      "type": 4,
+      "name": "Wave Motion"
+    },
+    "681": {
+      "type": 4,
+      "name": "Crack"
+    },
+    "682": {
+      "type": 0,
+      "name": "???"
+    },
+    "683": {
+      "type": 0,
+      "name": "???"
+    },
+    "684": {
+      "type": 0,
+      "name": "???"
+    },
+    "685": {
+      "type": 0,
+      "name": "???"
+    },
+    "686": {
+      "type": 0,
+      "name": "???"
+    },
+    "687": {
+      "type": 0,
+      "name": "???"
+    },
+    "688": {
+      "type": 0,
+      "name": "???"
+    },
+    "689": {
+      "type": 0,
+      "name": "???"
+    },
+    "690": {
+      "type": 0,
+      "name": "???"
+    },
+    "691": {
+      "type": 0,
+      "name": "???"
+    },
+    "692": {
+      "type": 0,
+      "name": "???"
+    },
+    "693": {
+      "type": 0,
+      "name": "???"
+    },
+    "694": {
+      "type": 4,
+      "name": "Revolt"
+    },
+    "695": {
+      "type": 4,
+      "name": "Knight ACT 4"
+    },
+    "696": {
+      "type": 4,
+      "name": "Acceleration2"
+    },
+    "697": {
+      "type": 4,
+      "name": "Devil Whim C"
+    },
+    "698": {
+      "type": 4,
+      "name": "Devil Whim P"
+    },
+    "699": {
+      "type": 4,
+      "name": "Meteor"
+    },
+    "700": {
+      "type": 3,
+      "name": "Toy Rappy"
+    },
+    "701": {
+      "type": 3,
+      "name": "Del Rappy"
+    },
+    "702": {
+      "type": 0,
+      "name": "Castor"
+    },
+    "703": {
+      "type": 1,
+      "name": "Pollux"
+    },
+    "704": {
+      "type": 2,
+      "name": "Dremaga"
+    },
+    "705": {
+      "type": 2,
+      "name": "Game Gather"
+    },
+    "706": {
+      "type": 2,
+      "name": "Dengeki"
+    },
+    "707": {
+      "type": 2,
+      "name": "Nintendo Dream"
+    },
+    "708": {
+      "type": 2,
+      "name": "Nintendo Kids"
+    },
+    "709": {
+      "type": 2,
+      "name": "EGM"
+    },
+    "710": {
+      "type": 2,
+      "name": "Game Informer"
+    },
+    "711": {
+      "type": 3,
+      "name": "Cipher"
+    },
+    "712": {
+      "type": 3,
+      "name": "Clippen"
+    },
+    "713": {
+      "type": 3,
+      "name": "Recky"
+    },
+    "714": {
+      "type": 3,
+      "name": "Richie"
+    },
+    "715": {
+      "type": 3,
+      "name": "Biboo"
+    },
+    "716": {
+      "type": 0,
+      "name": "HHUmer"
+    },
+    "717": {
+      "type": 0,
+      "name": "HRAmerl"
+    },
+    "718": {
+      "type": 0,
+      "name": "HFOmarl"
+    },
+    "719": {
+      "type": 0,
+      "name": "HHUnewearl"
+    },
+    "720": {
+      "type": 0,
+      "name": "HRAcast"
+    },
+    "721": {
+      "type": 0,
+      "name": "HRAmerl"
+    },
+    "722": {
+      "type": 1,
+      "name": "DRAcasearl"
+    },
+    "723": {
+      "type": 1,
+      "name": "DFOmarl"
+    },
+    "724": {
+      "type": 0,
+      "name": "HHUcasearl"
+    },
+    "725": {
+      "type": 0,
+      "name": "HFOmar"
+    },
+    "726": {
+      "type": 0,
+      "name": "HFOnewearl"
+    },
+    "727": {
+      "type": 0,
+      "name": "HHUcast"
+    },
+    "728": {
+      "type": 0,
+      "name": "HRAcasearl"
+    },
+    "729": {
+      "type": 0,
+      "name": "HFOnewm"
+    },
+    "730": {
+      "type": 1,
+      "name": "DHUmar"
+    },
+    "731": {
+      "type": 1,
+      "name": "DHUcast"
+    },
+    "732": {
+      "type": 1,
+      "name": "DHUnewearl"
+    },
+    "733": {
+      "type": 1,
+      "name": "DFOnewm"
+    },
+    "734": {
+      "type": 1,
+      "name": "DFOmarl"
+    },
+    "735": {
+      "type": 1,
+      "name": "DHUcasearl"
+    },
+    "736": {
+      "type": 1,
+      "name": "DRAmarl"
+    },
+    "737": {
+      "type": 1,
+      "name": "DFOnew"
+    },
+    "738": {
+      "type": 1,
+      "name": "DRAmer"
+    },
+    "739": {
+      "type": 1,
+      "name": "DRAcast"
+    }
+  },
+  "characters": {
+    "7": {
+      "faction": 1,
+      "cards": [
+        86,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        100,
+        105,
+        106,
+        111,
+        112,
+        115,
+        120,
+        122,
+        125,
+        138,
+        140,
+        141,
+        142,
+        143,
+        147,
+        154,
+        163,
+        177,
+        184,
+        188,
+        197,
+        198,
+        202,
+        203,
+        204,
+        207,
+        246,
+        247,
+        251,
+        298,
+        302,
+        307,
+        315,
+        316,
+        319,
+        320,
+        456,
+        465,
+        466,
+        470,
+        471,
+        473,
+        476,
+        477,
+        478,
+        497,
+        519,
+        524,
+        526,
+        531,
+        538,
+        542,
+        544
+      ]
+    },
+    "278": {
+      "faction": 1,
+      "cards": [
+        86,
+        87,
+        90,
+        91,
+        97,
+        100,
+        104,
+        120,
+        124,
+        138,
+        139,
+        140,
+        142,
+        143,
+        144,
+        147,
+        149,
+        156,
+        160,
+        163,
+        197,
+        198,
+        202,
+        203,
+        204,
+        216,
+        219,
+        223,
+        240,
+        247,
+        311,
+        455,
+        466,
+        471,
+        478,
+        479,
+        497,
+        499,
+        519,
+        531,
+        543,
+        549,
+        564
+      ]
+    },
+    "8": {
+      "faction": 1,
+      "cards": [
+        86,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        97,
+        100,
+        102,
+        104,
+        105,
+        106,
+        108,
+        111,
+        112,
+        116,
+        117,
+        118,
+        120,
+        122,
+        125,
+        126,
+        138,
+        139,
+        140,
+        144,
+        147,
+        170,
+        177,
+        184,
+        197,
+        198,
+        199,
+        202,
+        203,
+        204,
+        207,
+        214,
+        216,
+        217,
+        218,
+        219,
+        222,
+        223,
+        229,
+        246,
+        247,
+        302,
+        307,
+        315,
+        319,
+        320,
+        321,
+        455,
+        456,
+        466,
+        470,
+        471,
+        474,
+        479,
+        480,
+        497,
+        499,
+        524,
+        525,
+        526,
+        527,
+        538,
+        542,
+        543,
+        544,
+        545,
+        555,
+        564,
+        574
+      ]
+    },
+    "280": {
+      "faction": 1,
+      "cards": [
+        89,
+        90,
+        92,
+        97,
+        98,
+        104,
+        107,
+        108,
+        115,
+        120,
+        121,
+        125,
+        138,
+        140,
+        142,
+        144,
+        147,
+        154,
+        163,
+        177,
+        178,
+        184,
+        197,
+        198,
+        202,
+        203,
+        204,
+        207,
+        298,
+        466,
+        491,
+        525,
+        543
+      ]
+    },
+    "285": {
+      "faction": 1,
+      "cards": [
+        90,
+        92,
+        95,
+        97,
+        100,
+        102,
+        104,
+        105,
+        106,
+        108,
+        111,
+        112,
+        120,
+        124,
+        125,
+        143,
+        147,
+        163,
+        177,
+        183,
+        186,
+        193,
+        197,
+        198,
+        202,
+        203,
+        204,
+        216,
+        217,
+        219,
+        220,
+        222,
+        223,
+        246,
+        247,
+        307,
+        308,
+        465,
+        466,
+        474,
+        476,
+        477,
+        479,
+        481,
+        519,
+        525,
+        531,
+        545,
+        546,
+        564,
+        565,
+        566
+      ]
+    },
+    "3": {
+      "faction": 0,
+      "cards": [
+        14,
+        48,
+        64,
+        65,
+        66,
+        138,
+        140,
+        163,
+        197,
+        198,
+        202,
+        203,
+        204,
+        207,
+        216,
+        219,
+        222,
+        354,
+        399,
+        413,
+        416,
+        419,
+        420,
+        421,
+        519,
+        548,
+        651,
+        652,
+        653,
+        656
+      ]
+    },
+    "2": {
+      "faction": 0,
+      "cards": [
+        10,
+        12,
+        17,
+        22,
+        23,
+        52,
+        53,
+        138,
+        140,
+        142,
+        143,
+        147,
+        153,
+        154,
+        163,
+        177,
+        184,
+        186,
+        197,
+        198,
+        202,
+        203,
+        204,
+        216,
+        246,
+        247,
+        263,
+        269,
+        307,
+        330,
+        336,
+        337,
+        354,
+        380,
+        381,
+        389,
+        390,
+        421,
+        424,
+        425,
+        426,
+        438,
+        519,
+        529,
+        547,
+        560,
+        562,
+        564,
+        566,
+        583,
+        625,
+        627,
+        633,
+        643,
+        664
+      ]
+    },
+    "281": {
+      "faction": 1,
+      "cards": [
+        86,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        95,
+        97,
+        98,
+        100,
+        104,
+        107,
+        108,
+        111,
+        112,
+        116,
+        117,
+        120,
+        124,
+        125,
+        140,
+        154,
+        161,
+        172,
+        177,
+        184,
+        186,
+        193,
+        197,
+        198,
+        202,
+        203,
+        204,
+        216,
+        217,
+        219,
+        222,
+        247,
+        259,
+        293,
+        307,
+        308,
+        316,
+        317,
+        319,
+        320,
+        454,
+        455,
+        456,
+        465,
+        466,
+        468,
+        473,
+        476,
+        477,
+        479,
+        480,
+        484,
+        488,
+        497,
+        499,
+        502,
+        517,
+        526,
+        544
+      ]
+    },
+    "282": {
+      "faction": 1,
+      "cards": [
+        86,
+        88,
+        91,
+        92,
+        94,
+        95,
+        97,
+        104,
+        105,
+        106,
+        107,
+        108,
+        111,
+        112,
+        116,
+        121,
+        140,
+        143,
+        144,
+        147,
+        154,
+        160,
+        177,
+        178,
+        184,
+        197,
+        198,
+        202,
+        203,
+        204,
+        207,
+        216,
+        217,
+        219,
+        220,
+        222,
+        247,
+        293,
+        466,
+        476,
+        477,
+        480,
+        481,
+        484,
+        488,
+        524,
+        525,
+        534,
+        542,
+        543,
+        546,
+        555
+      ]
+    },
+    "286": {
+      "faction": 1,
+      "cards": [
+        86,
+        89,
+        90,
+        91,
+        92,
+        94,
+        95,
+        99,
+        104,
+        107,
+        108,
+        111,
+        120,
+        138,
+        142,
+        143,
+        147,
+        148,
+        174,
+        177,
+        183,
+        188,
+        197,
+        198,
+        202,
+        203,
+        204,
+        207,
+        247,
+        302,
+        307,
+        308,
+        455,
+        466,
+        480,
+        481,
+        502,
+        517,
+        524,
+        539,
+        565,
+        567
+      ]
+    },
+    "275": {
+      "faction": 0,
+      "cards": [
+        9,
+        13,
+        22,
+        23,
+        40,
+        41,
+        56,
+        138,
+        140,
+        142,
+        147,
+        153,
+        156,
+        174,
+        177,
+        197,
+        198,
+        199,
+        202,
+        203,
+        204,
+        369,
+        374,
+        375,
+        420,
+        421,
+        424,
+        528,
+        560,
+        562,
+        579,
+        582,
+        585,
+        589,
+        596,
+        617
+      ]
+    },
+    "284": {
+      "faction": 1,
+      "cards": [
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        98,
+        100,
+        102,
+        106,
+        107,
+        108,
+        111,
+        120,
+        125,
+        140,
+        144,
+        157,
+        163,
+        172,
+        174,
+        177,
+        178,
+        184,
+        197,
+        198,
+        202,
+        203,
+        204,
+        207,
+        208,
+        230,
+        240,
+        246,
+        247,
+        302,
+        307,
+        308,
+        455,
+        466,
+        468,
+        479,
+        497,
+        517,
+        519,
+        525,
+        528,
+        542,
+        543,
+        555,
+        564
+      ]
+    },
+    "6": {
+      "faction": 0,
+      "cards": [
+        10,
+        12,
+        17,
+        22,
+        23,
+        52,
+        53,
+        56,
+        61,
+        140,
+        147,
+        148,
+        153,
+        186,
+        197,
+        198,
+        202,
+        203,
+        204,
+        246,
+        323,
+        335,
+        337,
+        380,
+        381,
+        390,
+        421,
+        432,
+        529,
+        547,
+        562,
+        620,
+        643
+      ]
+    },
+    "287": {
+      "faction": 1,
+      "cards": [
+        91,
+        93,
+        94,
+        96,
+        100,
+        104,
+        107,
+        108,
+        111,
+        138,
+        140,
+        143,
+        144,
+        147,
+        163,
+        184,
+        197,
+        198,
+        199,
+        202,
+        203,
+        204,
+        208,
+        246,
+        330,
+        455,
+        466,
+        471,
+        473,
+        476,
+        478,
+        479,
+        484,
+        521,
+        531,
+        538,
+        539,
+        543
+      ]
+    },
+    "283": {
+      "faction": 1,
+      "cards": [
+        104,
+        107,
+        124,
+        138,
+        139,
+        140,
+        142,
+        143,
+        147,
+        149,
+        153,
+        154,
+        160,
+        184,
+        197,
+        198,
+        202,
+        203,
+        204,
+        240,
+        246,
+        455,
+        456,
+        471,
+        478,
+        531,
+        555,
+        572
+      ]
+    },
+    "279": {
+      "faction": 1,
+      "cards": [
+        86,
+        95,
+        97,
+        99,
+        103,
+        104,
+        120,
+        138,
+        142,
+        143,
+        180,
+        183,
+        197,
+        198,
+        202,
+        203,
+        207,
+        246,
+        247,
+        465,
+        466,
+        520,
+        521,
+        524,
+        525,
+        534,
+        542,
+        543,
+        556
+      ]
+    },
+    "5": {
+      "faction": 0,
+      "cards": [
+        10,
+        12,
+        22,
+        23,
+        52,
+        53,
+        138,
+        142,
+        143,
+        154,
+        197,
+        198,
+        202,
+        203,
+        204,
+        246,
+        247,
+        323,
+        369,
+        380,
+        385,
+        389,
+        390,
+        419,
+        420,
+        421,
+        424,
+        428,
+        529,
+        547,
+        560,
+        562,
+        585,
+        643,
+        664
+      ]
+    },
+    "274": {
+      "faction": 0,
+      "cards": [
+        12,
+        48,
+        66,
+        143,
+        161,
+        195,
+        197,
+        198,
+        199,
+        202,
+        203,
+        204,
+        216,
+        217,
+        219,
+        220,
+        222,
+        246,
+        265,
+        353,
+        397,
+        399,
+        400,
+        405,
+        413,
+        419,
+        420,
+        421,
+        426,
+        430,
+        548,
+        560,
+        562,
+        579,
+        605,
+        651,
+        652,
+        656,
+        657,
+        659,
+        660
+      ]
+    },
+    "277": {
+      "faction": 0,
+      "cards": [
+        16,
+        22,
+        48,
+        61,
+        64,
+        65,
+        66,
+        69,
+        138,
+        140,
+        143,
+        153,
+        161,
+        163,
+        177,
+        183,
+        184,
+        197,
+        198,
+        199,
+        202,
+        203,
+        204,
+        216,
+        217,
+        219,
+        220,
+        222,
+        223,
+        246,
+        247,
+        312,
+        340,
+        397,
+        399,
+        400,
+        405,
+        413,
+        420,
+        421,
+        430,
+        432,
+        560,
+        562,
+        585,
+        597,
+        606,
+        650,
+        651,
+        652,
+        653,
+        656,
+        657,
+        660
+      ]
+    },
+    "273": {
+      "faction": 0,
+      "cards": [
+        9,
+        11,
+        40,
+        41,
+        44,
+        64,
+        65,
+        66,
+        69,
+        70,
+        138,
+        153,
+        165,
+        174,
+        197,
+        198,
+        199,
+        202,
+        203,
+        204,
+        207,
+        208,
+        216,
+        219,
+        220,
+        222,
+        223,
+        246,
+        247,
+        260,
+        270,
+        317,
+        340,
+        341,
+        397,
+        399,
+        413,
+        416,
+        417,
+        420,
+        421,
+        430,
+        431,
+        435,
+        517,
+        540,
+        548,
+        560,
+        562,
+        646,
+        651,
+        652,
+        653,
+        656,
+        659
+      ]
+    },
+    "276": {
+      "faction": 0,
+      "cards": [
+        10,
+        12,
+        23,
+        52,
+        53,
+        56,
+        138,
+        140,
+        141,
+        142,
+        143,
+        163,
+        186,
+        193,
+        197,
+        198,
+        199,
+        202,
+        203,
+        207,
+        246,
+        312,
+        323,
+        336,
+        337,
+        354,
+        380,
+        381,
+        385,
+        388,
+        389,
+        390,
+        420,
+        421,
+        424,
+        426,
+        529,
+        547,
+        552,
+        560,
+        562,
+        585,
+        624,
+        638,
+        643
+      ]
+    },
+    "1": {
+      "faction": 0,
+      "cards": [
+        9,
+        11,
+        13,
+        15,
+        16,
+        22,
+        23,
+        34,
+        40,
+        41,
+        44,
+        138,
+        140,
+        141,
+        143,
+        153,
+        177,
+        184,
+        197,
+        198,
+        202,
+        203,
+        204,
+        247,
+        253,
+        260,
+        340,
+        341,
+        555,
+        560,
+        562,
+        564
+      ]
+    },
+    "4": {
+      "faction": 0,
+      "cards": [
+        9,
+        11,
+        13,
+        20,
+        22,
+        23,
+        40,
+        41,
+        44,
+        61,
+        138,
+        140,
+        141,
+        142,
+        143,
+        147,
+        153,
+        154,
+        156,
+        163,
+        177,
+        184,
+        197,
+        198,
+        199,
+        202,
+        203,
+        204,
+        216,
+        219,
+        246,
+        251,
+        263,
+        302,
+        307,
+        322,
+        340,
+        346,
+        357,
+        364,
+        375,
+        419,
+        421,
+        424,
+        431,
+        432,
+        528,
+        546,
+        560,
+        562,
+        579,
+        582,
+        583,
+        590,
+        594,
+        595,
+        596,
+        604,
+        620
+      ]
+    },
+    "272": {
+      "faction": 0,
+      "cards": [
+        10,
+        12,
+        15,
+        20,
+        34,
+        140,
+        141,
+        142,
+        153,
+        154,
+        156,
+        183,
+        186,
+        188,
+        193,
+        197,
+        198,
+        199,
+        202,
+        203,
+        204,
+        207,
+        246,
+        330,
+        360,
+        371,
+        421,
+        431,
+        444,
+        520,
+        521,
+        560,
+        562,
+        579,
+        583,
+        585,
+        664
+      ]
+    }
+  },
+  "personalities": [
+    {
+      "index": 0,
+      "faction": 0,
+      "name": "Sample_Hunter"
+    },
+    {
+      "index": 1,
+      "faction": 0,
+      "name": "Glustar"
+    },
+    {
+      "index": 2,
+      "faction": 0,
+      "name": "Guykild"
+    },
+    {
+      "index": 3,
+      "faction": 0,
+      "name": "Inolis"
+    },
+    {
+      "index": 4,
+      "faction": 0,
+      "name": "Kilia"
+    },
+    {
+      "index": 5,
+      "faction": 0,
+      "name": "Kranz"
+    },
+    {
+      "index": 6,
+      "faction": 0,
+      "name": "Orland"
+    },
+    {
+      "index": 7,
+      "faction": 0,
+      "name": "Relmitos"
+    },
+    {
+      "index": 8,
+      "faction": 0,
+      "name": "Saligun"
+    },
+    {
+      "index": 9,
+      "faction": 0,
+      "name": "Silfer"
+    },
+    {
+      "index": 10,
+      "faction": 0,
+      "name": "Sample_Hunter"
+    },
+    {
+      "index": 11,
+      "faction": 0,
+      "name": "Teifu"
+    },
+    {
+      "index": 12,
+      "faction": 0,
+      "name": "Viviana"
+    },
+    {
+      "index": 13,
+      "faction": 1,
+      "name": "Sample_Dark"
+    },
+    {
+      "index": 14,
+      "faction": 1,
+      "name": "Break"
+    },
+    {
+      "index": 15,
+      "faction": 1,
+      "name": "Creinu"
+    },
+    {
+      "index": 16,
+      "faction": 1,
+      "name": "Endu"
+    },
+    {
+      "index": 17,
+      "faction": 1,
+      "name": "Heiz"
+    },
+    {
+      "index": 18,
+      "faction": 1,
+      "name": "KC"
+    },
+    {
+      "index": 19,
+      "faction": 1,
+      "name": "Lura"
+    },
+    {
+      "index": 20,
+      "faction": 1,
+      "name": "memoru"
+    },
+    {
+      "index": 21,
+      "faction": 1,
+      "name": "Ohgun"
+    },
+    {
+      "index": 22,
+      "faction": 1,
+      "name": "Peko"
+    },
+    {
+      "index": 23,
+      "faction": 1,
+      "name": "Reiz"
+    },
+    {
+      "index": 24,
+      "faction": 1,
+      "name": "Rio"
+    },
+    {
+      "index": 25,
+      "faction": 1,
+      "name": "Rufina"
+    },
+    {
+      "index": 26,
+      "faction": 0,
+      "name": "LKnight"
+    },
+    {
+      "index": 27,
+      "faction": 0,
+      "name": "Boss_Castor"
+    },
+    {
+      "index": 28,
+      "faction": 1,
+      "name": "Boss_Pollux"
+    },
+    {
+      "index": 29,
+      "faction": 1,
+      "name": "Sample_Dark"
+    }
+  ]
+}

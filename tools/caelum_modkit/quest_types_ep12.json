@@ -1,0 +1,9055 @@
+{
+ "source": "Episode I&II placement types. objects: each build's per-area object table (index = area + 1; USA original 0x804bd434, Europe 0x804c2354, USA Plus 0x804c1ed4, Japan Plus 0x804c25fc; 16-byte records {s16 type, u16, constructor, f32, u32}), the same types on every build: True; class names from newserv Map.cc dat_object_definitions (GameCube Episode I&II entries, version bit 0x0200, area mask evaluated; temp/jukebox_1113/fix_ep12_names.py 2026-11-14 filled 549 entries the first generator left unnamed) where the table holds the type. npcs: the executable builds enemies and NPCs without such a table; types and names come from newserv dat_enemy_definitions (GameCube Episode I&II entries) and are not checked against the executable. files: set map name -> area (newserv map_file_info, checked against the object tables).",
+ "areas": [
+  "Pioneer 2",
+  "Forest 1",
+  "Forest 2",
+  "Cave 1",
+  "Cave 2",
+  "Cave 3",
+  "Mine 1",
+  "Mine 2",
+  "Ruins 1",
+  "Ruins 2",
+  "Ruins 3",
+  "Dragon",
+  "De Rol Le",
+  "Vol Opt",
+  "Dark Falz",
+  "Lobby",
+  "Spaceship (battle)",
+  "Palace (battle)",
+  "Lab",
+  "VR Temple Alpha",
+  "VR Temple Beta",
+  "VR Spaceship Alpha",
+  "VR Spaceship Beta",
+  "Central Control Area",
+  "Jungle North",
+  "Jungle East",
+  "Mountain",
+  "Seaside",
+  "Seabed Upper",
+  "Seabed Lower",
+  "Gal Gryphon",
+  "Olga Flow",
+  "Barba Ray",
+  "Gol Dragon",
+  "Seaside Night",
+  "Tower"
+ ],
+ "files": {
+  "map_city00": 0,
+  "map_forest01": 1,
+  "map_forest02": 2,
+  "map_cave01": 3,
+  "map_cave02": 4,
+  "map_cave03": 5,
+  "map_machine01": 6,
+  "map_machine02": 7,
+  "map_ancient01": 8,
+  "map_ancient02": 9,
+  "map_ancient03": 10,
+  "map_boss01": 11,
+  "map_boss02": 12,
+  "map_boss03": 13,
+  "map_boss04": 14,
+  "map_lobby": 15,
+  "map_vs01": 16,
+  "map_vs02": 17,
+  "map_labo00": 18,
+  "map_ruins01": 19,
+  "map_ruins02": 20,
+  "map_space01": 21,
+  "map_space02": 22,
+  "map_jungle01": 23,
+  "map_jungle02": 24,
+  "map_jungle03": 25,
+  "map_jungle04": 26,
+  "map_jungle05": 27,
+  "map_seabed01": 28,
+  "map_seabed02": 29,
+  "map_boss05": 30,
+  "map_boss06": 31,
+  "map_boss07": 32,
+  "map_boss08": 33,
+  "map_jungle06": 34,
+  "map_jungle07": 35
+ },
+ "objects": {
+  "0": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "9": {
+    "class": "TObjCollision",
+    "named": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "26": {
+    "class": "TObjSinBoard",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "64": {
+    "class": "TShopGenerator",
+    "named": true
+   },
+   "65": {
+    "class": "TObjLuker",
+    "named": true
+   },
+   "66": {
+    "class": "TObjBgmCol",
+    "named": true
+   },
+   "67": {
+    "class": "TObjCityMainWarp",
+    "named": true
+   },
+   "68": {
+    "class": "TObjCityAreaWarp",
+    "named": true
+   },
+   "69": {
+    "class": "TObjCityMapWarp",
+    "named": true
+   },
+   "70": {
+    "class": "TObjCityDoor_Shop",
+    "named": true
+   },
+   "71": {
+    "class": "TObjCityDoor_Guild",
+    "named": true
+   },
+   "72": {
+    "class": "TObjCityDoor_Warp",
+    "named": true
+   },
+   "73": {
+    "class": "TObjCityDoor_Med",
+    "named": true
+   },
+   "74": {
+    "class": "__ELEVATOR__",
+    "named": true
+   },
+   "75": {
+    "class": "TObjCity_Season_EasterEgg",
+    "named": true
+   },
+   "76": {
+    "class": "TObjCity_Season_ValentineHeart",
+    "named": true
+   },
+   "77": {
+    "class": "TObjCity_Season_XmasTree",
+    "named": true
+   },
+   "78": {
+    "class": "TObjCity_Season_XmasWreath",
+    "named": true
+   },
+   "79": {
+    "class": "TObjCity_Season_HalloweenPumpkin",
+    "named": true
+   },
+   "80": {
+    "class": "TObjCity_Season_21_21",
+    "named": true
+   },
+   "81": {
+    "class": "TObjCity_Season_SonicAdv2",
+    "named": true
+   },
+   "82": {
+    "class": "TObjCity_Season_Board",
+    "named": true
+   },
+   "83": {
+    "class": "TObjCity_Season_FireWorkCtrl",
+    "named": true
+   },
+   "84": {
+    "class": "TObjCityDoor_Lobby",
+    "named": true
+   },
+   "85": {
+    "class": "TObjCityMainWarpChallenge",
+    "named": true
+   },
+   "87": {
+    "class": "TObjTradeCollision",
+    "named": true
+   },
+   "695": {
+    "class": "TObjGbAdvance",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "1": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "9": {
+    "class": "TObjCollision",
+    "named": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "15": {
+    "class": "TOSensorGeneral01",
+    "named": true
+   },
+   "17": {
+    "class": "TEF_LensFlare",
+    "named": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "27": {
+    "class": "TObjAreaWarpQuest",
+    "named": true
+   },
+   "29": {
+    "class": "TEffStarLight2D_Base",
+    "named": true
+   },
+   "30": {
+    "class": "__LENS_FLARE__",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "128": {
+    "class": "TObjDoor",
+    "named": true
+   },
+   "129": {
+    "class": "TObjDoorKey",
+    "named": true
+   },
+   "130": {
+    "class": "TObjLazerFenceNorm",
+    "named": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "133": {
+    "class": "TKomorebi",
+    "named": true
+   },
+   "134": {
+    "class": "TButterfly",
+    "named": true
+   },
+   "135": {
+    "class": "TMotorcycle",
+    "named": true
+   },
+   "136": {
+    "class": "TObjContainerItem",
+    "named": true
+   },
+   "137": {
+    "class": "TObjTank",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "140": {
+    "class": "TObjContainerIdo",
+    "named": true
+   },
+   "141": {
+    "class": "TOCapsuleAncient01",
+    "named": true
+   },
+   "142": {
+    "class": "TOBarrierEnergy01",
+    "named": true
+   },
+   "143": {
+    "class": "TObjHashi",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "145": {
+    "class": "TObjContainerEnemy",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "147": {
+    "class": "TObjContainerAbeEnemy",
+    "named": true
+   },
+   "149": {
+    "class": "TObjContainerNoItem",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "257": {
+    "class": "TOKeyMachine01",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "2": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "9": {
+    "class": "TObjCollision",
+    "named": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "15": {
+    "class": "TOSensorGeneral01",
+    "named": true
+   },
+   "17": {
+    "class": "TEF_LensFlare",
+    "named": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "27": {
+    "class": "TObjAreaWarpQuest",
+    "named": true
+   },
+   "30": {
+    "class": "__LENS_FLARE__",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "128": {
+    "class": "TObjDoor",
+    "named": true
+   },
+   "129": {
+    "class": "TObjDoorKey",
+    "named": true
+   },
+   "130": {
+    "class": "TObjLazerFenceNorm",
+    "named": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "133": {
+    "class": "TKomorebi",
+    "named": true
+   },
+   "134": {
+    "class": "TButterfly",
+    "named": true
+   },
+   "135": {
+    "class": "TMotorcycle",
+    "named": true
+   },
+   "136": {
+    "class": "TObjContainerItem",
+    "named": true
+   },
+   "137": {
+    "class": "TObjTank",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "140": {
+    "class": "TObjContainerIdo",
+    "named": true
+   },
+   "141": {
+    "class": "TOCapsuleAncient01",
+    "named": true
+   },
+   "142": {
+    "class": "TOBarrierEnergy01",
+    "named": true
+   },
+   "143": {
+    "class": "TObjHashi",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "145": {
+    "class": "TObjContainerEnemy",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "147": {
+    "class": "TObjContainerAbeEnemy",
+    "named": true
+   },
+   "149": {
+    "class": "TObjContainerNoItem",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "257": {
+    "class": "TOKeyMachine01",
+    "named": true
+   },
+   "342": {
+    "class": "TOMonumentAncient02",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "3": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "9": {
+    "class": "TObjCollision",
+    "named": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "17": {
+    "class": "TEF_LensFlare",
+    "named": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "27": {
+    "class": "TObjAreaWarpQuest",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "129": {
+    "class": "TObjDoorKey",
+    "named": true
+   },
+   "130": {
+    "class": "TObjLazerFenceNorm",
+    "named": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "136": {
+    "class": "TObjContainerItem",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "140": {
+    "class": "TObjContainerIdo",
+    "named": true
+   },
+   "141": {
+    "class": "TOCapsuleAncient01",
+    "named": true
+   },
+   "145": {
+    "class": "TObjContainerEnemy",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "147": {
+    "class": "TObjContainerAbeEnemy",
+    "named": true
+   },
+   "149": {
+    "class": "TObjContainerNoItem",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "193": {
+    "class": "TODoorCave01",
+    "named": true
+   },
+   "194": {
+    "class": "TODoorCave02",
+    "named": true
+   },
+   "195": {
+    "class": "TOHangceilingCave01*",
+    "named": true
+   },
+   "206": {
+    "class": "TODoorCave03",
+    "named": true
+   },
+   "207": {
+    "class": "TOBind",
+    "named": true
+   },
+   "209": {
+    "class": "TORockCaveS01",
+    "named": true
+   },
+   "210": {
+    "class": "TORockCaveM01",
+    "named": true
+   },
+   "211": {
+    "class": "TORockCaveL01",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "223": {
+    "class": "TORockCaveBL01",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "4": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "9": {
+    "class": "TObjCollision",
+    "named": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "15": {
+    "class": "TOSensorGeneral01",
+    "named": true
+   },
+   "17": {
+    "class": "TEF_LensFlare",
+    "named": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "27": {
+    "class": "TObjAreaWarpQuest",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "129": {
+    "class": "TObjDoorKey",
+    "named": true
+   },
+   "130": {
+    "class": "TObjLazerFenceNorm",
+    "named": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "136": {
+    "class": "TObjContainerItem",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "141": {
+    "class": "TOCapsuleAncient01",
+    "named": true
+   },
+   "142": {
+    "class": "TOBarrierEnergy01",
+    "named": true
+   },
+   "145": {
+    "class": "TObjContainerEnemy",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "147": {
+    "class": "TObjContainerAbeEnemy",
+    "named": true
+   },
+   "149": {
+    "class": "TObjContainerNoItem",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "193": {
+    "class": "TODoorCave01",
+    "named": true
+   },
+   "194": {
+    "class": "TODoorCave02",
+    "named": true
+   },
+   "195": {
+    "class": "TOHangceilingCave01*",
+    "named": true
+   },
+   "196": {
+    "class": "TOSignCave01",
+    "named": true
+   },
+   "197": {
+    "class": "TOSignCave02",
+    "named": true
+   },
+   "198": {
+    "class": "TOSignCave03",
+    "named": true
+   },
+   "199": {
+    "class": "TOAirconCave01",
+    "named": true
+   },
+   "200": {
+    "class": "TOAirconCave02",
+    "named": true
+   },
+   "201": {
+    "class": "TORevlightCave01",
+    "named": true
+   },
+   "203": {
+    "class": "TORainbowCave01",
+    "named": true
+   },
+   "204": {
+    "class": "TOKurage",
+    "named": true
+   },
+   "205": {
+    "class": "TODragonflyCave01",
+    "named": true
+   },
+   "206": {
+    "class": "TODoorCave03",
+    "named": true
+   },
+   "207": {
+    "class": "TOBind",
+    "named": true
+   },
+   "212": {
+    "class": "TORockCaveS02",
+    "named": true
+   },
+   "213": {
+    "class": "TORockCaveM02",
+    "named": true
+   },
+   "214": {
+    "class": "TORockCaveL02",
+    "named": true
+   },
+   "215": {
+    "class": "TORockCaveSS02",
+    "named": true
+   },
+   "216": {
+    "class": "TORockCaveSM02",
+    "named": true
+   },
+   "217": {
+    "class": "TORockCaveSL02",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "224": {
+    "class": "TORockCaveBL02",
+    "named": true
+   },
+   "342": {
+    "class": "TOMonumentAncient02",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "5": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "9": {
+    "class": "TObjCollision",
+    "named": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "15": {
+    "class": "TOSensorGeneral01",
+    "named": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "27": {
+    "class": "TObjAreaWarpQuest",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "129": {
+    "class": "TObjDoorKey",
+    "named": true
+   },
+   "130": {
+    "class": "TObjLazerFenceNorm",
+    "named": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "136": {
+    "class": "TObjContainerItem",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "141": {
+    "class": "TOCapsuleAncient01",
+    "named": true
+   },
+   "142": {
+    "class": "TOBarrierEnergy01",
+    "named": true
+   },
+   "145": {
+    "class": "TObjContainerEnemy",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "147": {
+    "class": "TObjContainerAbeEnemy",
+    "named": true
+   },
+   "149": {
+    "class": "TObjContainerNoItem",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "193": {
+    "class": "TODoorCave01",
+    "named": true
+   },
+   "194": {
+    "class": "TODoorCave02",
+    "named": true
+   },
+   "195": {
+    "class": "TOHangceilingCave01*",
+    "named": true
+   },
+   "196": {
+    "class": "TOSignCave01",
+    "named": true
+   },
+   "197": {
+    "class": "TOSignCave02",
+    "named": true
+   },
+   "198": {
+    "class": "TOSignCave03",
+    "named": true
+   },
+   "199": {
+    "class": "TOAirconCave01",
+    "named": true
+   },
+   "200": {
+    "class": "TOAirconCave02",
+    "named": true
+   },
+   "201": {
+    "class": "TORevlightCave01",
+    "named": true
+   },
+   "206": {
+    "class": "TODoorCave03",
+    "named": true
+   },
+   "207": {
+    "class": "TOBind",
+    "named": true
+   },
+   "208": {
+    "class": "TOCakeshopCave01",
+    "named": true
+   },
+   "218": {
+    "class": "TORockCaveS03",
+    "named": true
+   },
+   "219": {
+    "class": "TORockCaveM03",
+    "named": true
+   },
+   "220": {
+    "class": "TORockCaveL03",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "225": {
+    "class": "TORockCaveBL03",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "6": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "15": {
+    "class": "TOSensorGeneral01",
+    "named": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "27": {
+    "class": "TObjAreaWarpQuest",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "130": {
+    "class": "TObjLazerFenceNorm",
+    "named": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "136": {
+    "class": "TObjContainerItem",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "141": {
+    "class": "TOCapsuleAncient01",
+    "named": true
+   },
+   "142": {
+    "class": "TOBarrierEnergy01",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "145": {
+    "class": "TObjContainerEnemy",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "147": {
+    "class": "TObjContainerAbeEnemy",
+    "named": true
+   },
+   "149": {
+    "class": "TObjContainerNoItem",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "207": {
+    "class": "TOBind",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "256": {
+    "class": "TODoorMachine01",
+    "named": true
+   },
+   "257": {
+    "class": "TOKeyMachine01",
+    "named": true
+   },
+   "258": {
+    "class": "TODoorMachine02",
+    "named": true
+   },
+   "259": {
+    "class": "TOCapsuleMachine01",
+    "named": true
+   },
+   "260": {
+    "class": "TOComputerMachine01",
+    "named": true
+   },
+   "261": {
+    "class": "TOMonitorMachine01",
+    "named": true
+   },
+   "262": {
+    "class": "TODragonflyMachine01",
+    "named": true
+   },
+   "263": {
+    "class": "TOLightMachine01",
+    "named": true
+   },
+   "264": {
+    "class": "TOExplosiveMachine01",
+    "named": true
+   },
+   "265": {
+    "class": "TOExplosiveMachine02",
+    "named": true
+   },
+   "266": {
+    "class": "TOExplosiveMachine03",
+    "named": true
+   },
+   "267": {
+    "class": "TOSparkMachine01",
+    "named": true
+   },
+   "268": {
+    "class": "TOHangerMachine01",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "7": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "15": {
+    "class": "TOSensorGeneral01",
+    "named": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "27": {
+    "class": "TObjAreaWarpQuest",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "130": {
+    "class": "TObjLazerFenceNorm",
+    "named": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "136": {
+    "class": "TObjContainerItem",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "141": {
+    "class": "TOCapsuleAncient01",
+    "named": true
+   },
+   "142": {
+    "class": "TOBarrierEnergy01",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "145": {
+    "class": "TObjContainerEnemy",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "147": {
+    "class": "TObjContainerAbeEnemy",
+    "named": true
+   },
+   "149": {
+    "class": "TObjContainerNoItem",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "207": {
+    "class": "TOBind",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "256": {
+    "class": "TODoorMachine01",
+    "named": true
+   },
+   "257": {
+    "class": "TOKeyMachine01",
+    "named": true
+   },
+   "258": {
+    "class": "TODoorMachine02",
+    "named": true
+   },
+   "259": {
+    "class": "TOCapsuleMachine01",
+    "named": true
+   },
+   "260": {
+    "class": "TOComputerMachine01",
+    "named": true
+   },
+   "261": {
+    "class": "TOMonitorMachine01",
+    "named": true
+   },
+   "262": {
+    "class": "TODragonflyMachine01",
+    "named": true
+   },
+   "263": {
+    "class": "TOLightMachine01",
+    "named": true
+   },
+   "264": {
+    "class": "TOExplosiveMachine01",
+    "named": true
+   },
+   "265": {
+    "class": "TOExplosiveMachine02",
+    "named": true
+   },
+   "266": {
+    "class": "TOExplosiveMachine03",
+    "named": true
+   },
+   "267": {
+    "class": "TOSparkMachine01",
+    "named": true
+   },
+   "268": {
+    "class": "TOHangerMachine01",
+    "named": true
+   },
+   "342": {
+    "class": "TOMonumentAncient02",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "8": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "9": {
+    "class": "TObjCollision",
+    "named": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "17": {
+    "class": "TEF_LensFlare",
+    "named": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "141": {
+    "class": "TOCapsuleAncient01",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "320": {
+    "class": "TObjGoalWarpAncient",
+    "named": true
+   },
+   "321": {
+    "class": "TObjMapWarpAncient",
+    "named": true
+   },
+   "322": {
+    "class": "TOKeyAncient02",
+    "named": true
+   },
+   "323": {
+    "class": "TOKeyAncient03",
+    "named": true
+   },
+   "324": {
+    "class": "TODoorAncient01",
+    "named": true
+   },
+   "327": {
+    "class": "TODoorAncient05",
+    "named": true
+   },
+   "330": {
+    "class": "TODoorAncient08",
+    "named": true
+   },
+   "331": {
+    "class": "TODoorAncient09",
+    "named": true
+   },
+   "332": {
+    "class": "TOSensorAncient01",
+    "named": true
+   },
+   "333": {
+    "class": "TOKeyAncient01",
+    "named": true
+   },
+   "334": {
+    "class": "TOFenceAncient01",
+    "named": true
+   },
+   "335": {
+    "class": "TOFenceAncient02",
+    "named": true
+   },
+   "336": {
+    "class": "TOFenceAncient03",
+    "named": true
+   },
+   "337": {
+    "class": "TOFenceAncient04",
+    "named": true
+   },
+   "338": {
+    "class": "TContainerAncient01",
+    "named": true
+   },
+   "339": {
+    "class": "TOTrapAncient01",
+    "named": true
+   },
+   "340": {
+    "class": "TOTrapAncient02",
+    "named": true
+   },
+   "341": {
+    "class": "TOMonumentAncient01",
+    "named": true
+   },
+   "345": {
+    "class": "TOWreckAncient01",
+    "named": true
+   },
+   "346": {
+    "class": "TOWreckAncient02",
+    "named": true
+   },
+   "347": {
+    "class": "TOWreckAncient03",
+    "named": true
+   },
+   "348": {
+    "class": "TOWreckAncient04",
+    "named": true
+   },
+   "349": {
+    "class": "TOWreckAncient05",
+    "named": true
+   },
+   "350": {
+    "class": "TOWreckAncient06",
+    "named": true
+   },
+   "351": {
+    "class": "TOWreckAncient07",
+    "named": true
+   },
+   "352": {
+    "class": "TObjFogCollisionPoison",
+    "named": true
+   },
+   "353": {
+    "class": "TOContainerAncientItemCommon",
+    "named": true
+   },
+   "354": {
+    "class": "TOContainerAncientItemRare",
+    "named": true
+   },
+   "355": {
+    "class": "TOContainerAncientEnemyCommon",
+    "named": true
+   },
+   "356": {
+    "class": "TOContainerAncientEnemyRare",
+    "named": true
+   },
+   "357": {
+    "class": "TOContainerAncientItemNone",
+    "named": true
+   },
+   "358": {
+    "class": "TOWreckAncientBrakable05",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "688": {
+    "class": "TContainerAncient01R",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "9": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "9": {
+    "class": "TObjCollision",
+    "named": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "141": {
+    "class": "TOCapsuleAncient01",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "320": {
+    "class": "TObjGoalWarpAncient",
+    "named": true
+   },
+   "321": {
+    "class": "TObjMapWarpAncient",
+    "named": true
+   },
+   "322": {
+    "class": "TOKeyAncient02",
+    "named": true
+   },
+   "323": {
+    "class": "TOKeyAncient03",
+    "named": true
+   },
+   "326": {
+    "class": "TODoorAncient04",
+    "named": true
+   },
+   "328": {
+    "class": "TODoorAncient06",
+    "named": true
+   },
+   "330": {
+    "class": "TODoorAncient08",
+    "named": true
+   },
+   "331": {
+    "class": "TODoorAncient09",
+    "named": true
+   },
+   "332": {
+    "class": "TOSensorAncient01",
+    "named": true
+   },
+   "333": {
+    "class": "TOKeyAncient01",
+    "named": true
+   },
+   "334": {
+    "class": "TOFenceAncient01",
+    "named": true
+   },
+   "335": {
+    "class": "TOFenceAncient02",
+    "named": true
+   },
+   "336": {
+    "class": "TOFenceAncient03",
+    "named": true
+   },
+   "337": {
+    "class": "TOFenceAncient04",
+    "named": true
+   },
+   "338": {
+    "class": "TContainerAncient01",
+    "named": true
+   },
+   "339": {
+    "class": "TOTrapAncient01",
+    "named": true
+   },
+   "340": {
+    "class": "TOTrapAncient02",
+    "named": true
+   },
+   "341": {
+    "class": "TOMonumentAncient01",
+    "named": true
+   },
+   "345": {
+    "class": "TOWreckAncient01",
+    "named": true
+   },
+   "346": {
+    "class": "TOWreckAncient02",
+    "named": true
+   },
+   "347": {
+    "class": "TOWreckAncient03",
+    "named": true
+   },
+   "348": {
+    "class": "TOWreckAncient04",
+    "named": true
+   },
+   "349": {
+    "class": "TOWreckAncient05",
+    "named": true
+   },
+   "350": {
+    "class": "TOWreckAncient06",
+    "named": true
+   },
+   "351": {
+    "class": "TOWreckAncient07",
+    "named": true
+   },
+   "352": {
+    "class": "TObjFogCollisionPoison",
+    "named": true
+   },
+   "353": {
+    "class": "TOContainerAncientItemCommon",
+    "named": true
+   },
+   "354": {
+    "class": "TOContainerAncientItemRare",
+    "named": true
+   },
+   "355": {
+    "class": "TOContainerAncientEnemyCommon",
+    "named": true
+   },
+   "356": {
+    "class": "TOContainerAncientEnemyRare",
+    "named": true
+   },
+   "357": {
+    "class": "TOContainerAncientItemNone",
+    "named": true
+   },
+   "358": {
+    "class": "TOWreckAncientBrakable05",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "688": {
+    "class": "TContainerAncient01R",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "10": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "9": {
+    "class": "TObjCollision",
+    "named": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "141": {
+    "class": "TOCapsuleAncient01",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "320": {
+    "class": "TObjGoalWarpAncient",
+    "named": true
+   },
+   "321": {
+    "class": "TObjMapWarpAncient",
+    "named": true
+   },
+   "322": {
+    "class": "TOKeyAncient02",
+    "named": true
+   },
+   "323": {
+    "class": "TOKeyAncient03",
+    "named": true
+   },
+   "325": {
+    "class": "TODoorAncient03",
+    "named": true
+   },
+   "329": {
+    "class": "TODoorAncient07",
+    "named": true
+   },
+   "330": {
+    "class": "TODoorAncient08",
+    "named": true
+   },
+   "331": {
+    "class": "TODoorAncient09",
+    "named": true
+   },
+   "332": {
+    "class": "TOSensorAncient01",
+    "named": true
+   },
+   "333": {
+    "class": "TOKeyAncient01",
+    "named": true
+   },
+   "334": {
+    "class": "TOFenceAncient01",
+    "named": true
+   },
+   "335": {
+    "class": "TOFenceAncient02",
+    "named": true
+   },
+   "336": {
+    "class": "TOFenceAncient03",
+    "named": true
+   },
+   "337": {
+    "class": "TOFenceAncient04",
+    "named": true
+   },
+   "338": {
+    "class": "TContainerAncient01",
+    "named": true
+   },
+   "339": {
+    "class": "TOTrapAncient01",
+    "named": true
+   },
+   "340": {
+    "class": "TOTrapAncient02",
+    "named": true
+   },
+   "341": {
+    "class": "TOMonumentAncient01",
+    "named": true
+   },
+   "345": {
+    "class": "TOWreckAncient01",
+    "named": true
+   },
+   "346": {
+    "class": "TOWreckAncient02",
+    "named": true
+   },
+   "347": {
+    "class": "TOWreckAncient03",
+    "named": true
+   },
+   "348": {
+    "class": "TOWreckAncient04",
+    "named": true
+   },
+   "349": {
+    "class": "TOWreckAncient05",
+    "named": true
+   },
+   "350": {
+    "class": "TOWreckAncient06",
+    "named": true
+   },
+   "351": {
+    "class": "TOWreckAncient07",
+    "named": true
+   },
+   "352": {
+    "class": "TObjFogCollisionPoison",
+    "named": true
+   },
+   "353": {
+    "class": "TOContainerAncientItemCommon",
+    "named": true
+   },
+   "354": {
+    "class": "TOContainerAncientItemRare",
+    "named": true
+   },
+   "355": {
+    "class": "TOContainerAncientEnemyCommon",
+    "named": true
+   },
+   "356": {
+    "class": "TOContainerAncientEnemyRare",
+    "named": true
+   },
+   "357": {
+    "class": "TOContainerAncientItemNone",
+    "named": true
+   },
+   "358": {
+    "class": "TOWreckAncientBrakable05",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "688": {
+    "class": "TContainerAncient01R",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "11": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "27": {
+    "class": "TObjAreaWarpQuest",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "12": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "27": {
+    "class": "TObjAreaWarpQuest",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "13": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "27": {
+    "class": "TObjAreaWarpQuest",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "141": {
+    "class": "TOCapsuleAncient01",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "304": {
+    "class": "TODoorVoShip",
+    "named": true
+   },
+   "352": {
+    "class": "TObjWarpBoss03",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "14": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "17": {
+    "class": "TEF_LensFlare",
+    "named": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "27": {
+    "class": "TObjAreaWarpQuest",
+    "named": true
+   },
+   "28": {
+    "class": "TObjAreaWarpEnding",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "368": {
+    "class": "TOBoss4Bird",
+    "named": true
+   },
+   "369": {
+    "class": "TOBoss4Tower",
+    "named": true
+   },
+   "370": {
+    "class": "TOBoss4Rock",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "15": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "384": {
+    "class": "TObjInfoCol",
+    "named": true
+   },
+   "385": {
+    "class": "TObjWarpLobby",
+    "named": true
+   },
+   "386": {
+    "class": "TObjLobbyMain",
+    "named": true
+   },
+   "387": {
+    "class": "__LOBBY_PIGEON__",
+    "named": true
+   },
+   "388": {
+    "class": "TObjButterflyLobby",
+    "named": true
+   },
+   "389": {
+    "class": "TObjRainbowLobby",
+    "named": true
+   },
+   "390": {
+    "class": "TObjKabochaLobby",
+    "named": true
+   },
+   "391": {
+    "class": "TObjStendGlassLobby",
+    "named": true
+   },
+   "392": {
+    "class": "TObjCurtainLobby",
+    "named": true
+   },
+   "393": {
+    "class": "TObjWeddingLobby",
+    "named": true
+   },
+   "394": {
+    "class": "TObjTreeLobby",
+    "named": true
+   },
+   "395": {
+    "class": "TObjSuisouLobby",
+    "named": true
+   },
+   "396": {
+    "class": "TObjParticleLobby",
+    "named": true
+   },
+   "544": {
+    "class": "TObjFish",
+    "named": true
+   }
+  },
+  "16": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "130": {
+    "class": "TObjLazerFenceNorm",
+    "named": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "205": {
+    "class": "TODragonflyCave01",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "257": {
+    "class": "TOKeyMachine01",
+    "named": true
+   },
+   "353": {
+    "class": "TOContainerAncientItemCommon",
+    "named": true
+   },
+   "354": {
+    "class": "TOContainerAncientItemRare",
+    "named": true
+   },
+   "355": {
+    "class": "TOContainerAncientEnemyCommon",
+    "named": true
+   },
+   "356": {
+    "class": "TOContainerAncientEnemyRare",
+    "named": true
+   },
+   "357": {
+    "class": "TOContainerAncientItemNone",
+    "named": true
+   },
+   "368": {
+    "class": "TOBoss4Bird",
+    "named": true
+   },
+   "400": {
+    "class": "TObjCamera",
+    "named": true
+   },
+   "401": {
+    "class": "TObjTuitate",
+    "named": true
+   },
+   "402": {
+    "class": "TObjDoaEx01",
+    "named": true
+   },
+   "403": {
+    "class": "TObjBigTuitate",
+    "named": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   }
+  },
+  "17": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "30": {
+    "class": "__LENS_FLARE__",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "130": {
+    "class": "TObjLazerFenceNorm",
+    "named": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "257": {
+    "class": "TOKeyMachine01",
+    "named": true
+   },
+   "353": {
+    "class": "TOContainerAncientItemCommon",
+    "named": true
+   },
+   "354": {
+    "class": "TOContainerAncientItemRare",
+    "named": true
+   },
+   "355": {
+    "class": "TOContainerAncientEnemyCommon",
+    "named": true
+   },
+   "356": {
+    "class": "TOContainerAncientEnemyRare",
+    "named": true
+   },
+   "357": {
+    "class": "TOContainerAncientItemNone",
+    "named": true
+   },
+   "416": {
+    "class": "TODoorVS2Door01",
+    "named": true
+   },
+   "417": {
+    "class": "TOVS2Wreck01",
+    "named": true
+   },
+   "418": {
+    "class": "TOVS2Wreck02",
+    "named": true
+   },
+   "419": {
+    "class": "TOVS2Wreck03",
+    "named": true
+   },
+   "420": {
+    "class": "TOVS2Wreck04",
+    "named": true
+   },
+   "421": {
+    "class": "TOVS2Wreck05",
+    "named": true
+   },
+   "422": {
+    "class": "TOVS2Wreck06",
+    "named": true
+   },
+   "423": {
+    "class": "TOVS2Wall01",
+    "named": true
+   },
+   "424": {
+    "class": "__LENS_FLARE_SWITCH_COLLISION__",
+    "named": true
+   },
+   "425": {
+    "class": "TObjHashiVersus1",
+    "named": true
+   },
+   "426": {
+    "class": "TObjHashiVersus2",
+    "named": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   }
+  },
+  "18": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "9": {
+    "class": "TObjCollision",
+    "named": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "26": {
+    "class": "TObjSinBoard",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "64": {
+    "class": "TShopGenerator",
+    "named": true
+   },
+   "65": {
+    "class": "TObjLuker",
+    "named": true
+   },
+   "66": {
+    "class": "TObjBgmCol",
+    "named": true
+   },
+   "67": {
+    "class": "TObjCityMainWarp",
+    "named": true
+   },
+   "68": {
+    "class": "TObjCityAreaWarp",
+    "named": true
+   },
+   "69": {
+    "class": "TObjCityMapWarp",
+    "named": true
+   },
+   "75": {
+    "class": "TObjCity_Season_EasterEgg",
+    "named": true
+   },
+   "76": {
+    "class": "TObjCity_Season_ValentineHeart",
+    "named": true
+   },
+   "77": {
+    "class": "TObjCity_Season_XmasTree",
+    "named": true
+   },
+   "78": {
+    "class": "TObjCity_Season_XmasWreath",
+    "named": true
+   },
+   "79": {
+    "class": "TObjCity_Season_HalloweenPumpkin",
+    "named": true
+   },
+   "80": {
+    "class": "TObjCity_Season_21_21",
+    "named": true
+   },
+   "81": {
+    "class": "TObjCity_Season_SonicAdv2",
+    "named": true
+   },
+   "82": {
+    "class": "TObjCity_Season_Board",
+    "named": true
+   },
+   "83": {
+    "class": "TObjCity_Season_FireWorkCtrl",
+    "named": true
+   },
+   "85": {
+    "class": "TObjCityMainWarpChallenge",
+    "named": true
+   },
+   "86": {
+    "class": "TODoorLabo",
+    "named": true
+   },
+   "87": {
+    "class": "TObjTradeCollision",
+    "named": true
+   },
+   "689": {
+    "class": "TObjLaboDesignBase(0)",
+    "named": true
+   },
+   "690": {
+    "class": "TObjLaboDesignBase(1)",
+    "named": true
+   },
+   "691": {
+    "class": "TObjLaboDesignBase(2)",
+    "named": true
+   },
+   "692": {
+    "class": "TObjLaboDesignBase(3)",
+    "named": true
+   },
+   "693": {
+    "class": "TObjLaboDesignBase(4)",
+    "named": true
+   },
+   "694": {
+    "class": "TObjLaboDesignBase(5)",
+    "named": true
+   },
+   "695": {
+    "class": "TObjGbAdvance",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   },
+   "699": {
+    "class": "TODoorLaboNormal",
+    "named": true
+   },
+   "701": {
+    "class": "TObjLaboMapWarp",
+    "named": true
+   }
+  },
+  "19": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "30": {
+    "class": "__LENS_FLARE__",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "129": {
+    "class": "TObjDoorKey",
+    "named": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "195": {
+    "class": "TOHangceilingCave01*",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "257": {
+    "class": "TOKeyMachine01",
+    "named": true
+   },
+   "339": {
+    "class": "TOTrapAncient01",
+    "named": true
+   },
+   "353": {
+    "class": "TOContainerAncientItemCommon",
+    "named": true
+   },
+   "354": {
+    "class": "TOContainerAncientItemRare",
+    "named": true
+   },
+   "355": {
+    "class": "TOContainerAncientEnemyCommon",
+    "named": true
+   },
+   "356": {
+    "class": "TOContainerAncientEnemyRare",
+    "named": true
+   },
+   "357": {
+    "class": "TOContainerAncientItemNone",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "416": {
+    "class": "TODoorVS2Door01",
+    "named": true
+   },
+   "417": {
+    "class": "TOVS2Wreck01",
+    "named": true
+   },
+   "418": {
+    "class": "TOVS2Wreck02",
+    "named": true
+   },
+   "419": {
+    "class": "TOVS2Wreck03",
+    "named": true
+   },
+   "420": {
+    "class": "TOVS2Wreck04",
+    "named": true
+   },
+   "421": {
+    "class": "TOVS2Wreck05",
+    "named": true
+   },
+   "422": {
+    "class": "TOVS2Wreck06",
+    "named": true
+   },
+   "423": {
+    "class": "TOVS2Wall01",
+    "named": true
+   },
+   "424": {
+    "class": "__LENS_FLARE_SWITCH_COLLISION__",
+    "named": true
+   },
+   "425": {
+    "class": "TObjHashiVersus1",
+    "named": true
+   },
+   "426": {
+    "class": "TObjHashiVersus2",
+    "named": true
+   },
+   "427": {
+    "class": "TODoorFourLightRuins",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "20": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "30": {
+    "class": "__LENS_FLARE__",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "129": {
+    "class": "TObjDoorKey",
+    "named": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "195": {
+    "class": "TOHangceilingCave01*",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "257": {
+    "class": "TOKeyMachine01",
+    "named": true
+   },
+   "339": {
+    "class": "TOTrapAncient01",
+    "named": true
+   },
+   "353": {
+    "class": "TOContainerAncientItemCommon",
+    "named": true
+   },
+   "354": {
+    "class": "TOContainerAncientItemRare",
+    "named": true
+   },
+   "355": {
+    "class": "TOContainerAncientEnemyCommon",
+    "named": true
+   },
+   "356": {
+    "class": "TOContainerAncientEnemyRare",
+    "named": true
+   },
+   "357": {
+    "class": "TOContainerAncientItemNone",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "416": {
+    "class": "TODoorVS2Door01",
+    "named": true
+   },
+   "417": {
+    "class": "TOVS2Wreck01",
+    "named": true
+   },
+   "418": {
+    "class": "TOVS2Wreck02",
+    "named": true
+   },
+   "419": {
+    "class": "TOVS2Wreck03",
+    "named": true
+   },
+   "420": {
+    "class": "TOVS2Wreck04",
+    "named": true
+   },
+   "421": {
+    "class": "TOVS2Wreck05",
+    "named": true
+   },
+   "422": {
+    "class": "TOVS2Wreck06",
+    "named": true
+   },
+   "423": {
+    "class": "TOVS2Wall01",
+    "named": true
+   },
+   "424": {
+    "class": "__LENS_FLARE_SWITCH_COLLISION__",
+    "named": true
+   },
+   "425": {
+    "class": "TObjHashiVersus1",
+    "named": true
+   },
+   "426": {
+    "class": "TObjHashiVersus2",
+    "named": true
+   },
+   "427": {
+    "class": "TODoorFourLightRuins",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "21": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "129": {
+    "class": "TObjDoorKey",
+    "named": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "195": {
+    "class": "TOHangceilingCave01*",
+    "named": true
+   },
+   "205": {
+    "class": "TODragonflyCave01",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "257": {
+    "class": "TOKeyMachine01",
+    "named": true
+   },
+   "339": {
+    "class": "TOTrapAncient01",
+    "named": true
+   },
+   "352": {
+    "class": "TObjFogCollisionPoison",
+    "named": true
+   },
+   "353": {
+    "class": "TOContainerAncientItemCommon",
+    "named": true
+   },
+   "354": {
+    "class": "TOContainerAncientItemRare",
+    "named": true
+   },
+   "355": {
+    "class": "TOContainerAncientEnemyCommon",
+    "named": true
+   },
+   "356": {
+    "class": "TOContainerAncientEnemyRare",
+    "named": true
+   },
+   "357": {
+    "class": "TOContainerAncientItemNone",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "368": {
+    "class": "TOBoss4Bird",
+    "named": true
+   },
+   "400": {
+    "class": "TObjCamera",
+    "named": true
+   },
+   "401": {
+    "class": "TObjTuitate",
+    "named": true
+   },
+   "402": {
+    "class": "TObjDoaEx01",
+    "named": true
+   },
+   "403": {
+    "class": "TObjBigTuitate",
+    "named": true
+   },
+   "448": {
+    "class": "TODoorFourLightSpace",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "22": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "129": {
+    "class": "TObjDoorKey",
+    "named": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "195": {
+    "class": "TOHangceilingCave01*",
+    "named": true
+   },
+   "205": {
+    "class": "TODragonflyCave01",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "257": {
+    "class": "TOKeyMachine01",
+    "named": true
+   },
+   "339": {
+    "class": "TOTrapAncient01",
+    "named": true
+   },
+   "352": {
+    "class": "TObjFogCollisionPoison",
+    "named": true
+   },
+   "353": {
+    "class": "TOContainerAncientItemCommon",
+    "named": true
+   },
+   "354": {
+    "class": "TOContainerAncientItemRare",
+    "named": true
+   },
+   "355": {
+    "class": "TOContainerAncientEnemyCommon",
+    "named": true
+   },
+   "356": {
+    "class": "TOContainerAncientEnemyRare",
+    "named": true
+   },
+   "357": {
+    "class": "TOContainerAncientItemNone",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "368": {
+    "class": "TOBoss4Bird",
+    "named": true
+   },
+   "400": {
+    "class": "TObjCamera",
+    "named": true
+   },
+   "401": {
+    "class": "TObjTuitate",
+    "named": true
+   },
+   "402": {
+    "class": "TObjDoaEx01",
+    "named": true
+   },
+   "403": {
+    "class": "TObjBigTuitate",
+    "named": true
+   },
+   "448": {
+    "class": "TODoorFourLightSpace",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "23": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "133": {
+    "class": "TKomorebi",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "338": {
+    "class": "TContainerAncient01",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "512": {
+    "class": "TObjContainerJung",
+    "named": true
+   },
+   "513": {
+    "class": "TObjWarpJung",
+    "named": true
+   },
+   "514": {
+    "class": "TObjDoorJung",
+    "named": true
+   },
+   "515": {
+    "class": "TObjContainerJungEx",
+    "named": true
+   },
+   "516": {
+    "class": "TODoorJungleMain",
+    "named": true
+   },
+   "517": {
+    "class": "TOKeyJungleMain",
+    "named": true
+   },
+   "518": {
+    "class": "TORockJungleS01",
+    "named": true
+   },
+   "519": {
+    "class": "TORockJungleM01",
+    "named": true
+   },
+   "520": {
+    "class": "TORockJungleL01",
+    "named": true
+   },
+   "521": {
+    "class": "TOGrassJungle",
+    "named": true
+   },
+   "522": {
+    "class": "TObjWarpJungMain",
+    "named": true
+   },
+   "523": {
+    "class": "TBGLightningCtrl",
+    "named": true
+   },
+   "526": {
+    "class": "TObjContainerJungEnemy",
+    "named": true
+   },
+   "527": {
+    "class": "TOTrapChainSawDamage",
+    "named": true
+   },
+   "528": {
+    "class": "TOTrapChainSawKey",
+    "named": true
+   },
+   "529": {
+    "class": "TOBiwaMushi",
+    "named": true
+   },
+   "530": {
+    "class": "__SEAGULL__",
+    "named": true
+   },
+   "552": {
+    "class": "TOTrapSeabed01",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "688": {
+    "class": "TContainerAncient01R",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "24": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "133": {
+    "class": "TKomorebi",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "338": {
+    "class": "TContainerAncient01",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "512": {
+    "class": "TObjContainerJung",
+    "named": true
+   },
+   "513": {
+    "class": "TObjWarpJung",
+    "named": true
+   },
+   "514": {
+    "class": "TObjDoorJung",
+    "named": true
+   },
+   "515": {
+    "class": "TObjContainerJungEx",
+    "named": true
+   },
+   "517": {
+    "class": "TOKeyJungleMain",
+    "named": true
+   },
+   "518": {
+    "class": "TORockJungleS01",
+    "named": true
+   },
+   "519": {
+    "class": "TORockJungleM01",
+    "named": true
+   },
+   "520": {
+    "class": "TORockJungleL01",
+    "named": true
+   },
+   "521": {
+    "class": "TOGrassJungle",
+    "named": true
+   },
+   "522": {
+    "class": "TObjWarpJungMain",
+    "named": true
+   },
+   "524": {
+    "class": "__WHITE_BIRD__",
+    "named": true
+   },
+   "525": {
+    "class": "__ORANGE_BIRD__",
+    "named": true
+   },
+   "526": {
+    "class": "TObjContainerJungEnemy",
+    "named": true
+   },
+   "527": {
+    "class": "TOTrapChainSawDamage",
+    "named": true
+   },
+   "528": {
+    "class": "TOTrapChainSawKey",
+    "named": true
+   },
+   "529": {
+    "class": "TOBiwaMushi",
+    "named": true
+   },
+   "530": {
+    "class": "__SEAGULL__",
+    "named": true
+   },
+   "531": {
+    "class": "TOJungleDesign",
+    "named": true
+   },
+   "544": {
+    "class": "TObjFish",
+    "named": true
+   },
+   "552": {
+    "class": "TOTrapSeabed01",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "688": {
+    "class": "TContainerAncient01R",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "25": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "133": {
+    "class": "TKomorebi",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "338": {
+    "class": "TContainerAncient01",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "512": {
+    "class": "TObjContainerJung",
+    "named": true
+   },
+   "513": {
+    "class": "TObjWarpJung",
+    "named": true
+   },
+   "514": {
+    "class": "TObjDoorJung",
+    "named": true
+   },
+   "515": {
+    "class": "TObjContainerJungEx",
+    "named": true
+   },
+   "517": {
+    "class": "TOKeyJungleMain",
+    "named": true
+   },
+   "518": {
+    "class": "TORockJungleS01",
+    "named": true
+   },
+   "519": {
+    "class": "TORockJungleM01",
+    "named": true
+   },
+   "520": {
+    "class": "TORockJungleL01",
+    "named": true
+   },
+   "521": {
+    "class": "TOGrassJungle",
+    "named": true
+   },
+   "522": {
+    "class": "TObjWarpJungMain",
+    "named": true
+   },
+   "524": {
+    "class": "__WHITE_BIRD__",
+    "named": true
+   },
+   "525": {
+    "class": "__ORANGE_BIRD__",
+    "named": true
+   },
+   "526": {
+    "class": "TObjContainerJungEnemy",
+    "named": true
+   },
+   "527": {
+    "class": "TOTrapChainSawDamage",
+    "named": true
+   },
+   "528": {
+    "class": "TOTrapChainSawKey",
+    "named": true
+   },
+   "529": {
+    "class": "TOBiwaMushi",
+    "named": true
+   },
+   "530": {
+    "class": "__SEAGULL__",
+    "named": true
+   },
+   "531": {
+    "class": "TOJungleDesign",
+    "named": true
+   },
+   "552": {
+    "class": "TOTrapSeabed01",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "688": {
+    "class": "TContainerAncient01R",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "26": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "133": {
+    "class": "TKomorebi",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "338": {
+    "class": "TContainerAncient01",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "512": {
+    "class": "TObjContainerJung",
+    "named": true
+   },
+   "513": {
+    "class": "TObjWarpJung",
+    "named": true
+   },
+   "514": {
+    "class": "TObjDoorJung",
+    "named": true
+   },
+   "515": {
+    "class": "TObjContainerJungEx",
+    "named": true
+   },
+   "517": {
+    "class": "TOKeyJungleMain",
+    "named": true
+   },
+   "518": {
+    "class": "TORockJungleS01",
+    "named": true
+   },
+   "519": {
+    "class": "TORockJungleM01",
+    "named": true
+   },
+   "520": {
+    "class": "TORockJungleL01",
+    "named": true
+   },
+   "521": {
+    "class": "TOGrassJungle",
+    "named": true
+   },
+   "522": {
+    "class": "TObjWarpJungMain",
+    "named": true
+   },
+   "526": {
+    "class": "TObjContainerJungEnemy",
+    "named": true
+   },
+   "527": {
+    "class": "TOTrapChainSawDamage",
+    "named": true
+   },
+   "528": {
+    "class": "TOTrapChainSawKey",
+    "named": true
+   },
+   "530": {
+    "class": "__SEAGULL__",
+    "named": true
+   },
+   "531": {
+    "class": "TOJungleDesign",
+    "named": true
+   },
+   "552": {
+    "class": "TOTrapSeabed01",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "688": {
+    "class": "TContainerAncient01R",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "27": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "133": {
+    "class": "TKomorebi",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "338": {
+    "class": "TContainerAncient01",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "512": {
+    "class": "TObjContainerJung",
+    "named": true
+   },
+   "513": {
+    "class": "TObjWarpJung",
+    "named": true
+   },
+   "514": {
+    "class": "TObjDoorJung",
+    "named": true
+   },
+   "515": {
+    "class": "TObjContainerJungEx",
+    "named": true
+   },
+   "517": {
+    "class": "TOKeyJungleMain",
+    "named": true
+   },
+   "518": {
+    "class": "TORockJungleS01",
+    "named": true
+   },
+   "519": {
+    "class": "TORockJungleM01",
+    "named": true
+   },
+   "520": {
+    "class": "TORockJungleL01",
+    "named": true
+   },
+   "521": {
+    "class": "TOGrassJungle",
+    "named": true
+   },
+   "522": {
+    "class": "TObjWarpJungMain",
+    "named": true
+   },
+   "524": {
+    "class": "__WHITE_BIRD__",
+    "named": true
+   },
+   "525": {
+    "class": "__ORANGE_BIRD__",
+    "named": true
+   },
+   "526": {
+    "class": "TObjContainerJungEnemy",
+    "named": true
+   },
+   "527": {
+    "class": "TOTrapChainSawDamage",
+    "named": true
+   },
+   "528": {
+    "class": "TOTrapChainSawKey",
+    "named": true
+   },
+   "530": {
+    "class": "__SEAGULL__",
+    "named": true
+   },
+   "531": {
+    "class": "TOJungleDesign",
+    "named": true
+   },
+   "544": {
+    "class": "TObjFish",
+    "named": true
+   },
+   "552": {
+    "class": "TOTrapSeabed01",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "688": {
+    "class": "TContainerAncient01R",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "28": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "136": {
+    "class": "TObjContainerItem",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "145": {
+    "class": "TObjContainerEnemy",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "147": {
+    "class": "TObjContainerAbeEnemy",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "204": {
+    "class": "TOKurage",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "352": {
+    "class": "TObjFogCollisionPoison",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "513": {
+    "class": "TObjWarpJung",
+    "named": true
+   },
+   "527": {
+    "class": "TOTrapChainSawDamage",
+    "named": true
+   },
+   "528": {
+    "class": "TOTrapChainSawKey",
+    "named": true
+   },
+   "544": {
+    "class": "TObjFish",
+    "named": true
+   },
+   "545": {
+    "class": "TODoorFourLightSeabed",
+    "named": true
+   },
+   "546": {
+    "class": "TODoorFourLightSeabedU",
+    "named": true
+   },
+   "547": {
+    "class": "TObjSeabedSuiso_CH",
+    "named": true
+   },
+   "548": {
+    "class": "TObjSeabedSuisoBrakable",
+    "named": true
+   },
+   "549": {
+    "class": "TOMekaFish00",
+    "named": true
+   },
+   "550": {
+    "class": "TOMekaFish01",
+    "named": true
+   },
+   "551": {
+    "class": "__DOLPHIN__",
+    "named": true
+   },
+   "552": {
+    "class": "TOTrapSeabed01",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "29": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "131": {
+    "class": "TObjLazerFence4",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "136": {
+    "class": "TObjContainerItem",
+    "named": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "145": {
+    "class": "TObjContainerEnemy",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "147": {
+    "class": "TObjContainerAbeEnemy",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "204": {
+    "class": "TOKurage",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "352": {
+    "class": "TObjFogCollisionPoison",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "513": {
+    "class": "TObjWarpJung",
+    "named": true
+   },
+   "527": {
+    "class": "TOTrapChainSawDamage",
+    "named": true
+   },
+   "528": {
+    "class": "TOTrapChainSawKey",
+    "named": true
+   },
+   "544": {
+    "class": "TObjFish",
+    "named": true
+   },
+   "545": {
+    "class": "TODoorFourLightSeabed",
+    "named": true
+   },
+   "546": {
+    "class": "TODoorFourLightSeabedU",
+    "named": true
+   },
+   "547": {
+    "class": "TObjSeabedSuiso_CH",
+    "named": true
+   },
+   "548": {
+    "class": "TObjSeabedSuisoBrakable",
+    "named": true
+   },
+   "549": {
+    "class": "TOMekaFish00",
+    "named": true
+   },
+   "550": {
+    "class": "TOMekaFish01",
+    "named": true
+   },
+   "551": {
+    "class": "__DOLPHIN__",
+    "named": true
+   },
+   "552": {
+    "class": "TOTrapSeabed01",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "30": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "512": {
+    "class": "TObjContainerJung",
+    "named": true
+   },
+   "513": {
+    "class": "TObjWarpJung",
+    "named": true
+   },
+   "515": {
+    "class": "TObjContainerJungEx",
+    "named": true
+   },
+   "523": {
+    "class": "TBGLightningCtrl",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "576": {
+    "class": "TObjParticle",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "31": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "6": {
+    "class": "TObjEnvSound",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "28": {
+    "class": "TObjAreaWarpEnding",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "136": {
+    "class": "TObjContainerItem",
+    "named": true
+   },
+   "146": {
+    "class": "TObjContainerBase",
+    "named": true
+   },
+   "513": {
+    "class": "TObjWarpJung",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   },
+   "700": {
+    "class": "TObjAreaWarpEndingJung",
+    "named": true
+   }
+  },
+  "32": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "30": {
+    "class": "__LENS_FLARE__",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "353": {
+    "class": "TOContainerAncientItemCommon",
+    "named": true
+   },
+   "354": {
+    "class": "TOContainerAncientItemRare",
+    "named": true
+   },
+   "424": {
+    "class": "__LENS_FLARE_SWITCH_COLLISION__",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "640": {
+    "class": "__BARBA_RAY_TELEPORTER__",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "33": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "2": {
+    "class": "TObjAreaWarpForest",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "353": {
+    "class": "TOContainerAncientItemCommon",
+    "named": true
+   },
+   "354": {
+    "class": "TOContainerAncientItemRare",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "672": {
+    "class": "TObjLiveCamera",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "34": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "83": {
+    "class": "TObjCity_Season_FireWorkCtrl",
+    "named": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "512": {
+    "class": "TObjContainerJung",
+    "named": true
+   },
+   "513": {
+    "class": "TObjWarpJung",
+    "named": true
+   },
+   "514": {
+    "class": "TObjDoorJung",
+    "named": true
+   },
+   "515": {
+    "class": "TObjContainerJungEx",
+    "named": true
+   },
+   "517": {
+    "class": "TOKeyJungleMain",
+    "named": true
+   },
+   "518": {
+    "class": "TORockJungleS01",
+    "named": true
+   },
+   "519": {
+    "class": "TORockJungleM01",
+    "named": true
+   },
+   "520": {
+    "class": "TORockJungleL01",
+    "named": true
+   },
+   "521": {
+    "class": "TOGrassJungle",
+    "named": true
+   },
+   "522": {
+    "class": "TObjWarpJungMain",
+    "named": true
+   },
+   "524": {
+    "class": "__WHITE_BIRD__",
+    "named": true
+   },
+   "526": {
+    "class": "TObjContainerJungEnemy",
+    "named": true
+   },
+   "527": {
+    "class": "TOTrapChainSawDamage",
+    "named": true
+   },
+   "528": {
+    "class": "TOTrapChainSawKey",
+    "named": true
+   },
+   "531": {
+    "class": "TOJungleDesign",
+    "named": true
+   },
+   "544": {
+    "class": "TObjFish",
+    "named": true
+   },
+   "552": {
+    "class": "TOTrapSeabed01",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "688": {
+    "class": "TContainerAncient01R",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  },
+  "35": {
+   "0": {
+    "class": "TObjPlayerSet",
+    "named": true
+   },
+   "1": {
+    "class": "TObjParticle",
+    "named": true,
+    "newserv": true
+   },
+   "3": {
+    "class": "TObjMapWarp",
+    "named": true,
+    "traced": "warps 2026-11-13: constructor 0x8019CF00 builds on the map warp base (DST POS help)",
+    "newserv_name": "TObjMapWarpForest"
+   },
+   "4": {
+    "class": "TObjLight",
+    "named": true
+   },
+   "7": {
+    "class": "TObjFogCollision",
+    "named": true,
+    "newserv": true
+   },
+   "8": {
+    "class": "TObjEvtCollision",
+    "named": true,
+    "newserv": true
+   },
+   "10": {
+    "class": "TOMineIcon01",
+    "named": true
+   },
+   "11": {
+    "class": "TOMineIcon02",
+    "named": true
+   },
+   "12": {
+    "class": "TOMineIcon03",
+    "named": true
+   },
+   "13": {
+    "class": "TOMineIcon04",
+    "named": true
+   },
+   "14": {
+    "class": "TObjRoomId",
+    "named": true,
+    "newserv": true
+   },
+   "18": {
+    "class": "TObjQuestCol",
+    "named": true,
+    "newserv": true
+   },
+   "19": {
+    "class": "TOHealGeneral",
+    "named": true
+   },
+   "20": {
+    "class": "TObjMapCsn",
+    "named": true,
+    "newserv": true
+   },
+   "21": {
+    "class": "TObjQuestColA",
+    "named": true,
+    "newserv": true
+   },
+   "22": {
+    "class": "TObjItemLight",
+    "named": true,
+    "newserv": true
+   },
+   "23": {
+    "class": "TObjRaderCol",
+    "named": true,
+    "newserv": true
+   },
+   "24": {
+    "class": "TObjFogCollisionSwitch",
+    "named": true,
+    "newserv": true
+   },
+   "25": {
+    "class": "TObjWarpBoss",
+    "named": true
+   },
+   "31": {
+    "class": "TObjRaderHideCol",
+    "named": true
+   },
+   "32": {
+    "class": "TOSwitchItem",
+    "named": true
+   },
+   "33": {
+    "class": "TOSymbolchatColli",
+    "named": true
+   },
+   "34": {
+    "class": "TOKeyCol",
+    "named": true
+   },
+   "35": {
+    "class": "TOAttackableCol",
+    "named": true
+   },
+   "36": {
+    "class": "TOSwitchAttack",
+    "named": true,
+    "newserv": true
+   },
+   "37": {
+    "class": "TOSwitchTimer",
+    "named": true
+   },
+   "38": {
+    "class": "TOChatSensor",
+    "named": true
+   },
+   "39": {
+    "class": "TObjRaderIcon",
+    "named": true
+   },
+   "40": {
+    "class": "TObjEnvSoundEx",
+    "named": true,
+    "newserv": true
+   },
+   "41": {
+    "class": "TObjEnvSoundGlobal",
+    "named": true,
+    "newserv": true
+   },
+   "132": {
+    "class": "TLazerFenceSw",
+    "named": true,
+    "newserv": true
+   },
+   "139": {
+    "class": "TObjComputer",
+    "named": true
+   },
+   "144": {
+    "class": "TOKeyGenericSw",
+    "named": true
+   },
+   "150": {
+    "class": "TObjLazerFenceExtra",
+    "named": true
+   },
+   "192": {
+    "class": "TOKeyCave01",
+    "named": true
+   },
+   "195": {
+    "class": "TOHangceilingCave01*",
+    "named": true
+   },
+   "207": {
+    "class": "TOBind",
+    "named": true
+   },
+   "222": {
+    "class": "TODummyKeyCave01",
+    "named": true
+   },
+   "259": {
+    "class": "TOCapsuleMachine01",
+    "named": true
+   },
+   "260": {
+    "class": "TOComputerMachine01",
+    "named": true
+   },
+   "261": {
+    "class": "TOMonitorMachine01",
+    "named": true
+   },
+   "359": {
+    "class": "TOTrapAncient02R",
+    "named": true
+   },
+   "401": {
+    "class": "TObjTuitate",
+    "named": true
+   },
+   "403": {
+    "class": "TObjBigTuitate",
+    "named": true
+   },
+   "512": {
+    "class": "TObjContainerJung",
+    "named": true
+   },
+   "513": {
+    "class": "TObjWarpJung",
+    "named": true
+   },
+   "514": {
+    "class": "TObjDoorJung",
+    "named": true
+   },
+   "515": {
+    "class": "TObjContainerJungEx",
+    "named": true
+   },
+   "517": {
+    "class": "TOKeyJungleMain",
+    "named": true
+   },
+   "522": {
+    "class": "TObjWarpJungMain",
+    "named": true
+   },
+   "524": {
+    "class": "__WHITE_BIRD__",
+    "named": true
+   },
+   "525": {
+    "class": "__ORANGE_BIRD__",
+    "named": true
+   },
+   "526": {
+    "class": "TObjContainerJungEnemy",
+    "named": true
+   },
+   "527": {
+    "class": "TOTrapChainSawDamage",
+    "named": true
+   },
+   "528": {
+    "class": "TOTrapChainSawKey",
+    "named": true
+   },
+   "530": {
+    "class": "__SEAGULL__",
+    "named": true
+   },
+   "547": {
+    "class": "TObjSeabedSuiso_CH",
+    "named": true
+   },
+   "552": {
+    "class": "TOTrapSeabed01",
+    "named": true
+   },
+   "553": {
+    "class": "TOCapsuleLabo",
+    "named": true
+   },
+   "688": {
+    "class": "TContainerAncient01R",
+    "named": true
+   },
+   "696": {
+    "class": "TObjQuestColALock2",
+    "named": true,
+    "newserv": true
+   },
+   "697": {
+    "class": "TObjMapForceWarp",
+    "named": true,
+    "traced": "2026-11-14: create 0x801A297C (USA v1.0) builds on 0x8019B980, whose vtable 0x804B4758 holds the FLOOR / DISP NUMBER editor help (0x8019B848) as Episode III TObjMapForceWarp; used by the Plus quests 27-29 (Control Tower)",
+    "newserv": true
+   },
+   "698": {
+    "class": "TObjQuestCol2",
+    "named": true,
+    "newserv": true
+   }
+  }
+ },
+ "npcs": {
+  "0": {
+   "1": {
+    "class": "TObjNpcFemaleBase"
+   },
+   "2": {
+    "class": "TObjNpcFemaleChild"
+   },
+   "3": {
+    "class": "TObjNpcFemaleDwarf"
+   },
+   "4": {
+    "class": "TObjNpcFemaleFat"
+   },
+   "5": {
+    "class": "TObjNpcFemaleMacho"
+   },
+   "6": {
+    "class": "TObjNpcFemaleOld"
+   },
+   "7": {
+    "class": "TObjNpcFemaleTall"
+   },
+   "8": {
+    "class": "TObjNpcMaleBase"
+   },
+   "9": {
+    "class": "TObjNpcMaleChild"
+   },
+   "10": {
+    "class": "TObjNpcMaleDwarf"
+   },
+   "11": {
+    "class": "TObjNpcMaleFat"
+   },
+   "12": {
+    "class": "TObjNpcMaleMacho"
+   },
+   "13": {
+    "class": "TObjNpcMaleOld"
+   },
+   "14": {
+    "class": "TObjNpcMaleTall"
+   },
+   "25": {
+    "class": "TObjNpcSoldierBase"
+   },
+   "26": {
+    "class": "TObjNpcSoldierMacho"
+   },
+   "27": {
+    "class": "TObjNpcGovernorBase"
+   },
+   "28": {
+    "class": "TObjNpcConnoisseur"
+   },
+   "29": {
+    "class": "TObjNpcCloakroomBase"
+   },
+   "30": {
+    "class": "TObjNpcExpertBase"
+   },
+   "31": {
+    "class": "TObjNpcNurseBase"
+   },
+   "32": {
+    "class": "TObjNpcSecretaryBase"
+   },
+   "33": {
+    "class": "TObjNpcHHM00"
+   },
+   "34": {
+    "class": "TObjNpcNHW00"
+   },
+   "36": {
+    "class": "TObjNpcHRM00"
+   },
+   "37": {
+    "class": "TObjNpcARM00"
+   },
+   "38": {
+    "class": "TObjNpcARW00"
+   },
+   "39": {
+    "class": "TObjNpcHFW00"
+   },
+   "40": {
+    "class": "TObjNpcNFM00"
+   },
+   "41": {
+    "class": "TObjNpcNFW00"
+   },
+   "43": {
+    "class": "TObjNpcNHW01"
+   },
+   "44": {
+    "class": "TObjNpcAHM01"
+   },
+   "45": {
+    "class": "TObjNpcHRM01"
+   },
+   "48": {
+    "class": "TObjNpcHFW01"
+   },
+   "49": {
+    "class": "TObjNpcNFM01"
+   },
+   "50": {
+    "class": "TObjNpcNFW01"
+   },
+   "208": {
+    "class": "TObjNpcKenkyu"
+   },
+   "209": {
+    "class": "TObjNpcSoutokufu"
+   }
+  },
+  "1": {
+   "69": {
+    "class": "TObjNpcLappy"
+   },
+   "65": {
+    "class": "TObjEneLappy"
+   },
+   "66": {
+    "class": "TObjEneBm3FlyNest"
+   },
+   "67": {
+    "class": "TObjEneBm5Wolf"
+   },
+   "68": {
+    "class": "TObjEneBeast"
+   }
+  },
+  "2": {
+   "69": {
+    "class": "TObjNpcLappy"
+   },
+   "70": {
+    "class": "TObjNpcMoja"
+   },
+   "64": {
+    "class": "TObjEneMoja"
+   },
+   "65": {
+    "class": "TObjEneLappy"
+   },
+   "66": {
+    "class": "TObjEneBm3FlyNest"
+   },
+   "67": {
+    "class": "TObjEneBm5Wolf"
+   },
+   "68": {
+    "class": "TObjEneBeast"
+   }
+  },
+  "3": {
+   "96": {
+    "class": "TObjGrass"
+   },
+   "97": {
+    "class": "TObjEneRe2Flower"
+   },
+   "98": {
+    "class": "TObjEneNanoDrago"
+   },
+   "99": {
+    "class": "TObjEneShark"
+   },
+   "101": {
+    "class": "TObjEnePanarms"
+   }
+  },
+  "4": {
+   "96": {
+    "class": "TObjGrass"
+   },
+   "97": {
+    "class": "TObjEneRe2Flower"
+   },
+   "98": {
+    "class": "TObjEneNanoDrago"
+   },
+   "99": {
+    "class": "TObjEneShark"
+   },
+   "100": {
+    "class": "TObjEneSlime"
+   }
+  },
+  "5": {
+   "29": {
+    "class": "TObjNpcCloakroomBase"
+   },
+   "97": {
+    "class": "TObjEneRe2Flower"
+   },
+   "98": {
+    "class": "TObjEneNanoDrago"
+   },
+   "99": {
+    "class": "TObjEneShark"
+   },
+   "100": {
+    "class": "TObjEneSlime"
+   },
+   "101": {
+    "class": "TObjEnePanarms"
+   }
+  },
+  "6": {
+   "128": {
+    "class": "TObjEneDubchik"
+   },
+   "129": {
+    "class": "TObjEneGyaranzo"
+   },
+   "130": {
+    "class": "TObjEneMe3ShinowaReal"
+   },
+   "131": {
+    "class": "TObjEneMe1Canadin"
+   },
+   "132": {
+    "class": "TObjEneMe1CanadinLeader"
+   },
+   "133": {
+    "class": "TOCtrlDubchik"
+   }
+  },
+  "7": {
+   "128": {
+    "class": "TObjEneDubchik"
+   },
+   "129": {
+    "class": "TObjEneGyaranzo"
+   },
+   "130": {
+    "class": "TObjEneMe3ShinowaReal"
+   },
+   "131": {
+    "class": "TObjEneMe1Canadin"
+   },
+   "132": {
+    "class": "TObjEneMe1CanadinLeader"
+   },
+   "133": {
+    "class": "TOCtrlDubchik"
+   }
+  },
+  "8": {
+   "160": {
+    "class": "TObjEneSaver"
+   },
+   "161": {
+    "class": "TObjEneRe4Sorcerer"
+   },
+   "165": {
+    "class": "TObjEneRe7Berura"
+   },
+   "166": {
+    "class": "TObjEneDimedian"
+   },
+   "167": {
+    "class": "TObjEneBalClawBody"
+   },
+   "168": {
+    "class": "TObjEneBalClawClaw"
+   }
+  },
+  "9": {
+   "169": {
+    "class": "TObjNpcBringer"
+   },
+   "160": {
+    "class": "TObjEneSaver"
+   },
+   "162": {
+    "class": "TObjEneDarkGunner"
+   },
+   "163": {
+    "class": "TObjEneDarkGunCenter"
+   },
+   "164": {
+    "class": "TObjEneDf2Bringer"
+   },
+   "166": {
+    "class": "TObjEneDimedian"
+   },
+   "167": {
+    "class": "TObjEneBalClawBody"
+   },
+   "168": {
+    "class": "TObjEneBalClawClaw"
+   }
+  },
+  "10": {
+   "169": {
+    "class": "TObjNpcBringer"
+   },
+   "161": {
+    "class": "TObjEneRe4Sorcerer"
+   },
+   "162": {
+    "class": "TObjEneDarkGunner"
+   },
+   "163": {
+    "class": "TObjEneDarkGunCenter"
+   },
+   "164": {
+    "class": "TObjEneDf2Bringer"
+   },
+   "165": {
+    "class": "TObjEneRe7Berura"
+   },
+   "166": {
+    "class": "TObjEneDimedian"
+   },
+   "167": {
+    "class": "TObjEneBalClawBody"
+   },
+   "168": {
+    "class": "TObjEneBalClawClaw"
+   }
+  },
+  "11": {
+   "192": {
+    "class": "TBoss1Dragon"
+   }
+  },
+  "12": {
+   "193": {
+    "class": "TBoss2DeRolLe"
+   }
+  },
+  "13": {
+   "194": {
+    "class": "TBoss3Volopt"
+   },
+   "195": {
+    "class": "TBoss3VoloptP01"
+   },
+   "196": {
+    "class": "TBoss3VoloptCore"
+   },
+   "197": {
+    "class": "TBoss3VoloptP02"
+   },
+   "198": {
+    "class": "TBoss3VoloptMonitor"
+   },
+   "199": {
+    "class": "TBoss3VoloptHiraisin"
+   }
+  },
+  "14": {
+   "200": {
+    "class": "TBoss4DarkFalz"
+   }
+  },
+  "15": {
+   "8": {
+    "class": "TObjNpcMaleBase"
+   }
+  },
+  "16": {
+   "64": {
+    "class": "TObjEneMoja"
+   },
+   "96": {
+    "class": "TObjGrass"
+   },
+   "99": {
+    "class": "TObjEneShark"
+   },
+   "130": {
+    "class": "TObjEneMe3ShinowaReal"
+   },
+   "160": {
+    "class": "TObjEneSaver"
+   },
+   "164": {
+    "class": "TObjEneDf2Bringer"
+   }
+  },
+  "17": {
+   "64": {
+    "class": "TObjEneMoja"
+   },
+   "96": {
+    "class": "TObjGrass"
+   },
+   "99": {
+    "class": "TObjEneShark"
+   },
+   "130": {
+    "class": "TObjEneMe3ShinowaReal"
+   },
+   "160": {
+    "class": "TObjEneSaver"
+   },
+   "164": {
+    "class": "TObjEneDf2Bringer"
+   }
+  },
+  "18": {
+   "3": {
+    "class": "TObjNpcFemaleDwarf"
+   },
+   "6": {
+    "class": "TObjNpcFemaleOld"
+   },
+   "9": {
+    "class": "TObjNpcMaleChild"
+   },
+   "11": {
+    "class": "TObjNpcMaleFat"
+   },
+   "13": {
+    "class": "TObjNpcMaleOld"
+   },
+   "14": {
+    "class": "TObjNpcMaleTall"
+   },
+   "25": {
+    "class": "TObjNpcSoldierBase"
+   },
+   "27": {
+    "class": "TObjNpcGovernorBase"
+   },
+   "28": {
+    "class": "TObjNpcConnoisseur"
+   },
+   "29": {
+    "class": "TObjNpcCloakroomBase"
+   },
+   "31": {
+    "class": "TObjNpcNurseBase"
+   },
+   "32": {
+    "class": "TObjNpcSecretaryBase"
+   },
+   "37": {
+    "class": "TObjNpcARM00"
+   },
+   "38": {
+    "class": "TObjNpcARW00"
+   },
+   "39": {
+    "class": "TObjNpcHFW00"
+   },
+   "40": {
+    "class": "TObjNpcNFM00"
+   },
+   "49": {
+    "class": "TObjNpcNFM01"
+   },
+   "208": {
+    "class": "TObjNpcKenkyu"
+   },
+   "209": {
+    "class": "TObjNpcSoutokufu"
+   },
+   "210": {
+    "class": "TObjNpcHosa"
+   },
+   "211": {
+    "class": "TObjNpcKenkyuW"
+   },
+   "240": {
+    "class": "TObjNpcHosa2"
+   },
+   "241": {
+    "class": "TObjNpcKenkyu2"
+   },
+   "242": {
+    "class": "TObjNpcNgcBase(0x00F2)"
+   },
+   "243": {
+    "class": "TObjNpcNgcBase(0x00F3)"
+   },
+   "244": {
+    "class": "TObjNpcNgcBase(0x00F4)"
+   },
+   "245": {
+    "class": "TObjNpcNgcBase(0x00F5)"
+   },
+   "246": {
+    "class": "TObjNpcNgcBase(0x00F6)"
+   },
+   "247": {
+    "class": "TObjNpcNgcBase(0x00F7)"
+   },
+   "248": {
+    "class": "TObjNpcNgcBase(0x00F8)"
+   },
+   "249": {
+    "class": "TObjNpcNgcBase(0x00F9)"
+   },
+   "250": {
+    "class": "TObjNpcNgcBase(0x00FA)"
+   },
+   "251": {
+    "class": "TObjNpcNgcBase(0x00FB)"
+   },
+   "252": {
+    "class": "TObjNpcNgcBase(0x00FC)"
+   },
+   "253": {
+    "class": "TObjNpcNgcBase(0x00FD)"
+   },
+   "254": {
+    "class": "TObjNpcNgcBase(0x00FE)"
+   },
+   "255": {
+    "class": "TObjNpcNgcBase(0x00FF)"
+   }
+  },
+  "19": {
+   "64": {
+    "class": "TObjEneMoja"
+   },
+   "65": {
+    "class": "TObjEneLappy"
+   },
+   "66": {
+    "class": "TObjEneBm3FlyNest"
+   },
+   "96": {
+    "class": "TObjGrass"
+   },
+   "97": {
+    "class": "TObjEneRe2Flower"
+   },
+   "165": {
+    "class": "TObjEneRe7Berura"
+   },
+   "166": {
+    "class": "TObjEneDimedian"
+   }
+  },
+  "20": {
+   "64": {
+    "class": "TObjEneMoja"
+   },
+   "65": {
+    "class": "TObjEneLappy"
+   },
+   "66": {
+    "class": "TObjEneBm3FlyNest"
+   },
+   "96": {
+    "class": "TObjGrass"
+   },
+   "97": {
+    "class": "TObjEneRe2Flower"
+   },
+   "165": {
+    "class": "TObjEneRe7Berura"
+   },
+   "166": {
+    "class": "TObjEneDimedian"
+   }
+  },
+  "21": {
+   "67": {
+    "class": "TObjEneBm5Wolf"
+   },
+   "101": {
+    "class": "TObjEnePanarms"
+   },
+   "128": {
+    "class": "TObjEneDubchik"
+   },
+   "129": {
+    "class": "TObjEneGyaranzo"
+   },
+   "133": {
+    "class": "TOCtrlDubchik"
+   },
+   "160": {
+    "class": "TObjEneSaver"
+   }
+  },
+  "22": {
+   "67": {
+    "class": "TObjEneBm5Wolf"
+   },
+   "101": {
+    "class": "TObjEnePanarms"
+   },
+   "128": {
+    "class": "TObjEneDubchik"
+   },
+   "133": {
+    "class": "TOCtrlDubchik"
+   },
+   "160": {
+    "class": "TObjEneSaver"
+   },
+   "161": {
+    "class": "TObjEneRe4Sorcerer"
+   }
+  },
+  "23": {
+   "69": {
+    "class": "TObjNpcLappy"
+   },
+   "246": {
+    "class": "TObjNpcNgcBase(0x00F6)"
+   },
+   "253": {
+    "class": "TObjNpcNgcBase(0x00FD)"
+   },
+   "212": {
+    "class": "TObjEneMe3StelthReal"
+   },
+   "213": {
+    "class": "TObjEneMerillLia"
+   },
+   "214": {
+    "class": "TObjEneBm9Mericarol"
+   },
+   "215": {
+    "class": "TObjEneBm5GibonU"
+   },
+   "216": {
+    "class": "TObjEneGibbles"
+   },
+   "217": {
+    "class": "TObjEneMe1Gee"
+   },
+   "218": {
+    "class": "TObjEneMe1GiGue"
+   }
+  },
+  "24": {
+   "69": {
+    "class": "TObjNpcLappy"
+   },
+   "246": {
+    "class": "TObjNpcNgcBase(0x00F6)"
+   },
+   "253": {
+    "class": "TObjNpcNgcBase(0x00FD)"
+   },
+   "212": {
+    "class": "TObjEneMe3StelthReal"
+   },
+   "213": {
+    "class": "TObjEneMerillLia"
+   },
+   "214": {
+    "class": "TObjEneBm9Mericarol"
+   },
+   "215": {
+    "class": "TObjEneBm5GibonU"
+   },
+   "216": {
+    "class": "TObjEneGibbles"
+   },
+   "217": {
+    "class": "TObjEneMe1Gee"
+   },
+   "218": {
+    "class": "TObjEneMe1GiGue"
+   }
+  },
+  "25": {
+   "69": {
+    "class": "TObjNpcLappy"
+   },
+   "246": {
+    "class": "TObjNpcNgcBase(0x00F6)"
+   },
+   "253": {
+    "class": "TObjNpcNgcBase(0x00FD)"
+   },
+   "212": {
+    "class": "TObjEneMe3StelthReal"
+   },
+   "213": {
+    "class": "TObjEneMerillLia"
+   },
+   "214": {
+    "class": "TObjEneBm9Mericarol"
+   },
+   "215": {
+    "class": "TObjEneBm5GibonU"
+   },
+   "216": {
+    "class": "TObjEneGibbles"
+   },
+   "217": {
+    "class": "TObjEneMe1Gee"
+   },
+   "218": {
+    "class": "TObjEneMe1GiGue"
+   }
+  },
+  "26": {
+   "69": {
+    "class": "TObjNpcLappy"
+   },
+   "246": {
+    "class": "TObjNpcNgcBase(0x00F6)"
+   },
+   "253": {
+    "class": "TObjNpcNgcBase(0x00FD)"
+   },
+   "212": {
+    "class": "TObjEneMe3StelthReal"
+   },
+   "213": {
+    "class": "TObjEneMerillLia"
+   },
+   "214": {
+    "class": "TObjEneBm9Mericarol"
+   },
+   "215": {
+    "class": "TObjEneBm5GibonU"
+   },
+   "216": {
+    "class": "TObjEneGibbles"
+   },
+   "217": {
+    "class": "TObjEneMe1Gee"
+   },
+   "218": {
+    "class": "TObjEneMe1GiGue"
+   }
+  },
+  "27": {
+   "69": {
+    "class": "TObjNpcLappy"
+   },
+   "246": {
+    "class": "TObjNpcNgcBase(0x00F6)"
+   },
+   "253": {
+    "class": "TObjNpcNgcBase(0x00FD)"
+   },
+   "212": {
+    "class": "TObjEneMe3StelthReal"
+   },
+   "213": {
+    "class": "TObjEneMerillLia"
+   },
+   "214": {
+    "class": "TObjEneBm9Mericarol"
+   },
+   "215": {
+    "class": "TObjEneBm5GibonU"
+   },
+   "216": {
+    "class": "TObjEneGibbles"
+   },
+   "217": {
+    "class": "TObjEneMe1Gee"
+   },
+   "218": {
+    "class": "TObjEneMe1GiGue"
+   }
+  },
+  "28": {
+   "244": {
+    "class": "TObjNpcNgcBase(0x00F4)"
+   },
+   "219": {
+    "class": "TObjEneDelDepth"
+   },
+   "220": {
+    "class": "TObjEneDellBiter"
+   },
+   "221": {
+    "class": "TObjEneDolmOlm"
+   },
+   "222": {
+    "class": "TObjEneMorfos"
+   },
+   "223": {
+    "class": "TObjEneRecobox"
+   },
+   "224": {
+    "class": "TObjEneMe3SinowZoaReal"
+   }
+  },
+  "29": {
+   "244": {
+    "class": "TObjNpcNgcBase(0x00F4)"
+   },
+   "219": {
+    "class": "TObjEneDelDepth"
+   },
+   "220": {
+    "class": "TObjEneDellBiter"
+   },
+   "221": {
+    "class": "TObjEneDolmOlm"
+   },
+   "222": {
+    "class": "TObjEneMorfos"
+   },
+   "223": {
+    "class": "TObjEneRecobox"
+   },
+   "224": {
+    "class": "TObjEneMe3SinowZoaReal"
+   }
+  },
+  "30": {
+   "192": {
+    "class": "TBoss5Gryphon"
+   }
+  },
+  "31": {
+   "202": {
+    "class": "TBoss6PlotFalz"
+   }
+  },
+  "32": {
+   "203": {
+    "class": "TBoss7DeRolLeC"
+   }
+  },
+  "33": {
+   "204": {
+    "class": "TBoss8Dragon"
+   }
+  },
+  "34": {
+   "69": {
+    "class": "TObjNpcLappy"
+   },
+   "253": {
+    "class": "TObjNpcNgcBase(0x00FD)"
+   },
+   "213": {
+    "class": "TObjEneMerillLia"
+   },
+   "215": {
+    "class": "TObjEneBm5GibonU"
+   },
+   "217": {
+    "class": "TObjEneMe1Gee"
+   },
+   "221": {
+    "class": "TObjEneDolmOlm"
+   },
+   "223": {
+    "class": "TObjEneRecobox"
+   }
+  },
+  "35": {
+   "246": {
+    "class": "TObjNpcNgcBase(0x00F6)"
+   },
+   "97": {
+    "class": "TObjEneRe2Flower"
+   },
+   "214": {
+    "class": "TObjEneBm9Mericarol"
+   },
+   "216": {
+    "class": "TObjEneGibbles"
+   },
+   "218": {
+    "class": "TObjEneMe1GiGue"
+   },
+   "220": {
+    "class": "TObjEneDellBiter"
+   },
+   "223": {
+    "class": "TObjEneRecobox"
+   },
+   "224": {
+    "class": "TObjEneEpsilonBody"
+   },
+   "225": {
+    "class": "TObjEneIllGill"
+   }
+  }
+ },
+ "names_from_newserv": true
+}

@@ -1,0 +1,794 @@
+{
+ "source": "PAL PsoV3.dol. Card -> figure class from the figure table at 0x80473130 (0x18-byte rows {u32, ClassInit/Load, Release, Create, u32 card id, 0}); class -> BML files by running the class's own ClassInit, Ctor (switch on the card id at card+6) and LoadModels and recording every TBinModel_LoadByName record (temp/card_models_1107/figemu.py, 2026-11-07). Story characters (TCFigureHumor rows) load player models and are not listed.",
+ "table": "0x80473130",
+ "creatures": {
+  "86": {
+   "class": "TCFigureBoma",
+   "files": [
+    "bm_ene_re8_b_beast_motion.bml",
+    "bm_ene_booma_model.bml"
+   ]
+  },
+  "87": {
+   "class": "TCFigureBoma",
+   "files": [
+    "bm_ene_re8_b_beast_motion.bml",
+    "bm_ene_gobooma_model.bml"
+   ]
+  },
+  "88": {
+   "class": "TCFigureBoma",
+   "files": [
+    "bm_ene_re8_b_beast_motion.bml",
+    "bm_ene_gigobooma_model.bml"
+   ]
+  },
+  "89": {
+   "class": "TCFigureWolf",
+   "files": [
+    "bm_ene_wolf_motion.bml",
+    "bm_ene_savagewolf_model.bml"
+   ]
+  },
+  "90": {
+   "class": "TCFigureWolf",
+   "files": [
+    "bm_ene_wolf_motion.bml",
+    "bm_ene_barbarouswolf_model.bml"
+   ]
+  },
+  "91": {
+   "class": "TCFigureLappy",
+   "files": [
+    "bm_ene_rappy_motion.bml",
+    "bm_ene_ragrappy_model.bml"
+   ]
+  },
+  "92": {
+   "class": "TCFigureLappy",
+   "files": [
+    "bm_ene_rappy_motion.bml",
+    "bm_ene_alrappy_model.bml"
+   ]
+  },
+  "93": {
+   "class": "TCFigureMosnest",
+   "files": [
+    "bm_ene_mothnest_motion.bml",
+    "bm_ene_mothnest_model.bml"
+   ]
+  },
+  "94": {
+   "class": "TCFigureMosmant",
+   "files": [
+    "bm_ene_mothmant_motion.bml",
+    "bm_ene_mothmant_model.bml"
+   ]
+  },
+  "95": {
+   "class": "TCFigureMoja",
+   "files": [
+    "bm_ene_moja_motion.bml",
+    "bm_ene_hildebear_model.bml"
+   ]
+  },
+  "96": {
+   "class": "TCFigureMoja",
+   "files": [
+    "bm_ene_moja_motion.bml",
+    "bm_ene_hildeblue_model.bml"
+   ]
+  },
+  "97": {
+   "class": "TCFigureShark",
+   "files": [
+    "bm_ene_shark_motion.bml",
+    "bm_ene_evilshark_model.bml"
+   ]
+  },
+  "98": {
+   "class": "TCFigureShark",
+   "files": [
+    "bm_ene_shark_motion.bml",
+    "bm_ene_palshark_model.bml"
+   ]
+  },
+  "99": {
+   "class": "TCFigureShark",
+   "files": [
+    "bm_ene_shark_motion.bml",
+    "bm_ene_guilshark_model.bml"
+   ]
+  },
+  "100": {
+   "class": "TCFigureRiRi",
+   "files": [
+    "bm_ene_lily_motion.bml",
+    "bm_ene_poisonlily_model.bml"
+   ]
+  },
+  "101": {
+   "class": "TCFigureRiRi",
+   "files": [
+    "bm_ene_lily_motion.bml",
+    "bm_ene_narlily_model.bml"
+   ]
+  },
+  "102": {
+   "class": "TCFigureGrass",
+   "files": [
+    "bm_ene_assassin_motion.bml",
+    "bm_ene_grassassassin_model.bml"
+   ]
+  },
+  "103": {
+   "class": "TCFigureNanoDragon",
+   "files": [
+    "bm_ene_nanodrago_card.bml"
+   ]
+  },
+  "104": {
+   "class": "TCFigurePanarms",
+   "files": [
+    "bm_ene_pamarms.bml"
+   ]
+  },
+  "105": {
+   "class": "TCFigureHidoom",
+   "files": [
+    "bm_ene_hidoom.bml"
+   ]
+  },
+  "106": {
+   "class": "TCFigureMigium",
+   "files": [
+    "bm_ene_migium.bml"
+   ]
+  },
+  "107": {
+   "class": "TCFigureSlime",
+   "files": [
+    "bm_ene_slime_motion.bml",
+    "bm_ene_pufuillyslime_model.bml"
+   ]
+  },
+  "108": {
+   "class": "TCFigureSlime",
+   "files": [
+    "bm_ene_slime_motion.bml",
+    "bm_ene_pouillyslime_model.bml"
+   ]
+  },
+  "109": {
+   "class": "TCFigureDabutic",
+   "files": [
+    "bm_ene_chic_motion.bml",
+    "bm_ene_dubchic_model.bml"
+   ]
+  },
+  "110": {
+   "class": "TCFigureDabutic",
+   "files": [
+    "bm_ene_chic_motion.bml",
+    "bm_ene_gillchic_model.bml"
+   ]
+  },
+  "111": {
+   "class": "TCFigureCanadin",
+   "files": [
+    "bm_ene_cana_motion.bml",
+    "bm_ene_canadine_model.bml"
+   ]
+  },
+  "112": {
+   "class": "TCFigureCanadin",
+   "files": [
+    "bm_ene_cana_motion.bml",
+    "bm_ene_canane_model.bml"
+   ]
+  },
+  "113": {
+   "class": "TCFigureShinowa",
+   "files": [
+    "bm_ene_sinow_motion.bml",
+    "bm_ene_sinowbeat_model.bml"
+   ]
+  },
+  "114": {
+   "class": "TCFigureShinowa",
+   "files": [
+    "bm_ene_sinow_motion.bml",
+    "bm_ene_sinowgold_model.bml"
+   ]
+  },
+  "115": {
+   "class": "TCFigureGyaranzo",
+   "files": [
+    "bm_ene_ranz_motion.bml",
+    "bm_ene_garanz_model.bml"
+   ]
+  },
+  "116": {
+   "class": "TCFigureDimedian",
+   "files": [
+    "bm_ene_dimenian_motion.bml",
+    "bm_ene_dimenian_model.bml"
+   ]
+  },
+  "117": {
+   "class": "TCFigureDimedian",
+   "files": [
+    "bm_ene_dimenian_motion.bml",
+    "bm_ene_ladimenian_model.bml"
+   ]
+  },
+  "118": {
+   "class": "TCFigureDimedian",
+   "files": [
+    "bm_ene_dimenian_motion.bml",
+    "bm_ene_sodimenian_model.bml"
+   ]
+  },
+  "119": {
+   "class": "TCFigureDelSavor",
+   "files": [
+    "bm_ene_delsaver_card.bml"
+   ]
+  },
+  "120": {
+   "class": "TCFigureClaw",
+   "files": [
+    "bm_ene_claw.bml"
+   ]
+  },
+  "121": {
+   "class": "TCFigureBulk",
+   "files": [
+    "bm_ene_bulc.bml"
+   ]
+  },
+  "122": {
+   "class": "TCFigureBalClaw",
+   "files": [
+    "bm_ene_bulclaw.bml"
+   ]
+  },
+  "123": {
+   "class": "TCFigureDarthBerura",
+   "files": [
+    "bm_ene_belra_motion.bml",
+    "bm_ene_darkbelra_model.bml"
+   ]
+  },
+  "124": {
+   "class": "TCFigureDarkGunner",
+   "files": [
+    "bm_ene_darkgunner_card.bml"
+   ]
+  },
+  "125": {
+   "class": "TCFigureDarkGunner",
+   "files": [
+    "bm_ene_darkgunner_card.bml"
+   ]
+  },
+  "126": {
+   "class": "TCFigureSorcerer",
+   "files": [
+    "bm_ene_sorcerer_motion.bml",
+    "bm_ene_chaossorcerer_model.bml"
+   ]
+  },
+  "127": {
+   "class": "TCFigureBringer",
+   "files": [
+    "bm_ene_bringer_motion.bml",
+    "bm_ene_chaosbringer_model.bml"
+   ]
+  },
+  "454": {
+   "class": "TCFigureBoma",
+   "files": [
+    "bm_ene_re8_b_beast_motion.bml",
+    "bm_ene_bartle_model.bml"
+   ]
+  },
+  "455": {
+   "class": "TCFigureBoma",
+   "files": [
+    "bm_ene_re8_b_beast_motion.bml",
+    "bm_ene_barble_model.bml"
+   ]
+  },
+  "456": {
+   "class": "TCFigureBoma",
+   "files": [
+    "bm_ene_re8_b_beast_motion.bml",
+    "bm_ene_tollaw_model.bml"
+   ]
+  },
+  "457": {
+   "class": "TCFigureLappy",
+   "files": [
+    "bm_ene_rappy_motion.bml",
+    "bm_ene_elrappy_model.bml"
+   ]
+  },
+  "458": {
+   "class": "TCFigureLappy",
+   "files": [
+    "bm_ene_rappy_motion.bml",
+    "bm_ene_palrappy_model.bml"
+   ]
+  },
+  "459": {
+   "class": "TCFigureMosmant",
+   "files": [
+    "bm_ene_mothmant_motion.bml",
+    "bm_ene_mothvert_model.bml"
+   ]
+  },
+  "460": {
+   "class": "TCFigureMosnest",
+   "files": [
+    "bm_ene_mothnest_motion.bml",
+    "bm_ene_mothvist_model.bml"
+   ]
+  },
+  "461": {
+   "class": "TCFigureWolf",
+   "files": [
+    "bm_ene_wolf_motion.bml",
+    "bm_ene_gulgus_model.bml"
+   ]
+  },
+  "462": {
+   "class": "TCFigureWolf",
+   "files": [
+    "bm_ene_wolf_motion.bml",
+    "bm_ene_gulgus_gue_model.bml"
+   ]
+  },
+  "463": {
+   "class": "TCFigureMoja",
+   "files": [
+    "bm_ene_moja_motion.bml",
+    "bm_ene_hildelt_model.bml"
+   ]
+  },
+  "464": {
+   "class": "TCFigureMoja",
+   "files": [
+    "bm_ene_moja_motion.bml",
+    "bm_ene_hildetorr_model.bml"
+   ]
+  },
+  "465": {
+   "class": "TCFigureShark",
+   "files": [
+    "bm_ene_shark_motion.bml",
+    "bm_ene_vulmer_model.bml"
+   ]
+  },
+  "466": {
+   "class": "TCFigureShark",
+   "files": [
+    "bm_ene_shark_motion.bml",
+    "bm_ene_govulmer_model.bml"
+   ]
+  },
+  "467": {
+   "class": "TCFigureShark",
+   "files": [
+    "bm_ene_shark_motion.bml",
+    "bm_ene_melqeek_model.bml"
+   ]
+  },
+  "468": {
+   "class": "TCFigureRiRi",
+   "files": [
+    "bm_ene_lily_motion.bml",
+    "bm_ene_oblily_model.bml"
+   ]
+  },
+  "469": {
+   "class": "TCFigureRiRi",
+   "files": [
+    "bm_ene_lily_motion.bml",
+    "bm_ene_millily_model.bml"
+   ]
+  },
+  "470": {
+   "class": "TCFigureGrass",
+   "files": [
+    "bm_ene_assassin_motion.bml",
+    "bm_ene_crimassassin_model.bml"
+   ]
+  },
+  "471": {
+   "class": "TCFigureDabutic",
+   "files": [
+    "bm_ene_chic_motion.bml",
+    "bm_ene_dubchich_model.bml"
+   ]
+  },
+  "472": {
+   "class": "TCFigureBringer",
+   "files": [
+    "bm_ene_bringer_motion.bml",
+    "bm_ene_darkbringer_model.bml"
+   ]
+  },
+  "473": {
+   "class": "TCFigureDabutic",
+   "files": [
+    "bm_ene_chic_motion.bml",
+    "bm_ene_gillchich_model.bml"
+   ]
+  },
+  "474": {
+   "class": "TCFigureShinowa",
+   "files": [
+    "bm_ene_sinow_motion.bml",
+    "bm_ene_sinowblue_model.bml"
+   ]
+  },
+  "475": {
+   "class": "TCFigureShinowa",
+   "files": [
+    "bm_ene_sinow_motion.bml",
+    "bm_ene_sinowred_model.bml"
+   ]
+  },
+  "476": {
+   "class": "TCFigureCanadin",
+   "files": [
+    "bm_ene_cana_motion.bml",
+    "bm_ene_canabin_model.bml"
+   ]
+  },
+  "477": {
+   "class": "TCFigureCanadin",
+   "files": [
+    "bm_ene_cana_motion.bml",
+    "bm_ene_canune_model.bml"
+   ]
+  },
+  "478": {
+   "class": "TCFigureGyaranzo",
+   "files": [
+    "bm_ene_ranz_motion.bml",
+    "bm_ene_baranz_model.bml"
+   ]
+  },
+  "479": {
+   "class": "TCFigureDimedian",
+   "files": [
+    "bm_ene_dimenian_motion.bml",
+    "bm_ene_alran_model.bml"
+   ]
+  },
+  "480": {
+   "class": "TCFigureDimedian",
+   "files": [
+    "bm_ene_dimenian_motion.bml",
+    "bm_ene_melran_model.bml"
+   ]
+  },
+  "481": {
+   "class": "TCFigureDimedian",
+   "files": [
+    "bm_ene_dimenian_motion.bml",
+    "bm_ene_deld_model.bml"
+   ]
+  },
+  "482": {
+   "class": "TCFigureSorcerer",
+   "files": [
+    "bm_ene_sorcerer_motion.bml",
+    "bm_ene_gransorcerer_model.bml"
+   ]
+  },
+  "483": {
+   "class": "TCFigureDarthBerura",
+   "files": [
+    "bm_ene_belra_motion.bml",
+    "bm_ene_indibelra_model.bml"
+   ]
+  },
+  "484": {
+   "class": "TCFigureLappy",
+   "files": [
+    "bm_ene_rappy_motion.bml",
+    "bm_ene_loverappy_model.bml"
+   ]
+  },
+  "485": {
+   "class": "TCFigureGee",
+   "files": [
+    "bm_ene_gee_motion.bml",
+    "bm_ene_gee_model.bml"
+   ]
+  },
+  "486": {
+   "class": "TCFigureGigue",
+   "files": [
+    "bm_ene_gigue_motion.bml",
+    "bm_ene_gigue_model.bml"
+   ]
+  },
+  "487": {
+   "class": "TCFigureUlgibbon",
+   "files": [
+    "bm_ene_ulgibbon_motion.bml",
+    "bm_ene_ulgibbon_model.bml"
+   ]
+  },
+  "488": {
+   "class": "TCFigureUlgibbon",
+   "files": [
+    "bm_ene_ulgibbon_motion.bml",
+    "bm_ene_zolgibbon_model.bml"
+   ]
+  },
+  "489": {
+   "class": "TCFigureGibbles",
+   "files": [
+    "bm_ene_gibbles_motion.bml",
+    "bm_ene_gibbles_model.bml"
+   ]
+  },
+  "490": {
+   "class": "TCFigureMerillia",
+   "files": [
+    "bm_ene_merillia_motion.bml",
+    "bm_ene_merillia_model.bml"
+   ]
+  },
+  "491": {
+   "class": "TCFigureMerillia",
+   "files": [
+    "bm_ene_merillia_motion.bml",
+    "bm_ene_meriltas_model.bml"
+   ]
+  },
+  "492": {
+   "class": "TCFigureMericarol",
+   "files": [
+    "bm_ene_mericarol_motion.bml",
+    "bm_ene_mericarol_model.bml"
+   ]
+  },
+  "493": {
+   "class": "TCFigureDolmolm",
+   "files": [
+    "bm_ene_dolmolm_motion.bml",
+    "bm_ene_dolmolm_model.bml"
+   ]
+  },
+  "494": {
+   "class": "TCFigureDolmolm",
+   "files": [
+    "bm_ene_dolmolm_motion.bml",
+    "bm_ene_dolmdarl_model.bml"
+   ]
+  },
+  "495": {
+   "class": "TCFigureSinowberill",
+   "files": [
+    "bm_ene_sinowberill_motion.bml",
+    "bm_ene_sinowberill_model.bml"
+   ]
+  },
+  "496": {
+   "class": "TCFigureSinowberill",
+   "files": [
+    "bm_ene_sinowberill_motion.bml",
+    "bm_ene_sinowspigell_model.bml"
+   ]
+  },
+  "497": {
+   "class": "TCFigureRecon",
+   "files": [
+    "bm_ene_recon_motion.bml",
+    "bm_ene_recon_model.bml"
+   ]
+  },
+  "498": {
+   "class": "TCFigureRecobox",
+   "files": [
+    "bm_ene_recobox_motion.bml",
+    "bm_ene_recobox_model.bml"
+   ]
+  },
+  "499": {
+   "class": "TCFigureSinowberill",
+   "files": [
+    "bm_ene_sinowberill_motion.bml",
+    "bm_ene_sinowzoa_model.bml"
+   ]
+  },
+  "500": {
+   "class": "TCFigureSinowberill",
+   "files": [
+    "bm_ene_sinowberill_motion.bml",
+    "bm_ene_sinowzele_model.bml"
+   ]
+  },
+  "501": {
+   "class": "TCFigureDeldepth",
+   "files": [
+    "bm_ene_deldepth_motion.bml",
+    "bm_ene_deldepth_model.bml"
+   ]
+  },
+  "502": {
+   "class": "TCFigureMorfos",
+   "files": [
+    "bm_ene_morfos_motion.bml",
+    "bm_ene_morfos_model.bml"
+   ]
+  },
+  "503": {
+   "class": "TCFigureDelbiter",
+   "files": [
+    "bm_ene_delbiter_motion.bml",
+    "bm_ene_delbiter_model.bml"
+   ]
+  },
+  "504": {
+   "class": "TCFigureLappy",
+   "files": [
+    "bm_ene_rappy_motion.bml",
+    "bm_ene_saintrappy_model.bml"
+   ]
+  },
+  "505": {
+   "class": "TCFigureLappy",
+   "files": [
+    "bm_ene_rappy_motion.bml",
+    "bm_ene_hallorappy_model.bml"
+   ]
+  },
+  "506": {
+   "class": "TCFigureLappy",
+   "files": [
+    "bm_ene_rappy_motion.bml",
+    "bm_ene_eggrappy_model.bml"
+   ]
+  },
+  "507": {
+   "class": "TCFigureMericarol",
+   "files": [
+    "bm_ene_mericarol_motion.bml",
+    "bm_ene_merikle_model.bml"
+   ]
+  },
+  "508": {
+   "class": "TCFigureMericarol",
+   "files": [
+    "bm_ene_mericarol_motion.bml",
+    "bm_ene_mericus_model.bml"
+   ]
+  },
+  "509": {
+   "class": "TCFigureRiRi",
+   "files": [
+    "bm_ene_lily_motion.bml",
+    "bm_ene_delrily_model.bml"
+   ]
+  },
+  "510": {
+   "class": "TCFigureIllgill",
+   "files": [
+    "bm_ene_illgill_motion.bml",
+    "bm_ene_illgill_model.bml"
+   ]
+  },
+  "511": {
+   "class": "TCFigureEpsilon",
+   "files": [
+    "bm_ene_epsilon_motion.bml",
+    "bm_ene_epsilon_model.bml"
+   ]
+  },
+  "512": {
+   "class": "TCFigureDubwitch",
+   "files": [
+    "bm_ene_dubwitch_model.bml"
+   ]
+  },
+  "513": {
+   "class": "TCFigureDubwitch",
+   "files": [
+    "bm_ene_duvuik_model.bml"
+   ]
+  },
+  "667": {
+   "class": "TCFigureMBoss",
+   "files": [
+    "cardene_m_boss.bml"
+   ]
+  },
+  "668": {
+   "class": "TCFigureHBoss",
+   "files": [
+    "cardene_h_boss.bml"
+   ]
+  },
+  "669": {
+   "class": "TCFigureDBoss",
+   "files": [
+    "cardene_d_boss.bml"
+   ]
+  },
+  "670": {
+   "class": "TCFigureRBoss",
+   "files": [
+    "cardene_r_boss_eye.bml",
+    "cardene_r_boss_bodymot.bml"
+   ]
+  },
+  "700": {
+   "class": "TCFigureLappy",
+   "files": [
+    "bm_ene_rappy_motion.bml",
+    "bm_ene_toyrappy_model.bml"
+   ]
+  },
+  "701": {
+   "class": "TCFigureLappy",
+   "files": [
+    "bm_ene_rappy_motion.bml",
+    "bm_ene_delrappy_model.bml"
+   ]
+  },
+  "702": {
+   "class": "TCFigureHBoss",
+   "files": [
+    "cardene_h_boss.bml"
+   ]
+  },
+  "703": {
+   "class": "TCFigureDBoss",
+   "files": [
+    "cardene_d_boss.bml"
+   ]
+  },
+  "711": {
+   "class": "TCFigureEggKiji",
+   "files": [
+    "bm_ene_egg_kiji_motion.bml",
+    "bm_ene_egg_kiji_model.bml"
+   ]
+  },
+  "712": {
+   "class": "TCFigureEggKuripen",
+   "files": [
+    "bm_ene_egg_kuripen_motion.bml",
+    "bm_ene_egg_kuripen_model.bml"
+   ]
+  },
+  "713": {
+   "class": "TCFigureEggSaru",
+   "files": [
+    "bm_ene_egg_saru_motion.bml",
+    "bm_ene_egg_saru_model.bml"
+   ]
+  },
+  "714": {
+   "class": "TCFigureEggAzarashi",
+   "files": [
+    "bm_ene_egg_azarashi_motion.bml",
+    "bm_ene_egg_azarashi_model.bml"
+   ]
+  },
+  "715": {
+   "class": "TCFigureEggBibu",
+   "files": [
+    "bm_ene_egg_bibu_motion.bml",
+    "bm_ene_egg_bibu_model.bml"
+   ]
+  }
+ }
+}

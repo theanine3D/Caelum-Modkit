@@ -1,0 +1,4123 @@
+{
+"groups": {
+"bone": {
+"82": {
+"callers": [
+"PSO3_StageComp_MotionProp_Update",
+"PSO3_StageComp_SEProp_Update"
+],
+"fx": [
+326
+]
+},
+"83": {
+"callers": [
+"PSO3_StageComp_SEProp_Update",
+"PSO3_StageComp_UnguisLapisProp_Update",
+"PSO3_TObjCardCityDoor_PlayOpenSE",
+"PSO3_TObjRainCtrl_Update"
+],
+"fx": [
+327
+]
+},
+"84": {
+"callers": [],
+"fx": [
+329
+]
+},
+"85": {
+"callers": [],
+"fx": [
+330
+]
+},
+"86": {
+"callers": [],
+"fx": [
+331
+]
+}
+},
+"boss1": {
+"260": {
+"callers": [],
+"fx": [
+572
+]
+},
+"82": {
+"callers": [],
+"fx": [
+569
+]
+},
+"84": {
+"callers": [],
+"fx": [
+571
+]
+},
+"87": {
+"callers": [],
+"fx": [
+577
+]
+},
+"88": {
+"callers": [],
+"fx": [
+578
+]
+},
+"89": {
+"callers": [],
+"fx": [
+579
+]
+},
+"90": {
+"callers": [],
+"fx": [
+580
+]
+},
+"91": {
+"callers": [],
+"fx": [
+581
+]
+},
+"92": {
+"callers": [],
+"fx": [
+582
+]
+},
+"93": {
+"callers": [],
+"fx": [
+583
+]
+},
+"94": {
+"callers": [],
+"fx": [
+584
+]
+},
+"95": {
+"callers": [],
+"fx": [
+585
+]
+},
+"96": {
+"callers": [],
+"fx": [
+586
+]
+}
+},
+"boss2": {
+"100": {
+"callers": [],
+"fx": [
+598
+]
+},
+"101": {
+"callers": [],
+"fx": [
+600
+]
+},
+"102": {
+"callers": [],
+"fx": [
+606
+]
+},
+"103": {
+"callers": [],
+"fx": [
+607
+]
+},
+"260": {
+"callers": [],
+"fx": [
+590
+]
+},
+"82": {
+"callers": [],
+"fx": [
+587
+]
+},
+"84": {
+"callers": [],
+"fx": [
+589
+]
+},
+"96": {
+"callers": [],
+"fx": [
+605
+]
+},
+"97": {
+"callers": [],
+"fx": [
+595
+]
+},
+"98": {
+"callers": [],
+"fx": [
+596
+]
+},
+"99": {
+"callers": [],
+"fx": [
+597
+]
+}
+},
+"boss3": {
+"102": {
+"callers": [],
+"fx": [
+627
+]
+},
+"103": {
+"callers": [],
+"fx": [
+628
+]
+},
+"104": {
+"callers": [],
+"fx": [
+616
+]
+},
+"105": {
+"callers": [],
+"fx": [
+617
+]
+},
+"106": {
+"callers": [],
+"fx": [
+618
+]
+},
+"107": {
+"callers": [],
+"fx": [
+619
+]
+},
+"108": {
+"callers": [],
+"fx": [
+620
+]
+},
+"109": {
+"callers": [],
+"fx": [
+621
+]
+},
+"110": {
+"callers": [],
+"fx": [
+622
+]
+},
+"111": {
+"callers": [],
+"fx": [
+623
+]
+},
+"112": {
+"callers": [],
+"fx": [
+624
+]
+},
+"113": {
+"callers": [],
+"fx": [
+625
+]
+},
+"260": {
+"callers": [],
+"fx": [
+611
+]
+},
+"82": {
+"callers": [],
+"fx": [
+608
+]
+},
+"84": {
+"callers": [],
+"fx": [
+610
+]
+},
+"96": {
+"callers": [],
+"fx": [
+626
+]
+}
+},
+"boss_env": {
+"260": {
+"callers": [],
+"fx": [
+565
+]
+},
+"82": {
+"callers": [],
+"fx": [
+562
+]
+},
+"84": {
+"callers": [],
+"fx": [
+564
+]
+}
+},
+"boss_last": {
+"114": {
+"callers": [],
+"fx": [
+637
+]
+},
+"115": {
+"callers": [],
+"fx": [
+638
+]
+},
+"116": {
+"callers": [],
+"fx": [
+639
+]
+},
+"117": {
+"callers": [],
+"fx": [
+640
+]
+},
+"118": {
+"callers": [],
+"fx": [
+641
+]
+},
+"119": {
+"callers": [],
+"fx": [
+642
+]
+},
+"120": {
+"callers": [],
+"fx": [
+643
+]
+},
+"260": {
+"callers": [],
+"fx": [
+632
+]
+},
+"82": {
+"callers": [],
+"fx": [
+629
+]
+},
+"84": {
+"callers": [],
+"fx": [
+631
+]
+}
+},
+"city": {
+"140": {
+"callers": [
+"PSO3_ShopConfirm_UpdateInput",
+"PSO3_TCCGetCardCtrl_State1_ShowCardBacks",
+"PSO3_TCCGetCardCtrl_State2_SelectCard",
+"PSO3_TCCGetCardCtrl_State4_TradeOffer",
+"PSO3_TCCGetCardCtrl_State6_ShowCompCardIntro",
+"PSO3_TCCGetCardCtrl_State7_AwardCompCard",
+"PSO3_TCCGetCardCtrl_State8_FinishCompCard",
+"PSO3_TInputMenu_HandleInput"
+],
+"fx": [
+333
+]
+},
+"141": {
+"callers": [
+"PSO3_TObjCMAutoMkData_Update"
+],
+"fx": [
+334
+]
+},
+"142": {
+"callers": [
+"PSO3_TObjLuker_ShowLabelForPlayer"
+],
+"fx": [
+335
+]
+},
+"143": {
+"callers": [],
+"fx": [
+336
+]
+},
+"144": {
+"callers": [
+"PSO3_TWindowFukidasi_RebuildText"
+],
+"fx": [
+337
+]
+},
+"145": {
+"callers": [
+"PSO3_TAdChrSelPlyPlateGC_ConfirmSelection",
+"PSO3_TAdChrSel_HandleInput",
+"PSO3_TAdEnterPPPPassGC_StateEdit",
+"PSO3_TAdEnterPasswordGC_StateEdit",
+"PSO3_TAdEnterSerialAccessGC_HandleEntry",
+"PSO3_TAdExNetConfirmGC_UpdateDialog",
+"PSO3_TCMCharacter_ValidateNameAndResetYaw"
+],
+"fx": [
+338
+]
+},
+"146": {
+"callers": [
+"PSO3_TCDeckEdit_SubMenu_SelectCard_State2_HoldAddRemove"
+],
+"fx": [
+340
+]
+},
+"147": {
+"callers": [],
+"fx": [
+341
+]
+},
+"148": {
+"callers": [],
+"fx": [
+344
+]
+},
+"149": {
+"callers": [],
+"fx": [
+345
+]
+},
+"150": {
+"callers": [],
+"fx": [
+346
+]
+},
+"151": {
+"callers": [],
+"fx": [
+347
+]
+},
+"152": {
+"callers": [],
+"fx": [
+348
+]
+}
+},
+"enemy_card": {
+"1": {
+"callers": [],
+"fx": [
+423
+]
+},
+"12": {
+"callers": [],
+"fx": [
+441
+]
+},
+"14": {
+"callers": [],
+"fx": [
+408
+]
+},
+"158": {
+"callers": [],
+"fx": [
+450
+]
+},
+"159": {
+"callers": [],
+"fx": [
+451
+]
+},
+"160": {
+"callers": [],
+"fx": [
+452
+]
+},
+"161": {
+"callers": [],
+"fx": [
+453
+]
+},
+"162": {
+"callers": [],
+"fx": [
+454
+]
+},
+"163": {
+"callers": [],
+"fx": [
+455
+]
+},
+"17": {
+"callers": [],
+"fx": [
+396
+]
+},
+"20": {
+"callers": [],
+"fx": [
+416,
+432
+]
+},
+"22": {
+"callers": [],
+"fx": [
+418
+]
+},
+"26": {
+"callers": [],
+"fx": [
+393
+]
+},
+"27": {
+"callers": [],
+"fx": [
+427
+]
+},
+"29": {
+"callers": [],
+"fx": [
+435
+]
+},
+"3": {
+"callers": [],
+"fx": [
+425
+]
+},
+"30": {
+"callers": [],
+"fx": [
+384
+]
+},
+"32": {
+"callers": [],
+"fx": [
+414
+]
+},
+"35": {
+"callers": [],
+"fx": [
+406
+]
+},
+"41": {
+"callers": [],
+"fx": [
+413,
+431
+]
+},
+"44": {
+"callers": [],
+"fx": [
+383
+]
+},
+"45": {
+"callers": [],
+"fx": [
+419
+]
+},
+"47": {
+"callers": [],
+"fx": [
+411
+]
+},
+"497": {
+"callers": [],
+"fx": [
+399
+]
+},
+"499": {
+"callers": [],
+"fx": [
+410
+]
+},
+"500": {
+"callers": [],
+"fx": [
+389
+]
+},
+"501": {
+"callers": [],
+"fx": [
+429
+]
+},
+"502": {
+"callers": [],
+"fx": [
+428
+]
+},
+"503": {
+"callers": [],
+"fx": [
+405
+]
+},
+"504": {
+"callers": [],
+"fx": [
+409
+]
+},
+"505": {
+"callers": [],
+"fx": [
+394
+]
+},
+"507": {
+"callers": [],
+"fx": [
+421
+]
+},
+"508": {
+"callers": [],
+"fx": [
+439
+]
+},
+"509": {
+"callers": [],
+"fx": [
+385,
+437
+]
+},
+"511": {
+"callers": [],
+"fx": [
+400
+]
+},
+"512": {
+"callers": [],
+"fx": [
+438
+]
+},
+"513": {
+"callers": [],
+"fx": [
+402
+]
+},
+"514": {
+"callers": [],
+"fx": [
+386
+]
+},
+"515": {
+"callers": [],
+"fx": [
+424
+]
+},
+"516": {
+"callers": [],
+"fx": [
+434
+]
+},
+"517": {
+"callers": [],
+"fx": [
+417
+]
+},
+"518": {
+"callers": [],
+"fx": [
+401
+]
+},
+"519": {
+"callers": [],
+"fx": [
+440
+]
+},
+"52": {
+"callers": [],
+"fx": [
+436
+]
+},
+"520": {
+"callers": [],
+"fx": [
+422
+]
+},
+"524": {
+"callers": [],
+"fx": [
+403
+]
+},
+"525": {
+"callers": [],
+"fx": [
+387
+]
+},
+"526": {
+"callers": [],
+"fx": [
+388,
+407
+]
+},
+"527": {
+"callers": [],
+"fx": [
+404
+]
+},
+"528": {
+"callers": [],
+"fx": [
+426
+]
+},
+"53": {
+"callers": [],
+"fx": [
+395
+]
+},
+"54": {
+"callers": [],
+"fx": [
+420
+]
+},
+"55": {
+"callers": [],
+"fx": [
+398
+]
+},
+"56": {
+"callers": [],
+"fx": [
+415
+]
+},
+"57": {
+"callers": [],
+"fx": [
+430
+]
+},
+"58": {
+"callers": [],
+"fx": [
+412
+]
+},
+"59": {
+"callers": [],
+"fx": [
+382
+]
+},
+"6": {
+"callers": [],
+"fx": [
+392
+]
+},
+"60": {
+"callers": [],
+"fx": [
+433
+]
+},
+"61": {
+"callers": [],
+"fx": [
+391
+]
+},
+"62": {
+"callers": [],
+"fx": [
+397
+]
+},
+"9": {
+"callers": [],
+"fx": [
+390
+]
+}
+},
+"event": {
+"165": {
+"callers": [],
+"fx": [
+644
+]
+},
+"166": {
+"callers": [],
+"fx": [
+645
+]
+},
+"167": {
+"callers": [],
+"fx": [
+646
+]
+},
+"168": {
+"callers": [],
+"fx": [
+647
+]
+},
+"169": {
+"callers": [],
+"fx": [
+648
+]
+},
+"170": {
+"callers": [],
+"fx": [
+649
+]
+},
+"171": {
+"callers": [],
+"fx": [
+650
+]
+},
+"172": {
+"callers": [],
+"fx": [
+651
+]
+},
+"173": {
+"callers": [],
+"fx": [
+652
+]
+},
+"174": {
+"callers": [],
+"fx": [
+653
+]
+},
+"175": {
+"callers": [],
+"fx": [
+654
+]
+},
+"176": {
+"callers": [],
+"fx": [
+655
+]
+},
+"177": {
+"callers": [],
+"fx": [
+656
+]
+},
+"178": {
+"callers": [],
+"fx": [
+657
+]
+},
+"179": {
+"callers": [],
+"fx": [
+658
+]
+},
+"180": {
+"callers": [],
+"fx": [
+659
+]
+},
+"181": {
+"callers": [],
+"fx": [
+660
+]
+},
+"182": {
+"callers": [],
+"fx": [
+661
+]
+},
+"183": {
+"callers": [],
+"fx": [
+662
+]
+},
+"184": {
+"callers": [],
+"fx": [
+663
+]
+},
+"185": {
+"callers": [],
+"fx": [
+664
+]
+},
+"186": {
+"callers": [],
+"fx": [
+665
+]
+},
+"187": {
+"callers": [],
+"fx": [
+666
+]
+},
+"188": {
+"callers": [],
+"fx": [
+667
+]
+},
+"189": {
+"callers": [],
+"fx": [
+668
+]
+},
+"190": {
+"callers": [],
+"fx": [
+669
+]
+},
+"191": {
+"callers": [],
+"fx": [
+670
+]
+},
+"192": {
+"callers": [],
+"fx": [
+671
+]
+},
+"193": {
+"callers": [],
+"fx": [
+672
+]
+},
+"194": {
+"callers": [],
+"fx": [
+673
+]
+},
+"195": {
+"callers": [],
+"fx": [
+674
+]
+},
+"196": {
+"callers": [],
+"fx": [
+675
+]
+},
+"197": {
+"callers": [],
+"fx": [
+676
+]
+},
+"198": {
+"callers": [],
+"fx": [
+677
+]
+},
+"199": {
+"callers": [],
+"fx": [
+678
+]
+},
+"200": {
+"callers": [],
+"fx": [
+679
+]
+},
+"201": {
+"callers": [],
+"fx": [
+680
+]
+},
+"202": {
+"callers": [],
+"fx": [
+681
+]
+},
+"203": {
+"callers": [],
+"fx": [
+682
+]
+},
+"204": {
+"callers": [],
+"fx": [
+683
+]
+},
+"205": {
+"callers": [],
+"fx": [
+684
+]
+},
+"206": {
+"callers": [],
+"fx": [
+685
+]
+},
+"207": {
+"callers": [],
+"fx": [
+686
+]
+},
+"208": {
+"callers": [],
+"fx": [
+687
+]
+},
+"209": {
+"callers": [],
+"fx": [
+688
+]
+},
+"210": {
+"callers": [],
+"fx": [
+689
+]
+},
+"211": {
+"callers": [],
+"fx": [
+690
+]
+},
+"212": {
+"callers": [],
+"fx": [
+691
+]
+},
+"213": {
+"callers": [],
+"fx": [
+692
+]
+},
+"214": {
+"callers": [],
+"fx": [
+693
+]
+},
+"215": {
+"callers": [],
+"fx": [
+694
+]
+},
+"216": {
+"callers": [],
+"fx": [
+695
+]
+},
+"217": {
+"callers": [],
+"fx": [
+696
+]
+}
+},
+"f_env": {
+"0": {
+"callers": [],
+"fx": [
+500
+]
+},
+"11": {
+"callers": [],
+"fx": [
+504
+]
+},
+"13": {
+"callers": [],
+"fx": [
+505
+]
+},
+"15": {
+"callers": [],
+"fx": [
+506
+]
+},
+"16": {
+"callers": [],
+"fx": [
+507
+]
+},
+"18": {
+"callers": [],
+"fx": [
+508
+]
+},
+"19": {
+"callers": [],
+"fx": [
+509
+]
+},
+"21": {
+"callers": [],
+"fx": [
+510
+]
+},
+"23": {
+"callers": [],
+"fx": [
+511
+]
+},
+"24": {
+"callers": [],
+"fx": [
+512
+]
+},
+"25": {
+"callers": [],
+"fx": [
+513
+]
+},
+"28": {
+"callers": [],
+"fx": [
+514
+]
+},
+"31": {
+"callers": [],
+"fx": [
+516
+]
+},
+"33": {
+"callers": [],
+"fx": [
+521
+]
+},
+"34": {
+"callers": [],
+"fx": [
+523
+]
+},
+"37": {
+"callers": [],
+"fx": [
+524
+]
+},
+"39": {
+"callers": [],
+"fx": [
+525
+]
+},
+"4": {
+"callers": [],
+"fx": [
+501
+]
+},
+"523": {
+"callers": [],
+"fx": [
+515
+]
+},
+"529": {
+"callers": [],
+"fx": [
+518
+]
+},
+"530": {
+"callers": [],
+"fx": [
+519
+]
+},
+"531": {
+"callers": [],
+"fx": [
+517
+]
+},
+"532": {
+"callers": [],
+"fx": [
+520
+]
+},
+"539": {
+"callers": [],
+"fx": [
+522
+]
+},
+"7": {
+"callers": [],
+"fx": [
+502
+]
+}
+},
+"huu": {
+"247": {
+"callers": [],
+"fx": [
+349
+]
+},
+"248": {
+"callers": [],
+"fx": [
+350
+]
+},
+"249": {
+"callers": [],
+"fx": [
+352
+]
+},
+"250": {
+"callers": [],
+"fx": [
+353
+]
+},
+"251": {
+"callers": [],
+"fx": [
+354
+]
+},
+"252": {
+"callers": [],
+"fx": [
+355
+]
+},
+"253": {
+"callers": [],
+"fx": [
+356
+]
+}
+},
+"j_env": {
+"10": {
+"callers": [],
+"fx": [
+469
+]
+},
+"16": {
+"callers": [],
+"fx": [
+479
+]
+},
+"18": {
+"callers": [],
+"fx": [
+499
+]
+},
+"19": {
+"callers": [],
+"fx": [
+480
+]
+},
+"2": {
+"callers": [],
+"fx": [
+464
+]
+},
+"21": {
+"callers": [],
+"fx": [
+481
+]
+},
+"219": {
+"callers": [],
+"fx": [
+470
+]
+},
+"23": {
+"callers": [],
+"fx": [
+482
+]
+},
+"24": {
+"callers": [],
+"fx": [
+483
+]
+},
+"25": {
+"callers": [],
+"fx": [
+484
+]
+},
+"257": {
+"callers": [],
+"fx": [
+468
+]
+},
+"28": {
+"callers": [],
+"fx": [
+485
+]
+},
+"31": {
+"callers": [],
+"fx": [
+486
+]
+},
+"33": {
+"callers": [],
+"fx": [
+487
+]
+},
+"339": {
+"callers": [],
+"fx": [
+496
+]
+},
+"469": {
+"callers": [],
+"fx": [
+472
+]
+},
+"470": {
+"callers": [],
+"fx": [
+473
+]
+},
+"488": {
+"callers": [],
+"fx": [
+474
+]
+},
+"489": {
+"callers": [],
+"fx": [
+476
+]
+},
+"490": {
+"callers": [],
+"fx": [
+477
+]
+},
+"491": {
+"callers": [],
+"fx": [
+475
+]
+},
+"5": {
+"callers": [],
+"fx": [
+465
+]
+},
+"506": {
+"callers": [],
+"fx": [
+492
+]
+},
+"523": {
+"callers": [],
+"fx": [
+495
+]
+},
+"529": {
+"callers": [],
+"fx": [
+489
+]
+},
+"530": {
+"callers": [],
+"fx": [
+490
+]
+},
+"531": {
+"callers": [],
+"fx": [
+488
+]
+},
+"532": {
+"callers": [],
+"fx": [
+491
+]
+},
+"535": {
+"callers": [],
+"fx": [
+497
+]
+},
+"536": {
+"callers": [],
+"fx": [
+498
+]
+},
+"540": {
+"callers": [],
+"fx": [
+493
+]
+},
+"541": {
+"callers": [],
+"fx": [
+494
+]
+},
+"66": {
+"callers": [],
+"fx": [
+478
+]
+},
+"7": {
+"callers": [],
+"fx": [
+471
+]
+},
+"79": {
+"callers": [],
+"fx": [
+467
+]
+},
+"8": {
+"callers": [],
+"fx": [
+466
+]
+}
+},
+"kan": {
+"258": {
+"callers": [],
+"fx": [
+357,
+365,
+366,
+367
+]
+},
+"259": {
+"callers": [],
+"fx": [
+358,
+368,
+369,
+370
+]
+},
+"260": {
+"callers": [],
+"fx": [
+359
+]
+},
+"261": {
+"callers": [],
+"fx": [
+360
+]
+},
+"262": {
+"callers": [],
+"fx": [
+363
+]
+},
+"263": {
+"callers": [],
+"fx": [
+364
+]
+}
+},
+"metro": {
+"275": {
+"callers": [
+"PSO3_TValueAnimator_UpdateValue"
+],
+"fx": [
+566
+]
+},
+"276": {
+"callers": [],
+"fx": [
+567
+]
+},
+"277": {
+"callers": [],
+"fx": [
+568
+]
+}
+},
+"nb_env": {
+"10": {
+"callers": [],
+"fx": [
+531
+]
+},
+"16": {
+"callers": [],
+"fx": [
+541
+]
+},
+"18": {
+"callers": [],
+"fx": [
+561
+]
+},
+"19": {
+"callers": [],
+"fx": [
+542
+]
+},
+"2": {
+"callers": [],
+"fx": [
+526
+]
+},
+"21": {
+"callers": [],
+"fx": [
+543
+]
+},
+"219": {
+"callers": [],
+"fx": [
+532
+]
+},
+"23": {
+"callers": [],
+"fx": [
+544
+]
+},
+"24": {
+"callers": [],
+"fx": [
+545
+]
+},
+"25": {
+"callers": [],
+"fx": [
+546
+]
+},
+"257": {
+"callers": [],
+"fx": [
+530
+]
+},
+"28": {
+"callers": [],
+"fx": [
+547
+]
+},
+"31": {
+"callers": [],
+"fx": [
+548
+]
+},
+"33": {
+"callers": [],
+"fx": [
+549
+]
+},
+"339": {
+"callers": [],
+"fx": [
+558
+]
+},
+"469": {
+"callers": [],
+"fx": [
+534
+]
+},
+"470": {
+"callers": [],
+"fx": [
+535
+]
+},
+"488": {
+"callers": [],
+"fx": [
+536
+]
+},
+"489": {
+"callers": [],
+"fx": [
+538
+]
+},
+"490": {
+"callers": [],
+"fx": [
+539
+]
+},
+"491": {
+"callers": [],
+"fx": [
+537
+]
+},
+"5": {
+"callers": [],
+"fx": [
+527
+]
+},
+"506": {
+"callers": [],
+"fx": [
+554
+]
+},
+"523": {
+"callers": [],
+"fx": [
+557
+]
+},
+"529": {
+"callers": [],
+"fx": [
+551
+]
+},
+"530": {
+"callers": [],
+"fx": [
+552
+]
+},
+"531": {
+"callers": [],
+"fx": [
+550
+]
+},
+"532": {
+"callers": [],
+"fx": [
+553
+]
+},
+"535": {
+"callers": [],
+"fx": [
+559
+]
+},
+"536": {
+"callers": [],
+"fx": [
+560
+]
+},
+"540": {
+"callers": [],
+"fx": [
+555
+]
+},
+"541": {
+"callers": [],
+"fx": [
+556
+]
+},
+"66": {
+"callers": [],
+"fx": [
+540
+]
+},
+"7": {
+"callers": [],
+"fx": [
+533
+]
+},
+"79": {
+"callers": [],
+"fx": [
+529
+]
+},
+"8": {
+"callers": [],
+"fx": [
+528
+]
+}
+},
+"player": {
+"124": {
+"callers": [
+"PSO3_TObjNpcARW00_PlayVoiceSE"
+],
+"fx": [
+21
+]
+},
+"125": {
+"callers": [],
+"fx": [
+9
+]
+},
+"154": {
+"callers": [],
+"fx": [
+19
+]
+},
+"155": {
+"callers": [],
+"fx": [
+18
+]
+},
+"157": {
+"callers": [],
+"fx": [
+20
+]
+},
+"164": {
+"callers": [
+"PSO3_ItemEffArmor_Spawn",
+"PSO3_TItemEquipSub_OnEquip",
+"PSO3_TItemMag_OnEquipSpawnEffects",
+"PSO3_TItemMag_OnTypeChanged",
+"PSO3_TItemProShield_OnEquipSpawnEffects"
+],
+"fx": [
+10
+]
+},
+"218": {
+"callers": [],
+"fx": [
+33
+]
+},
+"232": {
+"callers": [],
+"fx": [
+7
+]
+},
+"233": {
+"callers": [],
+"fx": [
+0
+]
+},
+"267": {
+"callers": [
+"PSO3_TMainCursor_Update"
+],
+"fx": [
+17
+]
+},
+"282": {
+"callers": [
+"PSO3_TMainCursor_Update",
+"PSO3_TObjPlayer_TryUseItemById",
+"PSO3_TObjPlayer_UpdateActionButtonTarget"
+],
+"fx": [
+22
+]
+},
+"295": {
+"callers": [],
+"fx": [
+36
+]
+},
+"296": {
+"callers": [],
+"fx": [
+37
+]
+},
+"297": {
+"callers": [],
+"fx": [
+38
+]
+},
+"298": {
+"callers": [
+"PSO3_TObjPlayer_ReleaseObjectIfMatch"
+],
+"fx": [
+39
+]
+},
+"299": {
+"callers": [],
+"fx": [
+40
+]
+},
+"300": {
+"callers": [],
+"fx": [
+41
+]
+},
+"301": {
+"callers": [],
+"fx": [
+42
+]
+},
+"302": {
+"callers": [],
+"fx": [
+43
+]
+},
+"303": {
+"callers": [],
+"fx": [
+44
+]
+},
+"304": {
+"callers": [],
+"fx": [
+45
+]
+},
+"305": {
+"callers": [],
+"fx": [
+46
+]
+},
+"306": {
+"callers": [
+"PSO3_TObjContainerItem_PlayOpenSE"
+],
+"fx": [
+47
+]
+},
+"307": {
+"callers": [],
+"fx": [
+48
+]
+},
+"308": {
+"callers": [],
+"fx": [
+49
+]
+},
+"309": {
+"callers": [],
+"fx": [
+50
+]
+},
+"310": {
+"callers": [],
+"fx": [
+51
+]
+},
+"311": {
+"callers": [],
+"fx": [
+52
+]
+},
+"312": {
+"callers": [],
+"fx": [
+53
+]
+},
+"313": {
+"callers": [],
+"fx": [
+54
+]
+},
+"314": {
+"callers": [],
+"fx": [
+55
+]
+},
+"315": {
+"callers": [],
+"fx": [
+56
+]
+},
+"316": {
+"callers": [],
+"fx": [
+57
+]
+},
+"317": {
+"callers": [],
+"fx": [
+58
+]
+},
+"318": {
+"callers": [],
+"fx": [
+59
+]
+},
+"319": {
+"callers": [
+"PSO3_UiFadeLayer_CreateAndDelete"
+],
+"fx": [
+60
+]
+},
+"320": {
+"callers": [],
+"fx": [
+61
+]
+},
+"321": {
+"callers": [],
+"fx": [
+62
+]
+},
+"322": {
+"callers": [],
+"fx": [
+63
+]
+},
+"323": {
+"callers": [],
+"fx": [
+64
+]
+},
+"324": {
+"callers": [],
+"fx": [
+65
+]
+},
+"325": {
+"callers": [
+"PSO3_TObjContainerItem_PlayOpenSE"
+],
+"fx": [
+68
+]
+},
+"326": {
+"callers": [],
+"fx": [
+69
+]
+},
+"327": {
+"callers": [],
+"fx": [
+70
+]
+},
+"328": {
+"callers": [],
+"fx": [
+71
+]
+},
+"329": {
+"callers": [],
+"fx": [
+72
+]
+},
+"330": {
+"callers": [],
+"fx": [
+73
+]
+},
+"331": {
+"callers": [],
+"fx": [
+74
+]
+},
+"332": {
+"callers": [],
+"fx": [
+75
+]
+},
+"333": {
+"callers": [],
+"fx": [
+76
+]
+},
+"334": {
+"callers": [],
+"fx": [
+77
+]
+},
+"335": {
+"callers": [],
+"fx": [
+78
+]
+},
+"336": {
+"callers": [],
+"fx": [
+79
+]
+},
+"348": {
+"callers": [],
+"fx": [
+8
+]
+},
+"36": {
+"callers": [],
+"fx": [
+23
+]
+},
+"365": {
+"callers": [],
+"fx": [
+1
+]
+},
+"366": {
+"callers": [
+"PSO3_TNpcGroupA_SpawnFxParalyze"
+],
+"fx": [
+14
+]
+},
+"367": {
+"callers": [
+"PSO3_TNpcGroupA_SpawnHitFlash",
+"PSO3_TNpcGroupA_TickStatus02"
+],
+"fx": [
+15
+]
+},
+"368": {
+"callers": [
+"PSO3_TNpcGroupA_SpawnFxConfuse"
+],
+"fx": [
+12
+]
+},
+"369": {
+"callers": [
+"PSO3_TNpcGroupA_SpawnFxShock",
+"PSO3_TObjContainerItem_PlayOpenSE"
+],
+"fx": [
+11
+]
+},
+"370": {
+"callers": [
+"PSO3_TNpcGroupA_SpawnFxPoison"
+],
+"fx": [
+16
+]
+},
+"371": {
+"callers": [
+"PSO3_TNpcGroupA_SpawnFxFreeze"
+],
+"fx": [
+13
+]
+},
+"38": {
+"callers": [],
+"fx": [
+24
+]
+},
+"40": {
+"callers": [],
+"fx": [
+25
+]
+},
+"42": {
+"callers": [],
+"fx": [
+26
+]
+},
+"43": {
+"callers": [],
+"fx": [
+27
+]
+},
+"46": {
+"callers": [],
+"fx": [
+28
+]
+},
+"48": {
+"callers": [],
+"fx": [
+29
+]
+},
+"480": {
+"callers": [
+"PSO3_TObjAreaWarp_ExecuteWarp",
+"PSO3_TObjCityAreaWarp_ExecuteWarp"
+],
+"fx": [
+5
+]
+},
+"481": {
+"callers": [],
+"fx": [
+6
+]
+},
+"50": {
+"callers": [],
+"fx": [
+30
+]
+},
+"51": {
+"callers": [],
+"fx": [
+31
+]
+},
+"534": {
+"callers": [],
+"fx": [
+32
+]
+},
+"538": {
+"callers": [],
+"fx": [
+3
+]
+},
+"542": {
+"callers": [],
+"fx": [
+2
+]
+},
+"543": {
+"callers": [
+"PSO3_TObjNpcBase_PlayVoiceSE"
+],
+"fx": [
+4
+]
+}
+},
+"stmc": {
+"358": {
+"callers": [],
+"fx": [
+456
+]
+},
+"359": {
+"callers": [],
+"fx": [
+457
+]
+},
+"360": {
+"callers": [],
+"fx": [
+459
+]
+},
+"361": {
+"callers": [],
+"fx": [
+460
+]
+},
+"362": {
+"callers": [],
+"fx": [
+461
+]
+},
+"363": {
+"callers": [],
+"fx": [
+462
+]
+},
+"364": {
+"callers": [],
+"fx": [
+463
+]
+}
+},
+"system": {
+"131": {
+"callers": [
+"PSO3_TCFigureDabutic_OnActionFlags",
+"PSO3_TCFigureGyaranzo_OnActionFlags",
+"PSO3_TCFigureShinowa_OnActionFlags"
+],
+"fx": [
+208
+]
+},
+"132": {
+"callers": [
+"PSO3_TCFigureDelbiter_OnActionFlags",
+"PSO3_TCFigureDolmolm_OnActionFlags",
+"PSO3_TCFigureIllgill_OnActionFlags",
+"PSO3_TCFigureMericarol_OnActionFlags",
+"PSO3_TCFigureMerillia_OnActionFlags",
+"PSO3_TCFigureSinowberill_OnActionFlags",
+"PSO3_TCFigureUlgibbon_OnActionFlags",
+"PSO3_TCFigureWolf_OnActionFlags"
+],
+"fx": [
+212
+]
+},
+"133": {
+"callers": [
+"PSO3_TCFigureEggKuripen_OnActionFlags",
+"PSO3_TCFigureLappy_OnActionFlags"
+],
+"fx": [
+213
+]
+},
+"134": {
+"callers": [
+"PSO3_TCFigureCanadin_OnActionFlags"
+],
+"fx": [
+207
+]
+},
+"135": {
+"callers": [
+"PSO3_TCFigureBalClaw_OnActionFlags",
+"PSO3_TCFigureBringer_OnActionFlags",
+"PSO3_TCFigureBulk_OnActionFlags",
+"PSO3_TCFigureDarkGunner_OnActionFlags",
+"PSO3_TCFigureDarthBerura_OnActionFlags",
+"PSO3_TCFigureSorcerer_OnActionFlags"
+],
+"fx": [
+209
+]
+},
+"136": {
+"callers": [
+"PSO3_TCFigureBoma_MotionTick",
+"PSO3_TCFigureDabutic_MotionTick",
+"PSO3_TCFigureShark_MotionTick"
+],
+"fx": [
+211
+]
+},
+"137": {
+"callers": [],
+"fx": [
+210
+]
+},
+"138": {
+"callers": [
+"PSO3_TCFigureRiRi_OnActionFlags",
+"PSO3_TCFigureSlime_OnActionFlags"
+],
+"fx": [
+206
+]
+},
+"139": {
+"callers": [
+"PSO3_TCFigureCanadin_OnMotionEvent"
+],
+"fx": [
+224
+]
+},
+"225": {
+"callers": [
+"PSO3_TCFigureDimedian_MotionTick",
+"PSO3_TCFigureShinowa_OnActionFlags"
+],
+"fx": [
+219
+]
+},
+"254": {
+"callers": [],
+"fx": [
+201
+]
+},
+"255": {
+"callers": [
+"PSO3_TCFigureEggKiji_UpdateHop",
+"PSO3_TCFigureGibbles_OnActionFlags",
+"PSO3_TCFigureMoja_OnActionFlags"
+],
+"fx": [
+216
+]
+},
+"265": {
+"callers": [
+"PSO3_TCFigureDarkGunner_UpdateAttackSequence"
+],
+"fx": [
+229
+]
+},
+"266": {
+"callers": [
+"PSO3_TCFigureBulk_OnActionFlags",
+"PSO3_TCFigureClaw_OnActionFlags",
+"PSO3_TCFigureGrass_OnActionFlags"
+],
+"fx": [
+215
+]
+},
+"268": {
+"callers": [
+"PSO3_TCFigureBringer_OnActionFlags",
+"PSO3_TCFigureSorcerer_OnActionFlags"
+],
+"fx": [
+230
+]
+},
+"269": {
+"callers": [
+"PSO3_TCFigureSlime_OnActionFlags"
+],
+"fx": [
+222
+]
+},
+"280": {
+"callers": [],
+"fx": [
+227
+]
+},
+"281": {
+"callers": [
+"PSO3_TCFigureEggSaru_UpdateHop"
+],
+"fx": [
+226
+]
+},
+"338": {
+"callers": [
+"PSO3_TCFigureHidoom_OnActionFlags",
+"PSO3_TCFigureMigium_OnActionFlags",
+"PSO3_TCFigureShark_MotionTick"
+],
+"fx": [
+218
+]
+},
+"339": {
+"callers": [
+"PSO3_TCFigureRiRi_OnActionFlags"
+],
+"fx": [
+220
+]
+},
+"340": {
+"callers": [
+"PSO3_TCFigureBringer_OnActionFlags"
+],
+"fx": [
+217
+]
+},
+"375": {
+"callers": [],
+"fx": [
+299
+]
+},
+"376": {
+"callers": [],
+"fx": [
+300
+]
+},
+"377": {
+"callers": [],
+"fx": [
+301
+]
+},
+"378": {
+"callers": [],
+"fx": [
+302
+]
+},
+"379": {
+"callers": [],
+"fx": [
+303
+]
+},
+"380": {
+"callers": [],
+"fx": [
+304
+]
+},
+"381": {
+"callers": [],
+"fx": [
+305
+]
+},
+"382": {
+"callers": [],
+"fx": [
+306
+]
+},
+"383": {
+"callers": [],
+"fx": [
+307
+]
+},
+"384": {
+"callers": [],
+"fx": [
+308
+]
+},
+"385": {
+"callers": [],
+"fx": [
+309
+]
+},
+"386": {
+"callers": [],
+"fx": [
+310
+]
+},
+"387": {
+"callers": [],
+"fx": [
+311
+]
+},
+"388": {
+"callers": [],
+"fx": [
+312
+]
+},
+"389": {
+"callers": [],
+"fx": [
+314
+]
+},
+"390": {
+"callers": [],
+"fx": [
+315
+]
+},
+"391": {
+"callers": [],
+"fx": [
+316
+]
+},
+"392": {
+"callers": [],
+"fx": [
+317
+]
+},
+"393": {
+"callers": [],
+"fx": [
+318
+]
+},
+"394": {
+"callers": [],
+"fx": [
+319
+]
+},
+"395": {
+"callers": [],
+"fx": [
+320
+]
+},
+"396": {
+"callers": [],
+"fx": [
+321
+]
+},
+"397": {
+"callers": [],
+"fx": [
+322
+]
+},
+"398": {
+"callers": [],
+"fx": [
+323
+]
+},
+"399": {
+"callers": [],
+"fx": [
+324
+]
+},
+"400": {
+"callers": [],
+"fx": [
+325
+]
+},
+"401": {
+"callers": [
+"PSO3_TCFigureBoma_OnActionFlags",
+"PSO3_TCFigureShark_OnActionFlags"
+],
+"fx": [
+200,
+232
+]
+},
+"402": {
+"callers": [
+"PSO3_TCFigureWolf_OnActionFlags"
+],
+"fx": [
+233
+]
+},
+"403": {
+"callers": [
+"PSO3_TCFigureLappy_OnBattleEvent"
+],
+"fx": [
+234
+]
+},
+"404": {
+"callers": [],
+"fx": [
+235
+]
+},
+"405": {
+"callers": [
+"PSO3_ParticleCtrlPos_CreateAndPlaySE",
+"PSO3_TCFigureGibbles_OnActionFlags",
+"PSO3_TCFigureMoja_OnActionFlags",
+"PSO3_TCFigureNanoDragon_MotionTick",
+"PSO3_TCFigureNanoDragon_OnActionFlags",
+"PSO3_TCFigurePanarms_OnActionFlags",
+"PSO3_TCFigurePanarms_SpawnParticleFlag0Alt2"
+],
+"fx": [
+221,
+236
+]
+},
+"406": {
+"callers": [
+"PSO3_TCFigureNanoDragon_OnActionFlags"
+],
+"fx": [
+237
+]
+},
+"407": {
+"callers": [],
+"fx": [
+238
+]
+},
+"408": {
+"callers": [],
+"fx": [
+239
+]
+},
+"409": {
+"callers": [
+"PSO3_TCFigureUlgibbon_OnActionFlags"
+],
+"fx": [
+240
+]
+},
+"410": {
+"callers": [
+"PSO3_TCFigureDimedian_OnActionFlags",
+"PSO3_TCFigureGrass_OnActionFlags",
+"PSO3_TCFigureRiRi_OnActionFlags",
+"PSO3_TCFigureShark_OnActionFlags"
+],
+"fx": [
+241
+]
+},
+"411": {
+"callers": [
+"PSO3_TCFigureBoma_OnActionFlags",
+"PSO3_TCFigureGibbles_OnActionFlags",
+"PSO3_TCFigureMoja_OnActionFlags",
+"PSO3_TCFigurePanarms_OnActionFlags"
+],
+"fx": [
+202,
+242
+]
+},
+"412": {
+"callers": [
+"PSO3_TCFigureGrass_OnActionFlags",
+"PSO3_TCFigureHidoom_OnActionFlags",
+"PSO3_TCFigureMigium_OnActionFlags",
+"PSO3_TCFigureRiRi_OnActionFlags",
+"PSO3_TCFigureShark_OnActionFlags"
+],
+"fx": [
+243
+]
+},
+"413": {
+"callers": [
+"PSO3_TCFigureSlime_OnActionFlags"
+],
+"fx": [
+244
+]
+},
+"414": {
+"callers": [],
+"fx": [
+245
+]
+},
+"415": {
+"callers": [
+"PSO3_TCFigureWolf_OnActionFlags"
+],
+"fx": [
+203,
+246
+]
+},
+"416": {
+"callers": [],
+"fx": [
+247
+]
+},
+"417": {
+"callers": [
+"PSO3_TCFigureBalClaw_OnActionFlags",
+"PSO3_TCFigureBulk_OnActionFlags",
+"PSO3_TCFigureClaw_OnActionFlags",
+"PSO3_TCFigureDarkGunner_OnActionFlags",
+"PSO3_TCFigureDarthBerura_OnActionFlags",
+"PSO3_TCFigureDelSavor_OnActionFlags"
+],
+"fx": [
+199,
+248
+]
+},
+"418": {
+"callers": [
+"PSO3_TCFigureBringer_OnActionFlags",
+"PSO3_TCFigureDarthBerura_OnActionFlags",
+"PSO3_TCFigureDimedian_OnActionFlags",
+"PSO3_TCFigureSorcerer_OnActionFlags"
+],
+"fx": [
+249
+]
+},
+"419": {
+"callers": [
+"PSO3_TCFigureBoma_MotionTick"
+],
+"fx": [
+250
+]
+},
+"420": {
+"callers": [
+"PSO3_TCFigureWolf_MotionTick"
+],
+"fx": [
+251
+]
+},
+"421": {
+"callers": [
+"PSO3_TCFigureMoja_MotionTick"
+],
+"fx": [
+252
+]
+},
+"422": {
+"callers": [
+"PSO3_TCFigureGibbles_MotionTick"
+],
+"fx": [
+253
+]
+},
+"423": {
+"callers": [
+"PSO3_TCFigureNanoDragon_MotionTick"
+],
+"fx": [
+254
+]
+},
+"424": {
+"callers": [
+"PSO3_TCFigureMericarol_MotionTick"
+],
+"fx": [
+255
+]
+},
+"425": {
+"callers": [
+"PSO3_TCFigureUlgibbon_MotionTick"
+],
+"fx": [
+256
+]
+},
+"426": {
+"callers": [
+"PSO3_TCFigureShark_MotionTick"
+],
+"fx": [
+257
+]
+},
+"427": {
+"callers": [
+"PSO3_TCFigureRiRi_MotionTick"
+],
+"fx": [
+258
+]
+},
+"428": {
+"callers": [
+"PSO3_TCFigureGrass_MotionTick"
+],
+"fx": [
+259
+]
+},
+"429": {
+"callers": [
+"PSO3_TCFigureHidoom_MotionTick",
+"PSO3_TCFigureMigium_MotionTick",
+"PSO3_TCFigurePanarms_MotionTick"
+],
+"fx": [
+260
+]
+},
+"430": {
+"callers": [
+"PSO3_TCFigureMerillia_MotionTick"
+],
+"fx": [
+261
+]
+},
+"431": {
+"callers": [],
+"fx": [
+262
+]
+},
+"432": {
+"callers": [],
+"fx": [
+263
+]
+},
+"433": {
+"callers": [],
+"fx": [
+264
+]
+},
+"434": {
+"callers": [],
+"fx": [
+265
+]
+},
+"435": {
+"callers": [],
+"fx": [
+266
+]
+},
+"436": {
+"callers": [],
+"fx": [
+267
+]
+},
+"437": {
+"callers": [],
+"fx": [
+268
+]
+},
+"438": {
+"callers": [],
+"fx": [
+269
+]
+},
+"439": {
+"callers": [],
+"fx": [
+270
+]
+},
+"440": {
+"callers": [],
+"fx": [
+271
+]
+},
+"441": {
+"callers": [],
+"fx": [
+272
+]
+},
+"442": {
+"callers": [],
+"fx": [
+273
+]
+},
+"443": {
+"callers": [],
+"fx": [
+274
+]
+},
+"444": {
+"callers": [],
+"fx": [
+275
+]
+},
+"445": {
+"callers": [],
+"fx": [
+276
+]
+},
+"446": {
+"callers": [],
+"fx": [
+277
+]
+},
+"447": {
+"callers": [],
+"fx": [
+278
+]
+},
+"448": {
+"callers": [],
+"fx": [
+279
+]
+},
+"449": {
+"callers": [],
+"fx": [
+280
+]
+},
+"450": {
+"callers": [],
+"fx": [
+281
+]
+},
+"451": {
+"callers": [],
+"fx": [
+282
+]
+},
+"452": {
+"callers": [],
+"fx": [
+283
+]
+},
+"453": {
+"callers": [],
+"fx": [
+284
+]
+},
+"454": {
+"callers": [],
+"fx": [
+285
+]
+},
+"455": {
+"callers": [],
+"fx": [
+286
+]
+},
+"456": {
+"callers": [],
+"fx": [
+287
+]
+},
+"457": {
+"callers": [],
+"fx": [
+288
+]
+},
+"458": {
+"callers": [],
+"fx": [
+289
+]
+},
+"459": {
+"callers": [],
+"fx": [
+290
+]
+},
+"460": {
+"callers": [],
+"fx": [
+291
+]
+},
+"461": {
+"callers": [],
+"fx": [
+292
+]
+},
+"462": {
+"callers": [],
+"fx": [
+293
+]
+},
+"463": {
+"callers": [],
+"fx": [
+294
+]
+},
+"464": {
+"callers": [],
+"fx": [
+295
+]
+},
+"465": {
+"callers": [],
+"fx": [
+296
+]
+},
+"466": {
+"callers": [],
+"fx": [
+297
+]
+},
+"467": {
+"callers": [],
+"fx": [
+298
+]
+},
+"468": {
+"callers": [
+"PSO3_TCFigureDarthBerura_MotionTick",
+"PSO3_TCFigureDarthBerura_OnActionFlags",
+"PSO3_TCFigureGyaranzo_OnActionFlags"
+],
+"fx": [
+225
+]
+},
+"471": {
+"callers": [],
+"fx": [
+223
+]
+},
+"487": {
+"callers": [
+"PSO3_TCFigureDimedian_OnActionFlags",
+"PSO3_TCFigureGrass_OnActionFlags",
+"PSO3_TCFigureHidoom_OnActionFlags",
+"PSO3_TCFigureMigium_OnActionFlags",
+"PSO3_TCFigureNanoDragon_OnActionFlags",
+"PSO3_TCFigurePanarms_OnActionFlags",
+"PSO3_TCFigureShark_OnActionFlags"
+],
+"fx": [
+205
+]
+},
+"537": {
+"callers": [],
+"fx": [
+231
+]
+},
+"65": {
+"callers": [],
+"fx": [
+228
+]
+},
+"69": {
+"callers": [
+"PSO3_TCFigureLappy_OnActionFlags"
+],
+"fx": [
+204
+]
+}
+},
+"technic": {
+"156": {
+"callers": [
+"PSO3_SupportTech_ApplyListA",
+"PSO3_SupportTech_ApplyListB",
+"PSO3_TNpcGroupA_TickDefenseBuff"
+],
+"fx": [
+171,
+193
+]
+},
+"222": {
+"callers": [
+"PSO3_SE_PlayIfHeldAndSend"
+],
+"fx": [
+149
+]
+},
+"223": {
+"callers": [
+"PSO3_TTecEffect_CreateE"
+],
+"fx": [
+177
+]
+},
+"224": {
+"callers": [
+"PSO3_TTecFoie_HitTarget"
+],
+"fx": [
+189
+]
+},
+"226": {
+"callers": [
+"PSO3_TButtonPromptEffect_Update"
+],
+"fx": [
+154
+]
+},
+"227": {
+"callers": [
+"PSO3_TTecGiFoie_Ctor"
+],
+"fx": [
+150
+]
+},
+"228": {
+"callers": [
+"PSO3_TCCTecGiZonde_Ctor",
+"PSO3_TTecGiZonde_Ctor",
+"PSO3_TTecRaZonde_Ctor"
+],
+"fx": [
+158,
+159
+]
+},
+"229": {
+"callers": [
+"PSO3_TCCTecGrants_EffectCtor",
+"PSO3_TTecGrants_EffectCtor"
+],
+"fx": [
+161
+]
+},
+"230": {
+"callers": [],
+"fx": [
+162
+]
+},
+"231": {
+"callers": [
+"PSO3_TTecEffect_CreateC"
+],
+"fx": [
+181
+]
+},
+"256": {
+"callers": [
+"PSO3_TNpcGroupA_TickAttackBuff",
+"PSO3_TTecJelin_Ctor",
+"PSO3_TTecJelin_CtorInner"
+],
+"fx": [
+170,
+192
+]
+},
+"272": {
+"callers": [],
+"fx": [
+160
+]
+},
+"273": {
+"callers": [
+"PSO3_TTecEffect_CreateF"
+],
+"fx": [
+180
+]
+},
+"274": {
+"callers": [
+"PSO3_TTecMegid_HitTarget"
+],
+"fx": [
+190
+]
+},
+"286": {
+"callers": [],
+"fx": [
+185
+]
+},
+"287": {
+"callers": [
+"PSO3_TObj86b18_Ctor",
+"PSO3_TPhotonBlastSummon_UpdatePhotonSequence"
+],
+"fx": [
+188
+]
+},
+"288": {
+"callers": [],
+"fx": [
+182
+]
+},
+"289": {
+"callers": [
+"PSO3_TGaugeDelayed_UpdateFillDelayed"
+],
+"fx": [
+186
+]
+},
+"290": {
+"callers": [
+"PSO3_TPhotonEstlla_Update",
+"PSO3_TPhotonFarlla_Update",
+"PSO3_TPhotonGolla_Update",
+"PSO3_TPhotonLeilla_Update",
+"PSO3_TPhotonMylla_Update",
+"PSO3_TPhotonPilla_Update"
+],
+"fx": [
+196
+]
+},
+"291": {
+"callers": [],
+"fx": [
+195
+]
+},
+"292": {
+"callers": [],
+"fx": [
+183
+]
+},
+"293": {
+"callers": [],
+"fx": [
+187
+]
+},
+"294": {
+"callers": [
+"PSO3_PlayerAct_PhotonBlast_Update"
+],
+"fx": [
+184
+]
+},
+"341": {
+"callers": [
+"PSO3_TTecRaBarta_PlayCastSE"
+],
+"fx": [
+155
+]
+},
+"342": {
+"callers": [],
+"fx": [
+151
+]
+},
+"343": {
+"callers": [
+"PSO3_TTecRaFoie_AdvanceToTarget"
+],
+"fx": [
+152
+]
+},
+"344": {
+"callers": [
+"PSO3_SupportTech_ApplyListA",
+"PSO3_SupportTech_ApplyListB",
+"PSO3_TTecReverser_Ctor"
+],
+"fx": [
+163,
+167
+]
+},
+"345": {
+"callers": [],
+"fx": [
+164
+]
+},
+"346": {
+"callers": [],
+"fx": [
+168
+]
+},
+"349": {
+"callers": [
+"PSO3_TTecLuker_Ctor"
+],
+"fx": [
+173
+]
+},
+"350": {
+"callers": [
+"PSO3_TObjLuker_Update",
+"PSO3_TTecLuker_Update"
+],
+"fx": [
+174
+]
+},
+"351": {
+"callers": [
+"PSO3_TObjLuker_Update",
+"PSO3_TTecLuker_Update"
+],
+"fx": [
+175
+]
+},
+"355": {
+"callers": [
+"PSO3_SupportTech_ApplyListA",
+"PSO3_SupportTech_ApplyListB",
+"PSO3_TNpcGroupA_TickAttackBuff"
+],
+"fx": [
+169,
+191
+]
+},
+"373": {
+"callers": [
+"PSO3_TTecEffect_CreateB"
+],
+"fx": [
+176
+]
+},
+"485": {
+"callers": [],
+"fx": [
+198
+]
+},
+"493": {
+"callers": [
+"PSO3_TNpcGroupA_TickDefenseBuff",
+"PSO3_TTecZarua_Ctor",
+"PSO3_TTecZarua_CtorInner"
+],
+"fx": [
+172,
+194
+]
+},
+"494": {
+"callers": [
+"PSO3_TCCTecZonde_Update",
+"PSO3_TItemEffHeaven_Update",
+"PSO3_TTecZonde_Update"
+],
+"fx": [
+157
+]
+},
+"495": {
+"callers": [
+"PSO3_TTecEffect_CreateA"
+],
+"fx": [
+179
+]
+},
+"67": {
+"callers": [
+"PSO3_SupportTech_ApplyListA",
+"PSO3_SupportTech_ApplyListB"
+],
+"fx": [
+165
+]
+},
+"68": {
+"callers": [],
+"fx": [
+166,
+197
+]
+},
+"71": {
+"callers": [],
+"fx": [
+153
+]
+},
+"72": {
+"callers": [
+"PSO3_TTecEffect_CreateD"
+],
+"fx": [
+178
+]
+},
+"73": {
+"callers": [],
+"fx": [
+156
+]
+}
+},
+"tower": {
+"472": {
+"callers": [],
+"fx": [
+371
+]
+},
+"473": {
+"callers": [],
+"fx": [
+372
+]
+},
+"474": {
+"callers": [],
+"fx": [
+373
+]
+},
+"475": {
+"callers": [],
+"fx": [
+374
+]
+},
+"476": {
+"callers": [],
+"fx": [
+375
+]
+},
+"477": {
+"callers": [],
+"fx": [
+376
+]
+},
+"478": {
+"callers": [],
+"fx": [
+377
+]
+},
+"479": {
+"callers": [],
+"fx": [
+378
+]
+}
+},
+"weapon": {
+"121": {
+"callers": [],
+"fx": [
+124
+]
+},
+"122": {
+"callers": [],
+"fx": [
+91
+]
+},
+"123": {
+"callers": [],
+"fx": [
+128
+]
+},
+"126": {
+"callers": [],
+"fx": [
+102
+]
+},
+"127": {
+"callers": [],
+"fx": [
+103
+]
+},
+"128": {
+"callers": [
+"PSO3_TEventEffects_UpdateEventEffects"
+],
+"fx": [
+126
+]
+},
+"129": {
+"callers": [],
+"fx": [
+108
+]
+},
+"130": {
+"callers": [],
+"fx": [
+109
+]
+},
+"153": {
+"callers": [
+"PSO3_TObjPlayer_ApplyHitDamage"
+],
+"fx": [
+111
+]
+},
+"220": {
+"callers": [
+"PSO3_TItemType9D_FireFiveShots"
+],
+"fx": [
+146
+]
+},
+"221": {
+"callers": [],
+"fx": [
+99
+]
+},
+"234": {
+"callers": [],
+"fx": [
+110
+]
+},
+"235": {
+"callers": [],
+"fx": [
+114
+]
+},
+"236": {
+"callers": [],
+"fx": [
+87
+]
+},
+"237": {
+"callers": [],
+"fx": [
+142
+]
+},
+"238": {
+"callers": [],
+"fx": [
+141
+]
+},
+"239": {
+"callers": [],
+"fx": [
+113
+]
+},
+"240": {
+"callers": [],
+"fx": [
+92
+]
+},
+"241": {
+"callers": [],
+"fx": [
+112
+]
+},
+"242": {
+"callers": [
+"PSO3_TCFigureEggBibu_MotionTick",
+"PSO3_TEffGuard_Create"
+],
+"fx": [
+80,
+95
+]
+},
+"243": {
+"callers": [],
+"fx": [
+107
+]
+},
+"244": {
+"callers": [],
+"fx": [
+86
+]
+},
+"245": {
+"callers": [],
+"fx": [
+105
+]
+},
+"246": {
+"callers": [],
+"fx": [
+106
+]
+},
+"264": {
+"callers": [],
+"fx": [
+100
+]
+},
+"270": {
+"callers": [],
+"fx": [
+120
+]
+},
+"271": {
+"callers": [],
+"fx": [
+88
+]
+},
+"278": {
+"callers": [],
+"fx": [
+93
+]
+},
+"279": {
+"callers": [],
+"fx": [
+94
+]
+},
+"283": {
+"callers": [],
+"fx": [
+125
+]
+},
+"284": {
+"callers": [],
+"fx": [
+121
+]
+},
+"285": {
+"callers": [],
+"fx": [
+83
+]
+},
+"337": {
+"callers": [],
+"fx": [
+135
+]
+},
+"347": {
+"callers": [],
+"fx": [
+89
+]
+},
+"352": {
+"callers": [],
+"fx": [
+81
+]
+},
+"353": {
+"callers": [],
+"fx": [
+140
+]
+},
+"354": {
+"callers": [],
+"fx": [
+139
+]
+},
+"356": {
+"callers": [],
+"fx": [
+90
+]
+},
+"357": {
+"callers": [
+"PSO3_TItemSpinWeaponB_PlayEquipSEAndEffect"
+],
+"fx": [
+85
+]
+},
+"372": {
+"callers": [],
+"fx": [
+144
+]
+},
+"374": {
+"callers": [],
+"fx": [
+82
+]
+},
+"482": {
+"callers": [],
+"fx": [
+115
+]
+},
+"483": {
+"callers": [
+"PSO3_TRotateScaleEffect_Update"
+],
+"fx": [
+147
+]
+},
+"484": {
+"callers": [],
+"fx": [
+127
+]
+},
+"486": {
+"callers": [
+"PSO3_TItemType3A_Tick54_Grow",
+"PSO3_TItemType3B_Tick54_Grow"
+],
+"fx": [
+116
+]
+},
+"49": {
+"callers": [],
+"fx": [
+132
+]
+},
+"492": {
+"callers": [],
+"fx": [
+118
+]
+},
+"496": {
+"callers": [
+"PSO3_TCFigureEggAzarashi_OnActionFlags"
+],
+"fx": [
+136
+]
+},
+"498": {
+"callers": [],
+"fx": [
+148
+]
+},
+"510": {
+"callers": [],
+"fx": [
+133
+]
+},
+"521": {
+"callers": [],
+"fx": [
+129
+]
+},
+"522": {
+"callers": [],
+"fx": [
+130
+]
+},
+"533": {
+"callers": [],
+"fx": [
+138
+]
+},
+"544": {
+"callers": [],
+"fx": [
+137
+]
+},
+"545": {
+"callers": [],
+"fx": [
+143
+]
+},
+"62": {
+"callers": [],
+"fx": [
+131
+]
+},
+"63": {
+"callers": [],
+"fx": [
+104
+]
+},
+"64": {
+"callers": [
+"PSO3_TItemType10_OnEquipUse"
+],
+"fx": [
+145
+]
+},
+"70": {
+"callers": [],
+"fx": [
+122
+]
+},
+"74": {
+"callers": [],
+"fx": [
+117
+]
+},
+"75": {
+"callers": [
+"PSO3_SE_PlayIfHeldAndSend"
+],
+"fx": [
+97
+]
+},
+"76": {
+"callers": [
+"PSO3_FieldObj_SpawnParticleAndPlaySEA",
+"PSO3_FieldObj_SpawnParticleAndPlaySEB",
+"PSO3_Particle_CreateAndPlaySE",
+"PSO3_TCFigureEggKiji_UpdateHop",
+"PSO3_TEventEffects_UpdateEventEffects"
+],
+"fx": [
+98
+]
+},
+"77": {
+"callers": [],
+"fx": [
+123
+]
+},
+"78": {
+"callers": [],
+"fx": [
+119
+]
+},
+"80": {
+"callers": [],
+"fx": [
+84
+]
+},
+"81": {
+"callers": [],
+"fx": [
+134
+]
+}
+}
+},
+"note": "fx from bank tables; callers are DOL call-site hints, assuming sound id low byte indexes the group's FX table"
+}
