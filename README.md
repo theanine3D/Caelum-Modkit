@@ -1,5 +1,7 @@
 # Caelum Modkit
 
+<img width="1288" height="383" alt="image" src="https://github.com/user-attachments/assets/f29f7d8a-457b-4bd5-beea-cadb41696fb8" />
+
 The Caelum Modkit is the modding tool for **Caelum**, the PC port of Phantasy Star Online Episode III: C.A.R.D.
 Revolution. It opens your own copy of the game disc, lets you edit models, scenes, textures, audio, text, cards,
 quests and more, and builds modpacks that Caelum loads.
