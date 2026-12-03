@@ -11,6 +11,11 @@ disc image you provide (ISO, GCM, or RVZ).
 
 If you need help with the Modkit, you can ask for help on [Discord](https://discord.gg/j58wXpf2Ru).
 
+## Running
+
+Start `Caelum Modkit.exe` (Windows) or `caelum-modkit` (Linux), or run `python tools/modkit.py` directly. Open your
+disc image, create a project and use Build Modpack to make a pack for Caelum.
+
 ## Requirements
 
 - Python 3.11 or newer, with Tk and Pillow (`pip install pillow`).
@@ -38,11 +43,6 @@ sh tools/build_modkit.sh
 ```
 
 This builds the helpers and writes the launcher script `tools/caelum_modkit/caelum-modkit`.
-
-## Running
-
-Start `Caelum Modkit.exe` (Windows) or `caelum-modkit` (Linux), or run `python tools/modkit.py` directly. Open your
-disc image, create a project and use Build Modpack to make a pack for Caelum.
 
 ## Layout
 
