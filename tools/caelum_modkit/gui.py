@@ -305,7 +305,8 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         self.file_menu_rules = []
         for label, command, rule in (("Import from Modpack...", self.import_modpack, has_project),
                                      ("Clear Undo History", self.clear_undo_history, lambda: has_project() and idle()),
-                                     ("Savefile Tools…", self.savefile_tools_window, has_project)):
+                                     # (a loaded disc is enough: the window reads the disc's models, never a project)
+                                     ("Savefile Tools…", self.savefile_tools_window, lambda: bool(self.report) and idle())):
             file_menu.add_command(label=label, command=command)
             self.file_menu_rules.append((label, lambda r=rule, l=label: r() and game_profiles.menu_enabled(self.report, l)))
         # MCP Settings…: the Modkit's MCP server for AI agents (mcp_server; started by launch() when it is turned on).
@@ -3140,9 +3141,9 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         return self.mcp_window
 
     def savefile_tools_window(self, folder=None):
-        """File > Savefile Tools (savefile_window): the characters in Caelum's saves, exported as glTF. Needs a project
-        (its disc supplies the models); one window at a time."""
-        if not self.project or self.report is None:
+        """File > Savefile Tools (savefile_window): the characters in Caelum's saves, exported as glTF. Needs a loaded
+        disc (it supplies the models), not a project; one window at a time."""
+        if self.report is None or self.scanning:
             return None
         existing = getattr(self, "savefile_tools", None)
         if existing is not None and existing.window.winfo_exists():

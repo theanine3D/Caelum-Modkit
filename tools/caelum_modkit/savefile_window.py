@@ -2,7 +2,7 @@
 
 The window lists every character found in the saves folder (savefiles.scan: name, class, section ID, level, region,
 card); ticked characters are built the way the NPCs tab builds a named appearance - the game's own part, texture and
-proportion selection over the open project's disc (character_catalog.custom_records), with the editor's body
+proportion selection over the loaded disc, no project needed (character_catalog.custom_records), with the editor's body
 proportions applied as the class's native shapes (character_gltf.shape_keys) - and written to a chosen folder, one
 .glb each. Export only: nothing writes to a save.
 """
@@ -57,7 +57,7 @@ class SavefileTools:
         ttk.Label(outer, wraplength=860, justify="left", foreground="#555", text=(
             "Characters found in Episode III memory-card saves (PSO3_CHARACTER with its PSO3_SYSTEM). Tick the ones to "
             "export and press Export GLTF: each becomes a skinned .glb with its class's parts, colours and the body "
-            "proportions set in character creation (as shape keys). Models and textures come from the project's disc.")
+            "proportions set in character creation (as shape keys). Models and textures come from the loaded disc.")
                   ).pack(fill="x", pady=(8, 6))
         # The list and its scrollbar are children of their own frame: a widget packed with in_= into a frame created
         # after it stays below that frame in the stacking order, and the frame hid the list (Modkit 0.6.65).

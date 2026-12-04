@@ -818,11 +818,11 @@ off online, so every player plays by the same rules; packs the server asks for a
 status line says how much of a pack stays active online.
 
 SAVEFILE TOOLS
-File → Savefile Tools (with a project open) lists the characters in Caelum's memory-card saves: name, class, section
+File → Savefile Tools (with a disc loaded; no project needed) lists the characters in Caelum's memory-card saves: name, class, section
 ID, level, region and card. Tick some and press Export GLTF to write each as a skinned .glb into a folder you choose,
 with its class's parts, colours and the body proportions from character creation (as shape keys). "Include animations"
 (on by default) adds the class's motions, as in the NPCs tab; it takes about 17 seconds per character. The models come
-from the project's disc. Saves are only read."""
+from the loaded disc. Saves are only read."""
 HELP["Creatures"] = """WHAT THIS TAB SHOWS
 One row per creature and boss card: the model its battle figure draws (Booma, Hildebear, the four bosses…). The game
 picks it per card in each creature's own figure code; the Modkit lists what that code loads. Several cards can share
