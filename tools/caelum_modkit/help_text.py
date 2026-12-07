@@ -996,6 +996,15 @@ CHARACTER_NOTE = ("\n\nCUSTOM CHARACTERS (CAELUM)\nNew Character… (top right o
                   "Choose a character whose file holds animations (the Animations column in the list), or it will stand still.")
 
 
+PLUS_NOTE = ("\n\nEPISODE III PLUS\nFile → Convert Plus Mod… turns the files of the Episode III Plus mod into edits of this project "
+             "(a project made from the European or USA disc). Choose the mod's folder (the one with PsoV3.dol, or the folder "
+             "that holds its \"root\" folder) and press Check: the window lists what will change. Convert writes it all as one "
+             "Undo step: the Plus card table, card text and changed card pictures, its COM decks and its game rules (cards per "
+             "pack, the cards of a new save, the deck editor's card order, the deck check turned off and two extra sound chat "
+             "sounds). Plus replaces the project's own changes to these. Caelum plays the game rules from the modpack's "
+             "caelum_game_rules.txt; the original game ignores them.")
+
+
 def text_for(tab):
     viewport = ''
     if tab in ('Scenes','Characters','NPCs','Creatures','Items'):
@@ -1007,7 +1016,7 @@ def text_for(tab):
     # paragraphs (then lines), so a help text built from several texts, or one paragraph changed later, still shows
     # the translations the tables hold.
     from .i18n import tr_text as tr
-    return (tr(HELP.get(tab, VIEW_ONLY)) + (tr(CITY_NOTE) if tab == 'Scenes' else '') + (tr(CHARACTER_NOTE) if tab == 'Characters' else '') + (tr(SOUND_NOTE) + tr(JUKEBOX_NOTE) if tab == 'Audio' else '') + tr(viewport) + (tr(FLY_NOTE) if tab == 'Scenes' else '') + "\n\n" + tr("PROJECTS AND PACKS") + "\n" + tr(GENERAL) + tr(ONLINE)
+    return (tr(HELP.get(tab, VIEW_ONLY)) + (tr(CITY_NOTE) if tab == 'Scenes' else '') + (tr(CHARACTER_NOTE) if tab == 'Characters' else '') + (tr(SOUND_NOTE) + tr(JUKEBOX_NOTE) if tab == 'Audio' else '') + tr(viewport) + (tr(FLY_NOTE) if tab == 'Scenes' else '') + "\n\n" + tr("PROJECTS AND PACKS") + "\n" + tr(GENERAL) + tr(ONLINE) + tr(PLUS_NOTE)
             + "\n\n" + tr(LANGUAGE_NOTE))
 
 

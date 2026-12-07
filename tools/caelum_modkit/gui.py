@@ -304,6 +304,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         self.file_menu = file_menu
         self.file_menu_rules = []
         for label, command, rule in (("Import from Modpack...", self.import_modpack, has_project),
+                                     ("Convert Plus Mod…", self.convert_plus_mod, lambda: has_project() and idle()),
                                      ("Clear Undo History", self.clear_undo_history, lambda: has_project() and idle()),
                                      # (a loaded disc is enough: the window reads the disc's models, never a project)
                                      ("Savefile Tools…", self.savefile_tools_window, lambda: bool(self.report) and idle())):
@@ -5593,6 +5594,15 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             self.report = self.project.report
             self.project_changed();self.refresh()
         return ImportWindow(self.root, self.project, on_done=done)
+
+    def convert_plus_mod(self):
+        """File > Convert Plus Mod…: the Episode III Plus mod files as project edits (plus_mod_window, one Undo step)."""
+        if self.project is None or self.scanning:return
+        from .plus_mod_window import PlusModWindow
+        def done(result):
+            self.report = self.project.report
+            self.project_changed();self.refresh()
+        return PlusModWindow(self.root, self.project, on_done=done)
 
     def selected_new_story_card(self):
         from . import new_cards

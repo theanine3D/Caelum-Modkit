@@ -91,10 +91,11 @@ def combine_rules(before, after, *, sounds=False):
 
 def _read(path, project):
     from . import modpack_metadata
-    if Path(path).stat().st_size > 1 << 30:
+    # path: a ZIP file, or the bytes of one (plus_mod builds its pack in memory)
+    if (len(path) if isinstance(path, (bytes, bytearray)) else Path(path).stat().st_size) > 1 << 30:
         raise FormatError('This ZIP is too large. Choose a modpack smaller than 1 GB.')
     try:
-        with zipfile.ZipFile(path) as z:
+        with zipfile.ZipFile(io.BytesIO(path) if isinstance(path, (bytes, bytearray)) else path) as z:
             infos = [i for i in z.infolist() if not i.is_dir()]
             if len(infos) > 65535 or sum(i.file_size for i in infos) > 1 << 30:
                 raise FormatError('The unpacked modpack is too large to import (1 GB limit).')
@@ -189,7 +190,7 @@ def category(name, roots):
     k = key(name)
     if k.startswith('textcard') or k in ('psocarddatatbl_base.prs', 'caelum_cards.bin'):return 'Cards'
     if k in roots:return roots[k]['category'] if roots[k]['category'] in CATEGORIES else 'Files'
-    if k.startswith('caelum_card') or k.startswith('csnd_') or k == 'caelum_sc_weapons.txt':return 'Cards'
+    if k.startswith('caelum_card') or k.startswith('csnd_') or k in ('caelum_sc_weapons.txt', 'caelum_game_rules.txt'):return 'Cards'
     if k == 'caelum_lobby_lights.bin':return 'Scenes'
     if k.startswith('texturepack/'):return 'Textures'
     if k.endswith(('.adx', '.acx', '.samp', '.sdir', '.pool', '.proj')) or k == 'caelum_music.txt':return 'Audio'

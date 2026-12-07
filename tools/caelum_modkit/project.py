@@ -110,13 +110,13 @@ NEW_FILE_NAME = re.compile(r"Scenario/snr_(hero|dark)_\d{2,3}/[A-Za-z0-9_]{1,48}
                            r"|(MapMan|n_map_13)(?i:d\.dat)|SET/(MapMan|n_map_13)(?i:o\.dat)"
                            r"|caelum_lobbies\.txt|Scene/map_cardlobby(0[6-9]|[1-4]\d)(?i:n\.rel|c\.rel|\.gvm|\.tam|s\.gj|s\.gvm|s\.njm)"
                            r"|SET/map_cardlobby(0[6-9]|[1-4]\d)o\.dat|map_city(0[3-9]|[1-9]\d)d\.dat"
-                           r"|caelum_music\.txt|caelum_com_decks\.txt|caelum_sc_weapons\.txt|caelum_lobby_lights\.bin|caelum_cities\.txt|Scene/map_city(0[3-9]|[1-9]\d)(?i:\.gvm|_00n\.rel|_00c\.rel|_00\.tam|_00i\.bin|_00s\.gj|_00s\.gvm|_00s\.njm)"
+                           r"|caelum_music\.txt|caelum_com_decks\.txt|caelum_game_rules\.txt|caelum_sc_weapons\.txt|caelum_lobby_lights\.bin|caelum_cities\.txt|Scene/map_city(0[3-9]|[1-9]\d)(?i:\.gvm|_00n\.rel|_00c\.rel|_00\.tam|_00i\.bin|_00s\.gj|_00s\.gvm|_00s\.njm)"
                            r"|DownloadQuests/m\d{6}p_[efgjs]\.bin|caelum_imported_pack\.json"
                            r"|[A-Za-z0-9_]{1,43}\.bml")   # a custom character (new_characters.py): a copy of a disc BML
 SCENE_FILE_KINDS = ("Scene render/set REL", "Scene collision REL", "GVM texture bank", "Texture animation", "Ninja model",
                     "Ninja motion", "Data (schema unresolved)")
 NEW_FILE_KINDS = ("Story chapter descriptor", "Quest bytecode", "NPC placement set", "Object placement set", "ADX stream", "New cards",
-                  "New scenes", "New lobbies", "New cities", "Music list", "COM decks", "Story Character weapons", "Lobby lighting", "Download quest", "Scene culling settings", "Imported modpack content", "Story characters", "BML archive") + SCENE_FILE_KINDS
+                  "New scenes", "New lobbies", "New cities", "Music list", "COM decks", "Game rules", "Story Character weapons", "Lobby lighting", "Download quest", "Scene culling settings", "Imported modpack content", "Story characters", "BML archive") + SCENE_FILE_KINDS
 
 PACK_REGIONS = ("", "any", "pal", "usa", "japan")   # mod.txt region (Caelum modpacks.cpp); "" = the source disc's
 
@@ -410,7 +410,7 @@ class Project:
             if meta["kind"] in SCENE_FILE_KINDS and meta.get("template") is None:
                 raise FormatError(f"Invalid added project file {name!r}")
             category = ("Characters" if meta["kind"] == "BML archive"
-                        else "Audio" if meta["kind"] in ("ADX stream", "Music list") else "Cards" if meta["kind"] in ("New cards", "Story Character weapons")
+                        else "Audio" if meta["kind"] in ("ADX stream", "Music list") else "Cards" if meta["kind"] in ("New cards", "Story Character weapons", "Game rules")
                         else "Scenes" if meta["kind"] in ("New scenes", "New lobbies", "New cities", "Scene culling settings", "Lobby lighting")
                         else "Files" if meta["kind"] == "Imported modpack content"
                         else "NPCs" if meta["kind"] == "Story characters"
@@ -432,7 +432,7 @@ class Project:
     def added_file_region_specific(self, asset_id):
         """Generated lists are shared; scene copies inherit their actual template's region requirements."""
         asset = self.report["assets"][asset_id]
-        if asset["kind"] in ("ADX stream", "Music list", "COM decks", "Story Character weapons", "Lobby lighting", "New lobbies", "New cities"):
+        if asset["kind"] in ("ADX stream", "Music list", "COM decks", "Game rules", "Story Character weapons", "Lobby lighting", "New lobbies", "New cities"):
             return False
         template = self.template_of(asset_id)
         if template is not None and asset["kind"] in SCENE_FILE_KINDS + ("Object placement set", "BML archive"):
@@ -771,7 +771,7 @@ class Project:
         from . import particle_tables
         if particle_tables.is_asset(asset):   # particleentry*.dat: whole-record field edits (Parameters tab)
             return asset
-        if asset["kind"] in ("New cards", "New scenes", "New lobbies", "New cities", "Music list", "COM decks", "Story Character weapons", "Lobby lighting", "Download quest", "Scene culling settings", "Imported modpack content", "Story characters") and self.is_new_file(asset_id):   # new_cards / new_scenes / new_lobbies lists, download quests
+        if asset["kind"] in ("New cards", "New scenes", "New lobbies", "New cities", "Music list", "COM decks", "Game rules", "Story Character weapons", "Lobby lighting", "Download quest", "Scene culling settings", "Imported modpack content", "Story characters") and self.is_new_file(asset_id):   # new_cards / new_scenes / new_lobbies lists, download quests
             return asset
         return self.bank_asset(asset_id)
 
@@ -1919,7 +1919,7 @@ class Project:
                 if asset.get("clone_root") == bank_id:
                     data = self.clone_bytes(bank_id)   # the template BML with this character's models, textures and motions
                 elif (self.template_of(bank_id) is not None and not (self.scene_file(asset) or asset["kind"] == "GVM texture bank")
-                        or asset["kind"] in ("New lobbies", "New cities", "Music list", "COM decks", "Story Character weapons", "Lobby lighting")):
+                        or asset["kind"] in ("New lobbies", "New cities", "Music list", "COM decks", "Game rules", "Story Character weapons", "Lobby lighting")):
                     data = self.object(self.edits[key])   # a new scene's sky model / motion / data file, caelum_lobbies.txt: as is
                 else:
                     data = self.asset_bytes(bank_id)

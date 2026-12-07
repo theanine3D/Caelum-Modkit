@@ -26,7 +26,7 @@ EP12_TABS = frozenset({"Scenes", "Characters", "NPCs", "Props", "Textures", "Aud
 EP3_ONLY_TOOLS = frozenset({"Stages…", "New Scene…", "New City…", "New Lobby…", "New Card…", "New NPC…", "New Character…", "Edit Jukebox…", "New Music…",
                             "Edit COM Decks…", "New Quest…", "New Free Battle Quest…", "Story Graph…", "Flags…"})
 EP3_ONLY_BATCH = frozenset({"Export All Card Artwork", "Export All Music Tracks"})
-EP3_ONLY_MENU = frozenset({"Modpack Settings…", "Build Modpack…", "Savefile Tools…", "Import from Modpack..."})
+EP3_ONLY_MENU = frozenset({"Modpack Settings…", "Build Modpack…", "Savefile Tools…", "Import from Modpack...", "Convert Plus Mod…"})
 # Entries only an Episode I&II project has: its output is a changed-files folder (changed_files.py).
 EP12_ONLY_MENU = frozenset({"Build Changed Files…"})
 

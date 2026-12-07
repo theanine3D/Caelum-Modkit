@@ -212,8 +212,16 @@ def card_problem(records, card, sc):
     return None
 
 
-def problems(deck, records, allowed_sc=None):
-    """[(fatal, text)] of what is wrong with a deck: fatal problems make the game grey it out (or Caelum skip it)."""
+def deck_check(project):
+    """False when the project's game rules turn the deck check off (game_rules.py, Episode III Plus): every deck plays."""
+    from . import game_rules
+    return game_rules.load(project)["deck_check"] if project is not None else True
+
+
+def problems(deck, records, allowed_sc=None, check=True):
+    """[(fatal, text)] of what is wrong with a deck: fatal problems make the game grey it out (or Caelum skip it).
+    check=False (game rules 'deck_check off'): the game accepts any cards and any AI personality, so those are
+    warnings."""
     out = []
     sc, cards = deck["sc"], deck["cards"]
     if sc not in records or records[sc][0x44] not in (HUNTERS, ARKZ):
@@ -226,16 +234,16 @@ def problems(deck, records, allowed_sc=None):
     for card in sorted(set(cards)):
         problem = card_problem(records, card, sc)
         if problem:
-            out.append((True, problem))
+            out.append((check, problem))
         elif records[card][0x93] in (0x0C, 0x0D):
             out.append((False, f"{card} {card_name(records[card])}: a banned card (the deck still works; rule sets may remove it)"))
     for card, n in Counter(cards).items():
         if n > 3:
             name = card_name(records[card]) if card in records else "?"
-            out.append((True, f"{card} {name}: {n} copies (at most 3)"))
+            out.append((check, f"{card} {name}: {n} copies (at most 3)"))
     sides = {i: s for i, s, _ in personalities()}
     if deck["ai"] not in sides or sides[deck["ai"]] != side:
-        out.append((True, f"AI personality {deck['ai']} is not one of the {'Hunters' if side == HUNTERS else 'Arkz'}' personalities"))
+        out.append((check, f"AI personality {deck['ai']} is not one of the {'Hunters' if side == HUNTERS else 'Arkz'}' personalities"))
     return out
 
 
@@ -381,11 +389,12 @@ def validate_model(report, project, model, records=None):
     rows = decks(report, project, model)
     stock_count = sum(1 for r in rows if not r["new"])
     numbers = sorted(n for n in model["decks"] if n >= stock_count)
+    check = deck_check(project)
     if numbers and numbers[-1] >= MAX_DECKS:
         raise FormatError(f"Deck numbers run up to {MAX_DECKS - 1}")
     for row in rows:
         if row["number"] in model["decks"]:
-            fatal = [t for f, t in problems(row, records, allowed) if f]
+            fatal = [t for f, t in problems(row, records, allowed, check) if f]
             if fatal:
                 raise FormatError(f"Deck {row['number']} ({row['name']}):\n{fatal[0]}")   # two lines: translated one by one
     for sc, listed in folders(rows).items():

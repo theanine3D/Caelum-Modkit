@@ -956,13 +956,13 @@ def music_set_scene(ctx, a):
 # COM decks: the decks a player picks for a COM seat (com_decks.py, caelum_com_decks.txt)
 # =====================================================================================================================
 
-def _com_row(row, records, allowed, full=False):
+def _com_row(row, records, allowed, full=False, check=True):
     from . import com_decks as cd
     out = {'number': row['number'], 'name': row['name'], 'sc': row['sc'], 'ai': row['ai'], 'unlock': row['unlock'],
            'state': 'hidden' if row['hidden'] else 'new' if row['new'] else 'edited' if row['edited'] else 'stock'}
     if full:
         out['cards'] = [{'id': c, 'name': cd.card_name(records[c]) if c in records else '?'} for c in row['cards']]
-        out['problems'] = [{'fatal': f, 'text': t} for f, t in cd.problems(row, records, allowed)]
+        out['problems'] = [{'fatal': f, 'text': t} for f, t in cd.problems(row, records, allowed, check)]
     return out
 
 
@@ -981,7 +981,7 @@ def com_decks_get(ctx, a):
             'characters': [{'sc': sc, 'name': n, 'side': 'Hunters' if s == cd.HUNTERS else 'Arkz', 'listed': len(folders.get(sc, []))}
                            for sc, n, s in chars],
             'personalities': [{'index': i, 'side': 'Hunters' if s == cd.HUNTERS else 'Arkz', 'name': n} for i, s, n in cd.personalities()],
-            'decks': [_com_row(r, records, allowed) for r in rows]}
+            'decks': [_com_row(r, records, allowed, check=cd.deck_check(ctx.project)) for r in rows]}
 
 
 @tool('com_deck_get', 'One COM deck in full: its 30 cards (id, name) and what breaks the deck rules (fatal problems '
@@ -993,7 +993,7 @@ def com_deck_get(ctx, a):
     row = next((r for r in cd.decks(ctx.report, ctx.project) if r['number'] == a['number']), None)
     if row is None:
         raise ToolError(f'There is no COM deck {a["number"]}')
-    return _com_row(row, records, allowed, full=True)
+    return _com_row(row, records, allowed, full=True, check=cd.deck_check(ctx.project))
 
 
 @tool('com_deck_set', 'Change a COM deck, or add one when number is omitted (one Undo step). Fields not given keep the '

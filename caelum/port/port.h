@@ -138,19 +138,36 @@ u32 sc_state_addr(CPUState* ctx, u32 self, u32 row);
 u32 host_guest_call_original(CPUState* ctx, u32 addr, int nargs, const u32* args);
 #define guest_call_original(ctx, addr, ...) host_guest_call_original((ctx), (addr), GUEST_ARGS(__VA_ARGS__))
 
+/* ---- game rules from a modpack (runtime/game_rules_ext.h, caelum_game_rules.txt; -1 / 1 = the game's own) ---- */
+int game_rules_pack_cards(int tier);          /* cards per pack after a win at rank tier 0..9, -1 = the game's table */
+int game_rules_pack_loss(void);               /* cards per pack after a loss, -1 = the game's 2 */
+int game_rules_starter(int i);                /* entry i of the new-save card list (0 past its end), -1 = the game's */
+int game_rules_deck_check(void);              /* 0 = PSO3_Deck_Validate accepts every deck */
+int game_rules_collection_check(void);        /* 0 = PSO3_CardCollection_Validate keeps every card */
+int game_rules_catalog(s32* out, int max);    /* the deck editor's card order, -1 = the game's list */
+int game_rules_sound_count(void);             /* sound-chat sounds after the game's 39 */
+u32 game_rules_sound_id(int i);               /* the sound id of extra sound i */
+u32 game_rules_sound_label(CPUState* ctx, int i);   /* guest address of extra sound i's label */
+
 /* ---- the card catalog order (deck editor lists, category counts) ----
- * The game walks a fixed list of card ids at 0x8042A228 (s32 each, count at r2-0x3260). A modpack's new cards
- * (pso_ep3_new_cards.md) are in the card table but not in that list, so Caelum appends every card id the loaded table
- * has and the list lacks, ascending, up to 0x2EF (the save's collection range). Returns the number written. */
+ * The game walks a fixed list of card ids at 0x8042A228 (s32 each, count at r2-0x3260); a pack's game rules may
+ * give another order (catalog, game_rules_ext.h). A modpack's new cards (pso_ep3_new_cards.md) are in the card table
+ * but not in that list, so Caelum appends every card id the loaded table has and the list lacks, ascending, up to
+ * 0x2EF (the save's collection range). Returns the number written. */
 static inline int card_catalog_ids(CPUState* ctx, s32* out, int max) {
     static unsigned char listed[0x2F1];
-    const s32 limit = g_s32(ctx, GUEST_R2 - 0x3260);
-    int n = 0;
+    int n = game_rules_catalog(out, max);
     for (unsigned i = 0; i < sizeof listed; i++) listed[i] = 0;
-    for (s32 i = 0; i < limit && n < max; i++) {
-        const s32 id = g_s32(ctx, 0x8042A228u + (u32)i * 4);
-        out[n++] = id;
-        if (id >= 0 && id < 0x2F1) listed[id] = 1;
+    if (n >= 0) {
+        for (int i = 0; i < n; i++) listed[out[i]] = 1;   /* (the rules hold card ids 1..0x2EF) */
+    } else {
+        const s32 limit = g_s32(ctx, GUEST_R2 - 0x3260);
+        n = 0;
+        for (s32 i = 0; i < limit && n < max; i++) {
+            const s32 id = g_s32(ctx, 0x8042A228u + (u32)i * 4);
+            out[n++] = id;
+            if (id >= 0 && id < 0x2F1) listed[id] = 1;
+        }
     }
     for (s32 id = 1; id <= 0x2EF && n < max; id++)
         if (!listed[id] && guest_call(ctx, PSO3_CardTable_GetRecordById_8023D5C8, (u32)id) != 0) out[n++] = id;

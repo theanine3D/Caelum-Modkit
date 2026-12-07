@@ -231,7 +231,7 @@ class ComDeckWindow:
         deck = self.form()
         if deck['sc'] is None or deck['ai'] is None:
             return
-        found = cd.problems(deck, self.records, {sc for sc, _, _ in self.characters})
+        found = cd.problems(deck, self.records, {sc for sc, _, _ in self.characters}, cd.deck_check(self.project))
         try:
             cd.check_name(deck['name'])
         except FormatError as error:
