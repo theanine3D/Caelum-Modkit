@@ -47,6 +47,12 @@ def creature_target(report, row, title=''):
     if row.get('model') is None:raise FormatError('This card has no model')
     member = assets[row['model']]
     container = assets[member['parent']]
+    if row.get('texture_member') is not None:   # Episode I&II: the GVM member after the model in its own BML
+        gvm = assets[row['texture_member']]
+        return {'name': title or member['name'], 'cls': row['class'], 'kind': 'bml', 'model_asset': member['id'],
+                'model_name': member['name'], 'container': container['name'], 'texture_asset': gvm['id'],
+                'texture_name': gvm['name'], 'evidence': 'ep12_models (pso-decomp BmlResourceDescriptor)', 'model_ordinal': 0,
+                'binding': 'positional', 'motion_members': motion_members(report, row), 'own_bank': True}
     if any(a['parent'] == container['id'] and a['kind'] == 'GVM texture bank' for a in assets):
         raise FormatError('This creature keeps its textures inside its BML; replacement supports loose texture files')
     stem = member['name'].rsplit('.', 1)[0].lower()
@@ -60,6 +66,7 @@ def creature_target(report, row, title=''):
 
 def creature_users(report, target):
     """Other BML files with a model member of the same name: the game loads the same loose GVM for them."""
+    if target.get('own_bank'):return []   # the bank is a member of this BML alone
     assets = report['assets'];name = target['model_name'].lower()
     return sorted({assets[a['parent']]['name'] for a in assets if a['kind'] == 'Ninja model' and a['depth'] == 1
                    and a['name'].lower() == name and assets[a['parent']]['name'] != target['container']})
@@ -152,7 +159,7 @@ def plan_creature(report, row, glb, reader, title='', animations=False, project=
     target = creature_target(report, row, title)
     stock = _current(reader, target['model_asset'])
     tags = [c[0] for c in cw.chunks(stock)[0]]
-    if tags[:1] != [b'NJTL']:raise FormatError('This creature uses a GX model (GJTL/GJCM); its replacement is not supported yet')
+    if tags[:1] not in ([b'NJTL'], [b'NJCM']):raise FormatError('This creature uses a GX model (GJTL/GJCM); its replacement is not supported yet')
     prepared = nr.plan(report, {'field_npcs': []}, target, glb, reader)
     if len(prepared['gvm']) > LOOSE_GVM_LIMIT:
         raise FormatError(f'The texture file would be {len(prepared["gvm"]):,} bytes; the game loads at most {LOOSE_GVM_LIMIT:,}')
@@ -202,10 +209,24 @@ def item_limits(model, gvm):
     return ['Requires Caelum with expanded asset memory support (2026-11-16 or newer).'] if expanded else []
 
 
+def plan_item_chunk(report, row, glb, reader, title=''):
+    """A static chunk item model (NJTL/NJCM) rebuilt on its node tree like a field NPC's (npc_replacement), its
+    ItemTexture.afs member growing with new textures."""
+    from . import npc_replacement as nr
+    target = item_target(report, row, title, static=True)
+    prepared = nr.plan(report, {'field_npcs': []}, target, glb, reader, check_source=False)
+    notes = list(prepared['notes']) + item_limits(prepared['file'], prepared['gvm'])
+    prepared.update(kind='item_chunk', card_title=title, notes=notes, users=[], motion_files=[], motion_rows=[], motion_refusals=[])
+    return prepared
+
+
 def plan_item(report, row, glb, reader, title=''):
     from . import prop_replacement as pr, replacement_asset as replacement, scene_replacement as sr, ninja_reader as ninja
     if row.get('model') is None:raise FormatError('This card has no item model')
     if row.get('texture') is None:raise FormatError('This item uses a card texture, not an ItemTexture.afs member; replacement needs its own texture file')
+    if row.get('format') == 'nj':
+        if item_animated(report, row):raise FormatError('This item is animated: bring it back with Import Item glTF…')
+        return plan_item_chunk(report, row, glb, reader, title)
     model_id, bank_id = row['model'], row['texture']
     stock, gvm = _current(reader, model_id), _current(reader, bank_id)
     chunks = _item_chunks(stock)
@@ -264,10 +285,16 @@ def _item_data(report, row, project):
     return resolve(report, row['model'])
 
 
-def item_target(report, row, title='', project=None):
-    """An animated (chunk) item model in the form npc_assembly / motion_edits read: its built-in motion as member 0."""
+def item_target(report, row, title='', project=None, static=False):
+    """A chunk item model in the form npc_assembly / motion_edits read: its built-in motion as member 0 (static: a
+    model without one, no motion members)."""
     assets = report['assets']
     data = _item_data(report, row, project);span = item_motion_chunk(data)
+    if span is None and static:
+        return {'name': title or assets[row['model']]['name'], 'cls': 'item', 'kind': 'bml', 'model_asset': row['model'],
+                'model_name': assets[row['model']]['name'], 'container': None, 'texture_asset': row.get('texture'),
+                'texture_name': assets[row['texture']]['name'] if row.get('texture') is not None else None,
+                'evidence': 'card_models (equip tables)', 'model_ordinal': 0, 'binding': 'positional', 'motion_members': []}
     if span is None:raise FormatError('This item model has no animation')
     def wrap(nmdm, data=data, span=span):
         out = data[:span[0]] + nmdm + data[span[1]:]
@@ -292,6 +319,11 @@ def export_item(report, project, row, title='', motions=True):
         bank = (project.object(project.edits[str(row['texture'])]) if project is not None and str(row['texture']) in project.edits
                 else resolve(report, row['texture']))
         banks = [(report['assets'][row['texture']]['name'], bank)]
+    if row.get('format') == 'nj' and not item_animated(report, row, project) and row.get('texture') is not None:
+        # a static chunk item: on its node tree, so Replace Item Model with GLB… rebuilds it (plan_item_chunk)
+        target = item_target(report, row, title, project, static=True)
+        with character_assembly.baseline({row['model']: data, row['texture']: banks[0][1]}):
+            return character_gltf.export(character_catalog.npc_assembly(report, target), report, orient=True)
     if not motions or not item_animated(report, row, project):
         return model_export.export(data, title or 'item', banks, True, orient=True)
     target = item_target(report, row, title, project)
@@ -330,6 +362,10 @@ def apply(project, prepared):
     """Store the model and its texture file (and, for a creature, its edited motions) as one Undo step."""
     if prepared['kind'] == 'creature_motions':
         return apply_motions(project, prepared)
+    if prepared['kind'] == 'item_chunk':
+        from . import npc_replacement as nr
+        if not project.model_file(project.report['assets'][prepared['model']]):raise FormatError('Unsupported item model')
+        return nr.apply(project, prepared)
     if prepared['kind'] == 'creature':
         from . import npc_replacement as nr
         if not prepared.get('motion_files'):

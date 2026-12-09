@@ -290,7 +290,6 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                                      ("Save Project", self.save_project, lambda: has_project() and self.project.dirty),
                                      ("Save Project As…", self.save_project_as, has_project), ("Modpack Settings…", self.pack_settings, has_project),
                                      ("Build Modpack…", self.build_project, saved_project),
-                                     ("Build Changed Files…", self.build_changed_files, saved_project),
                                      ("Open Project Folder", self.reveal_project_folder, lambda: bool(self.project)),
                                      ("Close Project", self.leave_project, has_project)):
             project_menu.add_command(label=label, command=command)
@@ -611,7 +610,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                  ("Import Creature GLB…", "Import", "Creature GLB…", 21, "Bring back the creature from Blender (Export Creature glTF…): a changed model skinned to its skeleton (any shape, new textures) and its edited animations. What you did not change stays as it is", self.import_creature, lambda a: self.model_import_owner(a) == "creature", True, False),
                  ("Import Item glTF…", "Import", "Item glTF…", 22, "Bring back an animated item exported with its animation: the edited motion is written into the item model", self.import_card_motions, lambda a: self.item_is_animated(a), True, False),
                  ("Import Animations glTF…", "Import", "Animations glTF…", 24, "Bring back a model exported with its animations: each edited motion is written into the file the game loads it from", self.import_model_motions, lambda a: self.model_import_owner(a) == "animations", True, False),
-                 ("Replace Item Model with GLB…", "Replace", "Item Model from GLB…", 17, "Replace this item card's model with any Blender model and its textures (the item stays within the game's item model size)", self.replace_card_model, lambda a: (self.card_model_of(a, "Items") or {}).get("format") == "gj" and (self.card_model_of(a, "Items") or {}).get("texture") is not None, True, False),
+                 ("Replace Item Model with GLB…", "Replace", "Item Model from GLB…", 17, "Replace this item card's model with any Blender model and its textures (the item stays within the game's item model size)", self.replace_card_model, lambda a: (self.card_model_of(a, "Items") or {}).get("texture") is not None and ((self.card_model_of(a, "Items") or {}).get("format") == "gj" or not self.item_is_animated(a)), True, False),
                  ("Play Custom Sound", "View", "Play / Stop", 12, "Play what this new card plays for the sound (its WAV, the other sound id, or the base creature's sound)", self.play_custom_sound, lambda a: self.custom_row(("sound",)) is not None, False, False),
                  ("Export Custom Sound WAV…", "Export", "WAV…", 60, "Save what this new card plays for the sound as a WAV file", self.export_custom_sound, lambda a: self.custom_row(("sound",)) is not None, True, False),
                  ("Import Custom Sound WAV…", "Import", "WAV…", 60, "Give this new card a WAV of your own for the sound (PCM, mono or stereo; it goes into the modpack)", self.import_custom_sound, lambda a: self.custom_row(("sound",)) is not None, True, False),
@@ -704,6 +703,9 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                 else:
                     for tab, key in (("Creatures", "creatures"), ("Items", "items")):
                         models = {r["model"] for r in ((self.card_models or {}).get(key) or {}).values() if r.get("model") is not None}
+                        if game_profiles.is_ep12(self.report) and self.card_models is None:   # Episode I&II (ep12_models)
+                            self.card_model_catalog()
+                            models = {r["model"] for r in ((self.card_models or {}).get(key) or {}).values() if r.get("model") is not None}
                         if any(action["applies"](self.report["assets"][m]) for m in models):
                             tabs.add(tab)
                     if any(action["applies"](self.report["assets"][m]) for m in self.prop_models()):
@@ -2481,6 +2483,11 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         """card_models.catalog for the open report, built once in the worker (None until ready)."""
         if self.card_models is not None or self.card_models_error:
             return self.card_models
+        if game_profiles.is_ep12(self.report):   # Episode I&II: the enemies' and items' models in card form (ep12_models)
+            from . import ep12_models
+            try:self.card_models = ep12_models.card_catalog(self.report)
+            except Exception as error:self.card_models_error = str(error)
+            return self.card_models
         if self.card_models_building is not self.report:
             report = self.card_models_building = self.report
             from . import card_models
@@ -2783,6 +2790,8 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         return (catalog.get("creatures" if tab == "Creatures" else "items") or {}).get(card)
 
     def list_card_models(self, tab, query):
+        if game_profiles.is_ep12(self.report):   # Episode I&II: the enemies' and items' models (ep12_models)
+            return self.list_ep12_models(tab, query)
         catalog = self.card_model_catalog()
         if catalog is None:
             self.count.set("")
@@ -2835,6 +2844,108 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             ("Items: the weapon, shield or mag model a card puts in the story character's hands. The game finds the card in its "
              "equip tables and loads the item's model from ItemModel.afs and its textures from ItemTexture.afs (members picked "
              "through ItemPMT). Select a card to preview its model; Related opens the card in Cards and the files."))
+
+    def ep12_models(self):
+        """ep12_models.catalog of the open Episode I&II disc (built once per catalog), else None with the reason kept."""
+        from . import ep12_models
+        try:
+            self.ep12_models_error = None
+            return ep12_models.catalog(self.report)
+        except Exception as error:
+            self.ep12_models_error = str(error)
+            return None
+
+    def list_ep12_models(self, tab, query):
+        """Episode I&II Creatures (one row per enemy archive: normal, Ultimate, split-screen, event) and Items (every
+        weapon, shield and mag of ItemPMT with a model), iids e2c<n> / e2i<n>."""
+        catalog = self.ep12_models()
+        if catalog is None:
+            self.count.set("");self.write_details(f"Models unavailable: {self.ep12_models_error}");return
+        assets = self.report["assets"];shown = 0
+        if tab == "Creatures":
+            groups = {}
+            for n, row in enumerate(catalog["creatures"]):
+                model = assets[row["model"]]
+                archive = assets[row["archive"]]
+                where = archive["name"] + (f" (in {assets[archive['parent']]['name']})" if archive.get("parent") is not None else "")
+                values = (f"{row['variant']} · {where}", f"{model['size']:,}",
+                          "Modified" if self.asset_modified(row["model"]) else self.can_do(model))
+                if query and query not in (row["name"] + " " + " ".join(values)).lower():
+                    continue
+                if row["name"] not in groups:
+                    groups[row["name"]] = self.tree.insert("", "end", iid=f"e2g{len(groups)}", text=row["name"], open=bool(query),
+                                                           values=("", "", ""))
+                self.tree.insert(groups[row["name"]], "end", iid=f"e2c{n}", text=f"{row['name']} · {row['variant']}", values=values)
+                shown += 1
+            self.count.set(f"{shown:,} creature models ({len(groups)} creatures)")
+            self.write_details("Creatures (Episode I&II): every enemy and boss model, from the BML archive each enemy's "
+                               "own code loads (pso-decomp): the normal archive, the Ultimate one (difficulty Ultimate), "
+                               "the split-screen one (Episode II) and the online event Rappies. Archives inside an area's "
+                               "GSL are read from there, as the game does. Select one to preview it with its textures "
+                               "and motions; Export glTF… writes it with its motions.")
+            return
+        groups = {}
+        for n, row in enumerate(catalog["items"]):
+            if row["model"] is None:
+                continue
+            model = assets[row["model"]]
+            title = f"{row['key']} · {row['name'] or '(no name)'}"
+            values = (f"{row['kind']} · ItemModel.afs #{row['model_index']}", f"{model['size']:,}",
+                      "Modified" if self.asset_modified(row["model"]) else self.can_do(model))
+            if query and query not in (title + " " + " ".join(values)).lower():
+                continue
+            if row["kind"] not in groups:
+                groups[row["kind"]] = self.tree.insert("", "end", iid=f"e2k{row['kind']}", text=row["kind"] + "s", open=bool(query),
+                                                       values=("", "", ""))
+            self.tree.insert(groups[row["kind"]], "end", iid=f"e2i{n}", text=title, values=values)
+            shown += 1
+        self.count.set(f"{shown:,} item models")
+        self.write_details("Items (Episode I&II): every weapon, shield and mag with a model, from ItemPMT: its record's "
+                           "model and texture numbers pick a member of ItemModel.afs and of ItemTexture.afs (pso-decomp "
+                           "TItemLoad.cpp). Frames and units have no model. Names are the game's own (TextEnglish). "
+                           "Select one to preview it; Export glTF… writes it.")
+
+    def show_ep12_model(self, tab, index):
+        """Details, Related and preview of an Episode I&II creature or item model (the model becomes the selection,
+        so Preview 3D and Export glTF… act on it)."""
+        catalog = self.ep12_models()
+        self.related_list.delete(0, "end");self.related_targets = []
+        if catalog is None:
+            return
+        assets = self.report["assets"];self.card_banks = {};self.card_bank_motions = set()
+        if tab == "Creatures":
+            row = catalog["creatures"][index]
+            archive = assets[row["archive"]]
+            fields = [("Creature", row["name"]), ("Archive", f"{archive['name']} ({row['variant']})" +
+                      (f", inside {assets[archive['parent']]['name']}" if archive.get("parent") is not None else "")),
+                      ("Model", assets[row["model"]]["name"]), ("Motions", f"{row['motions']} in the archive")]
+            if row["parts"]:
+                fields.append(("Other models", ", ".join(assets[m]["name"] for m in row["parts"][:10])))
+            if row["extra"]:
+                fields.append(("Extra textures", ", ".join(assets[t]["name"] for t in row["extra"]) +
+                               " (loaded by name by the enemy's code: rare and Ultimate looks)"))
+            self.related_list.insert("end", f"Archive:  {archive['name']}");self.related_targets.append(archive["id"])
+            for m in row["parts"][:16]:
+                self.related_list.insert("end", f"Model:  {assets[m]['name']}");self.related_targets.append(m)
+            for t in row["textures"][:4] + row["extra"]:
+                self.related_list.insert("end", f"Textures:  {assets[t]['name']}");self.related_targets.append(t)
+        else:
+            row = catalog["items"][index]
+            fields = [("Item", f"{row['name'] or '(no name)'} ({row['kind']}, item code {row['key']})"),
+                      ("Model", f"ItemModel.afs #{row['model_index']}: {assets[row['model']]['name']}"),
+                      ("Textures", f"ItemTexture.afs #{row['texture_index']}: {assets[row['texture']]['name']}" if row["texture"] is not None else "none")]
+            self.related_list.insert("end", f"Model:  {assets[row['model']]['name']}");self.related_targets.append(row["model"])
+            if row["texture"] is not None:
+                self.related_list.insert("end", f"Textures:  {assets[row['texture']]['name']}");self.related_targets.append(row["texture"])
+                self.card_banks[row["model"]] = ([row["texture"]], True)   # (names blanked: bound by position)
+                self.card_bank_motions.add(row["model"])
+        fields.append(("Working with it", "Preview 3D and Export glTF… act on the model; edit its textures in the "
+                       "Textures tab (or Related). The Related list opens each file."))
+        self.show_fields(fields)
+        self.card_model_catalog()   # the card form the creature and item imports read (card_of_model)
+        self.selected = row["model"];self.selected_card = (tab, ("e2c" if tab == "Creatures" else "e2i") + str(index))
+        self.update_controls()
+        self.schedule_auto_preview(self.preview)
 
     def show_card_model(self, tab, card):
         """Details, Related and preview of one card's model (the model asset becomes the selection, so Preview 3D and
@@ -3367,6 +3478,16 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             self.selected_npc = None;self.selected = None;self.selected_card = None
             self.orbit.load({})
             self.show_custom_creature(int(selection[0][3:]))
+            return
+        if selection[0].startswith(("e2c", "e2i")):   # Episode I&II creature / item models (ep12_models)
+            self.selected_npc = None;self.selected = None
+            self.orbit.load({})
+            self.show_ep12_model("Creatures" if selection[0].startswith("e2c") else "Items", int(selection[0][3:]))
+            return
+        if selection[0].startswith(("e2g", "e2k")):
+            self.selected_npc = None;self.selected = None
+            self.orbit.load({})
+            self.update_controls()
             return
         if selection[0].startswith(("crm", "itm")):
             self.selected_npc = None;self.selected = None
@@ -4298,7 +4419,8 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         if self.project is None or self.selected is None:return
         report,asset_id,project=self.report,self.selected,self.project
         if report['assets'][asset_id]['kind']!='Ninja model':return
-        if not report['assets'][asset_id]['name'].lower().endswith('.gj'):   # chunk props: their animation only
+        from .prop_replacement import GX_NAMES
+        if not report['assets'][asset_id]['name'].lower().endswith(GX_NAMES):   # chunk props: their animation only
             return self.import_prop_motions()
         row,decodes,_=self.prop_motion_state(asset_id)
         if row is None and self.anim_motions(report['assets'][asset_id]):   # a GX model with motions outside the Props tab
@@ -4385,7 +4507,9 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         if key not in cache:
             name=asset['name'].lower()
             creature=self.card_model_of(asset,'Creatures') if self.card_models is not None else None
-            gx=name.endswith('.gj') and (asset['depth']==0 or asset['locator'][-1].get('op')=='bml')
+            from .prop_replacement import GX_NAMES,bml_member,packed_member,packed_bank
+            # a packed GX model only with a known texture file (an item model no item uses has none)
+            gx=name.endswith(GX_NAMES) and (asset['depth']==0 or bml_member(asset) or (packed_member(asset) and packed_bank(self.report,asset) is not None))
             if self.sky_model(asset):owner='sky'
             elif creature is not None and not name.endswith('.gj'):owner='creature'
             elif self.card_models is not None and self.card_model_of(asset,'Items') is not None:owner='item'
@@ -5356,28 +5480,6 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                     self.status.set(summary)
                 self.project_changed()
             BuildWindow(self.root, self.project, path, done)
-
-    def build_changed_files(self):
-        """Episode I&II projects: write a NEW folder <project>_changed_files under the folder the user picks
-        (changed_files.build: files/ in disc layout, a Dolphin texture pack, changed_files.txt). Same build window."""
-        if not self.project:
-            return
-        parent = filedialog.askdirectory(title="Folder to write the changed files in (a new folder is made inside it)")
-        if not parent:
-            return
-        if self.scanning:
-            messagebox.showerror("Build Changed Files", "Wait until indexing finishes.");return
-        from . import changed_files
-        from .build_window import BuildWindow
-        try:
-            target = changed_files.output_folder(parent, self.project.state["metadata"].get("name") or self.project.root.name)
-        except Exception as error:
-            messagebox.showerror("Build Changed Files", str(error));return
-        def done(ok, summary):
-            if ok:
-                self.status.set(summary)
-            self.project_changed()
-        BuildWindow(self.root, self.project, str(target), done, mode="changed")
 
     def has_2d_preview(self, asset):
         """Assets the 2D preview shows a picture of: textures of the Textures tab (update_texture_view) and, on the

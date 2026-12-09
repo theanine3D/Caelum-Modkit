@@ -128,6 +128,7 @@ def plan(report, characters, npc, glb, reader, check_source=True):
     rel = npc['kind'] == 'rel'
     model_id, bank_id = npc['model_asset'], npc['texture_asset']
     stock_file, gvm = _current(reader, model_id), _current(reader, bank_id)
+    whole, rest = stock_file, b''
     gltf, accessor, picture = ci.parse_glb(glb, game_units=True)
     extras = ci.provenance(gltf)
     if extras is not None and check_source:
@@ -155,9 +156,16 @@ def plan(report, characters, npc, glb, reader, check_source=True):
     if not rel:
         chunks, tail = cw.chunks(stock_file)
         tags = [c[0] for c in chunks]
-        if tags != [b'NJTL', b'POF0', b'NJCM', b'POF0'] or any(tail):raise FormatError('Expected an NPC model laid out NJTL, POF0, NJCM, POF0')
-        names = texture_list(stock_file[chunks[0][1]:chunks[0][1] + chunks[0][2]])
-        if count != len(names):raise FormatError('The model\'s texture list and its GVM have different counts')
+        if (len(tags) > 4 and tags[:4] == [b'NJTL', b'POF0', b'NJCM', b'POF0'] and not any(tail)
+                and all(t == b'POF0' for t in tags[5::2]) and all(t == b'NJCM' for t in tags[4::2])):
+            # further chunk models after the first (an item's blade effect): the first is rebuilt, the rest kept
+            rest = stock_file[chunks[4][1] - 8:];stock_file = stock_file[:chunks[4][1] - 8];tags = tags[:4]
+        if tags == [b'NJCM', b'POF0'] and not any(tail):
+            names = None   # no texture list of its own (Episode I&II Canadine, De Rol Le): its bank's textures by number
+        else:
+            if tags != [b'NJTL', b'POF0', b'NJCM', b'POF0'] or any(tail):raise FormatError('Expected an NPC model laid out NJTL, POF0, NJCM, POF0')
+            names = texture_list(stock_file[chunks[0][1]:chunks[0][1] + chunks[0][2]])
+            if count != len(names):raise FormatError('The model\'s texture list and its GVM have different counts')
     stock_images = {}
     for i in range(count):
         try:stock_images[i] = textures.image(gvm, i).convert('RGBA')
@@ -184,9 +192,13 @@ def plan(report, characters, npc, glb, reader, check_source=True):
         base = (by_slot.get(stock_slot) or textured).most_common(1)[0][0]
         if base[0] is None:base = textured.most_common(1)[0][0]
         wrap = sampler_wrap(gltf, ref) if ref is not None else None   # Blender's Image Texture extension → wrap bits
+        untextured = False
         if ref is None:
             number = stock_slot if stock_slot is not None and stock_slot < count else None
-            if number is None:raise FormatError(f'Material "{name}" has no texture; give it an image (Base Color) or use a stock material')
+            # a stock part the export draws without a texture slot (material model_slotNone): drawn again with the
+            # model's own draw states for those triangles (no texture command, or one without UVs)
+            untextured = number is None and bool(by_slot.get(None))
+            if number is None and not untextured:raise FormatError(f'Material "{name}" has no texture; give it an image (Base Color) or use a stock material')
         else:
             image = picture(ref['index']).convert('RGBA')
             number = next((i for i, s in stock_images.items() if s.size == image.size and s.tobytes() == image.tobytes()), None)
@@ -197,8 +209,12 @@ def plan(report, characters, npc, glb, reader, check_source=True):
                     numbers[key] = count + len(new_textures);new_textures.append(texture)
                     if note:notes.append(note)
                 number = numbers[key]
-        candidates = {node: c.most_common(1)[0][0] for node, c in (slot_nodes.get(stock_slot) or {}).items() if c.most_common(1)[0][0][0] is not None}
-        if not candidates:candidates = {node: c.most_common(1)[0][0] for node, c in node_textured.items()}
+        if untextured:
+            candidates = {node: c.most_common(1)[0][0] for node, c in (slot_nodes.get(None) or {}).items()}
+            plain = by_slot[None].most_common(1)[0][0]
+        else:
+            candidates = {node: c.most_common(1)[0][0] for node, c in (slot_nodes.get(stock_slot) or {}).items() if c.most_common(1)[0][0][0] is not None}
+            if not candidates:candidates = {node: c.most_common(1)[0][0] for node, c in node_textured.items()}
         ranked = sorted(candidates, key=order.get)
         for t in triangles:
             try:influences = [_merge([(drawn_bone(joints[j]), w) for j, w in c['influences']]) for c in t]
@@ -206,8 +222,11 @@ def plan(report, characters, npc, glb, reader, check_source=True):
                 raise FormatError(f'A vertex is weighted to "{error.args[0]}", which is not one of this NPC\'s bones; parent the model to the exported armature')
             last = max(order[n] for inf in influences for n, _ in inf)
             node = next((n for n in ranked if order[n] >= last), None)   # earliest stock node with complete vertices
-            state = _with_texture(candidates[node] if node is not None else base, number, wrap)
-            if stock_slot is None:state = _with_material_flags(state, material)
+            if untextured:
+                state = candidates[node] if node is not None else plain
+            else:
+                state = _with_texture(candidates[node] if node is not None else base, number, wrap)
+                if stock_slot is None:state = _with_material_flags(state, material)
             tris.append((state, [(c['position'], c['normal'], c['uv'], inf) for c, inf in zip(t, influences)], node))
     if not tris:raise FormatError('The GLB has no triangles skinned to the NPC')
     shifted = sorted(k for k, v in moved_to.items() if k != v)
@@ -216,6 +235,9 @@ def plan(report, characters, npc, glb, reader, check_source=True):
     model = write(stock_file, copy.deepcopy(part['nodes']), drawn, tris, None)
     if new_textures and rel:
         gvm_out = sr.grow_gvm(gvm, new_textures)
+    elif new_textures and names is None:
+        raise FormatError('This model has no texture list of its own, so it can only use the textures it has; give its '
+                          'materials the exported images')
     elif new_textures:
         from .prop_replacement import build_gjtl, chunk
         njtl, pointers = build_gjtl(names + [t.name.encode('ascii', 'replace') for t in new_textures])
@@ -224,10 +246,11 @@ def plan(report, characters, npc, glb, reader, check_source=True):
         gvm_out = sr.grow_gvm(gvm, new_textures)
     else:
         gvm_out = gvm
+    model += rest
     if not rel:_limits(model, gvm_out)
     verify(report, npc, model, gvm_out, len(tris))
     return {'npc': npc['name'], 'model': model_id, 'bank': bank_id, 'file': model, 'gvm': gvm_out,
-            'source_sha256': sha(stock_file), 'bank_sha256': sha(gvm), 'triangles': len(tris), 'materials': len(mine),
+            'source_sha256': sha(whole), 'bank_sha256': sha(gvm), 'triangles': len(tris), 'materials': len(mine),
             'textures_added': len(new_textures), 'stock_triangles': len(stock_tris), 'notes': notes,
             'model_name': report['assets'][model_id]['name'], 'bank_name': report['assets'][bank_id]['name']}
 
@@ -246,8 +269,9 @@ def verify(report, npc, model, gvm, expected):
     count = sr.gvm_layout(gvm)[1]
     if npc['kind'] != 'rel':
         chunks, _ = cw.chunks(model)
-        names = texture_list(model[chunks[0][1]:chunks[0][1] + chunks[0][2]])
-        if len(names) != count:raise FormatError('Rebuilt texture list does not match the grown GVM')
+        if chunks[0][0] == b'NJTL':
+            names = texture_list(model[chunks[0][1]:chunks[0][1] + chunks[0][2]])
+            if len(names) != count:raise FormatError('Rebuilt texture list does not match the grown GVM')
     assembly = character_catalog.npc_assembly(report, npc, {npc['model_asset']: model})
     states = []
     _, tris, _ = character_gltf.collect(assembly, {}, states)

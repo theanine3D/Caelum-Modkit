@@ -1269,7 +1269,7 @@ def project_set_metadata(ctx, a):
     return {'metadata': meta, **project_state(ctx.project)}
 
 
-@tool('project_build', 'Build the modpack: a ZIP the user installs in Caelum (Mods page) to play the mod. The project '
+@tool('project_build', 'Build the modpack: a ZIP the user installs in Caelum (Mods page) to play the mod (an Episode I&II project\'s pack has game=ep12 or ep12plus in mod.txt: its changed disc files and texture PNGs). The project '
       'must be saved first. An existing ZIP (an older build) is replaced only with overwrite: true. Can take a minute.',
       {'zip_path': {'type': 'string', 'description': 'Full path of the ZIP to write'},
        'overwrite': {'type': 'boolean', 'description': 'Replace an existing ZIP of that name (default false)'}},
@@ -1283,26 +1283,6 @@ def project_build(ctx, a):
     ctx.host.status(f'MCP: modpack built: {target}')
     return {'zip': str(target), 'size': target.stat().st_size, 'files_in_pack': len(manifest) if isinstance(manifest, list) else None,
             'install': 'In Caelum: launcher > Mods > install this ZIP, then turn the mod on.'}
-
-
-@tool('project_build_changed_files', 'Episode I&II projects: write the changed files into a NEW folder '
-      '<project>_changed_files inside parent_folder: files/ (every changed disc file in disc layout, every copy of an '
-      'edited file the game may read), Load/Textures/<disc ID>/ (a Dolphin texture pack for texture edits) and '
-      'changed_files.txt (path, size, SHA-256, stock SHA-256). The project must be saved first. Can take a minute.',
-      {'parent_folder': {'type': 'string', 'description': 'Folder in which the new changed-files folder is made'}},
-      ['parent_folder'], edit=True, files=True, worker=True)
-def project_build_changed_files(ctx, a):
-    from . import changed_files
-    project = ctx.project
-    parent = Path(str(a['parent_folder'])).expanduser()
-    if not parent.is_absolute():
-        raise ToolError(f'Give a full (absolute) path, not "{a["parent_folder"]}"')
-    # the new folder itself goes through the usual output checks (export root, not the project / disc, new)
-    target = ctx.out_path(changed_files.output_folder(parent.resolve(), project.state['metadata'].get('name') or project.root.name))
-    result = changed_files.build(project, target, progress=lambda fraction, message: ctx.host.status(f'MCP build: {message}'))
-    ctx.host.status(f'MCP: changed files written: {target}')
-    return {'folder': result['folder'], 'files': sorted(result['files']), 'textures': sorted(result['textures']),
-            'notes': result['notes'], 'manifest': str(Path(result['folder']) / changed_files.TEXT_NAME)}
 
 
 # =====================================================================================================================

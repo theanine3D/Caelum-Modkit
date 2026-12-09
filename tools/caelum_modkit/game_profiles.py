@@ -18,7 +18,9 @@ GAMES = {"GPS": "ep3", "GPO": "ep12"}
 GAME_NAMES = {"ep3": "PSO Episode III", "ep12": "PSO Episode I&II"}
 
 # Tabs open on an Episode I&II disc (gui.CATEGORIES names). Files and Audit are read-only utilities.
-EP12_TABS = frozenset({"Scenes", "Characters", "NPCs", "Props", "Textures", "Audio", "Quests", "Files", "Audit"})
+# (Creatures and Items: the enemies' and items' models, ep12_models; Cards, Battles and Text stay Episode III only)
+EP12_TABS = frozenset({"Scenes", "Characters", "NPCs", "Props", "Textures", "Audio", "Quests", "Creatures", "Items",
+                       "Parameters", "Files", "Audit"})
 
 # Episode III tools that stay off on Episode I&II discs: tab tools (toolbar buttons), Project / File menu entries,
 # the Files tab's Batch Export menu stays: its Export All Textures works on both games; its card art and music entries
@@ -26,9 +28,9 @@ EP12_TABS = frozenset({"Scenes", "Characters", "NPCs", "Props", "Textures", "Aud
 EP3_ONLY_TOOLS = frozenset({"Stages…", "New Scene…", "New City…", "New Lobby…", "New Card…", "New NPC…", "New Character…", "Edit Jukebox…", "New Music…",
                             "Edit COM Decks…", "New Quest…", "New Free Battle Quest…", "Story Graph…", "Flags…"})
 EP3_ONLY_BATCH = frozenset({"Export All Card Artwork", "Export All Music Tracks"})
-EP3_ONLY_MENU = frozenset({"Modpack Settings…", "Build Modpack…", "Savefile Tools…", "Import from Modpack...", "Convert Plus Mod…"})
-# Entries only an Episode I&II project has: its output is a changed-files folder (changed_files.py).
-EP12_ONLY_MENU = frozenset({"Build Changed Files…"})
+# Build Modpack and Modpack Settings serve both games (an Episode I&II pack: ep12_files, mod.txt game=ep12 / ep12plus).
+EP3_ONLY_MENU = frozenset({"Savefile Tools…", "Import from Modpack...", "Convert Plus Mod…"})
+EP12_ONLY_MENU = frozenset()
 
 # Asset actions (gui.Modkit.actions names) that read Episode III tables or formats: the music actions need the music
 # map; the rest belong to tabs that are off anyway. Placements use the Episode I&II type tables (quest_types_ep12.json,
@@ -36,8 +38,6 @@ EP12_ONLY_MENU = frozenset({"Build Changed Files…"})
 EP3_ONLY_ACTIONS = frozenset({
     "Preview Spawn Area", "View Chapter…",
     "Choose Track…", "Restore Track Choice", "Add Track…", "Fill Slot…", "Edit Sound Effects…",
-    "Export Creature glTF…", "Import Creature GLB…", "Import Item glTF…", "Import Model GLB…",
-    "Replace Item Model with GLB…",
     "Edit Card Stats…", "Edit Card Text…", "Edit This Card's Text…", "Import Card Art PNG…", "Restore Card Art",
     "Export Card Art PNG…", "Edit UI Text…", "Edit Dice/Status Text…", "Edit Shop Text…", "Edit AI…",
     "Edit Particles…", "Edit Map…", "Export Pictures…", "Import Pictures…", "Edit Download Quest…", "Export Download Quest…", "Edit Episode Text…"})
@@ -123,14 +123,14 @@ def action_enabled(report, name):
 EP3_ONLY_MCP_PREFIXES = ("card_", "prop_")
 # Prop tools that read the Episode I&II props (props_ep12.json) too; replacing models and motions stays Episode III.
 EP12_PROP_MCP = frozenset({"prop_list", "prop_export"})
-EP3_ONLY_MCP = frozenset({"project_build", "quest_list_chapters", "quest_get_chapter",
+EP3_ONLY_MCP = frozenset({"quest_list_chapters", "quest_get_chapter",
                           "quest_set_chapter", "quest_new_chapter", "quest_flags", "quest_name_flag", "quest_story_graph",
                           "quest_list_download_quests", "quest_new_download_quest", "quest_edit_download_quest",
                           "quest_export_download_quest", "quest_get_download_dialogue", "quest_set_download_dialogue", "quest_get_episode_text", "quest_set_episode_text"})
 
 
 # MCP tools for Episode I&II projects only.
-EP12_ONLY_MCP = frozenset({"project_build_changed_files"})
+EP12_ONLY_MCP = frozenset()
 
 
 def mcp_enabled(report, name):

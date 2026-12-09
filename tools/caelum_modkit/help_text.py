@@ -12,7 +12,10 @@ Save Project (Save Project As... moves the whole project to a new folder), and B
 install from Caelum\'s Mods page. After a build, Test in Caelum starts Caelum straight into the game with that pack, using \
 copies of your memory cards and leaving your own mods and saves alone. Undo, Redo and Restore Asset work for every \
 kind of edit. File → Clear Undo History makes the project folder smaller: it keeps the current state, saves the \
-project and deletes the old versions that only Undo and Redo used. It cannot be undone.
+project and deletes the old versions that only Undo and Redo used. It cannot be undone. An Episode I&II project \
+builds the same kind of ZIP: its changed disc files (an edit also goes to every identical copy inside the area GSL \
+archives) and its texture edits as texturepack PNGs, with game=ep12 or ep12plus in mod.txt; Caelum runs Episode III, \
+so there is no Test in Caelum for it.
 
 Click any table column heading to sort by that column. Click it again to reverse the order; \
 the arrow shows the current direction. Bytes and other numbers sort numerically. Each tab remembers \
@@ -595,8 +598,10 @@ EDIT A CHARACTER PART IN BLENDER
 A whole character exported from the NPCs tab (Export Character glTF…) comes back with the same button.
 
 OTHER MODELS
-The .gj models (scenery, objects, effects) export as static copies for viewing or reference: one mesh, no
-bones or animation, and they can't be imported back. Creatures, items and props are edited in their own tabs."""
+The .gj models (scenery, objects, effects, items) come back with Import: Model GLB…: a changed model and its
+textures, the texture file grown with new pictures. The proportion shapes of plZsmpnj.afs (member_*.bin) are
+parts like the others (Import: glTF…). GX item models that no item uses have no import: no item names their
+texture file, and the game never draws them. Creatures, items and props have their own tabs too."""
 for tab in ("Scenes", "Characters", "Quests", "Files", "Audit"):
     HELP.setdefault(tab, VIEW_ONLY)
 HELP["Quests"] = """STORY CHAPTERS
@@ -864,7 +869,16 @@ Use Base Model drops it again. Its sounds are in Audio > Custom Sounds, and the 
 
 LIMITS
 Worked out for the PAL disc. Story characters' cards draw player models (NPCs tab); action and assist cards have no
-model. Replacing a creature model is not checked in game yet."""
+model. Replacing a creature model is not checked in game yet.
+
+EPISODE I&II DISCS
+On an Episode I&II disc the tab lists every enemy and boss model by creature: the BML archive the enemy's own code
+loads, its Ultimate archive, its split-screen archive (Episode II) and the online event Rappies, read from inside the
+area GSL archives as the game does. Select one to preview it with its textures and motions; Export glTF… writes it
+with its motions. Import Creature GLB… brings it back as on Episode III: a changed model on the creature's skeleton,
+its textures (the GVM inside its BML grows with new pictures) and edited motions; the BML is rebuilt inside its area
+GSL, and every identical copy of the GSL changes too. Models without a texture list of their own (Canadine, De Rol
+Le) keep the textures they have. GX creatures (Sinow Berill) come back with Import Model GLB…."""
 HELP["Items"] = """WHAT THIS TAB SHOWS
 One row per item card: the weapon, shield or mag the story character holds when the card is equipped. The game finds
 the card in its equip tables, turns it into a PSO item, and loads that item's model from ItemModel.afs and its
@@ -896,7 +910,14 @@ Model for the selected card.
 
 LIMITS
 Worked out for the PAL disc. A few item cards have no model of their own (ItemPMT gives them none), and some use a
-card's own texture instead of an ItemTexture.afs member; the details say so."""
+card's own texture instead of an ItemTexture.afs member; the details say so.
+
+EPISODE I&II DISCS
+On an Episode I&II disc the tab lists every weapon, shield and mag with a model, by the game's own names: ItemPMT
+gives each item its ItemModel.afs and ItemTexture.afs members. Frames and units have no model. Select one to preview
+it; Export glTF… writes it. Replace Item Model with GLB… replaces a weapon, shield or mag model with its textures
+(ItemTexture.afs grows with new pictures); an animated item (Naga, Rabbit Wand) brings its edited animation back with
+Import Item glTF…."""
 HELP["Props"] = """WHAT THIS TAB SHOWS
 The props of the city, the CARD lobby and the battle stages: doors and warps, labo furniture, the lobby fountain,
 aquarium and jukebox, the battle stages' moving parts and the battle board grid. The Modkit runs each area's own load
@@ -931,8 +952,11 @@ bm_o_* and the like (bm_obj_city_common.bml holds the Pioneer 2 doors and warps)
 tables is linked to the prop file its own code names (worked out from the USA executable; the other versions place
 the same files) and to the models it draws: a warp is its base and its beam, a city door its own model of the
 shared city file. Groups are areas (where the object sets place the prop most); Other prop files are files no
-object type names (scenery, bosses, events). Preview, Export glTF… and the texture tools work; replacing prop
-models is Episode III only. Export Placements GLB… with Meshes + Textures draws these models (Quests tab).
+object type names (scenery, bosses, events). Preview, Export glTF… and the texture tools work, and Import Model
+GLB… replaces a prop model: with the GVM of its own BML entry, or with the textures of another entry's GVM it draws
+by name or by number (new pictures are added only where the model has a texture file of its own). The jungle rocks
+(bm_o_rock_jungle.bml) hold no textures the Modkit can find, so they cannot be replaced. Export Placements GLB… with
+Meshes + Textures draws these models (Quests tab).
 
 ONLINE (THE LOBBY)
 The lobby is online. A new model or texture in your own modpack shows for you there (it is a cosmetic file). New

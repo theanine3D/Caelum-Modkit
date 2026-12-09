@@ -742,7 +742,9 @@ def part_file(report, assembly, role):
     steps = asset["locator"]
     in_bml = (len(steps) == 2 and steps[0]["op"] == "file" and steps[1]["op"] == "bml"
               and steps[1].get("part") == "model")   # the project rebuilds the BML around it (bml_archive)
-    if not in_bml and (len(steps) != 1 or steps[0]["op"] != "file"):
+    in_afs = (len(steps) == 2 and steps[0]["op"] == "file" and steps[1]["op"] == "slice" and asset["parent"] is not None
+              and report["assets"][asset["parent"]]["kind"] == "AFS archive")   # plZsmpnj.afs: the AFS is rebuilt
+    if not in_bml and not in_afs and (len(steps) != 1 or steps[0]["op"] != "file"):
         container = report["assets"][asset["parent"]]["name"] if asset["parent"] is not None else "a container"
         raise FormatError(f"{role}: {asset['name']} sits inside {container}, which the Modkit cannot rebuild")
     if in_bml:

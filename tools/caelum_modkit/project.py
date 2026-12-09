@@ -679,6 +679,10 @@ class Project:
         if (asset["kind"] == "Ninja motion" and asset["depth"] == 0 and len(asset["locator"]) == 1 and asset["locator"][0]["op"] == "file"
                 and asset["name"].lower().startswith("scene/") and asset["name"].lower().endswith("s.njm")):
             return True   # a scene sky's motion (Scene/<stem>s.njm), written whole by a sky import (scene_sky)
+        steps = asset["locator"]
+        if (asset["kind"] in ("Ninja model", "Ninja motion") and asset["depth"] == 2 and [s["op"] for s in steps] == ["file", "slice", "bml"]
+                and steps[1].get("container") == "gsl" and steps[2].get("part") == "model"):
+            return True   # Episode I&II: a model / motion member of a BML inside an area GSL (an enemy's archive): both rebuilt
         if asset["kind"] == "Ninja motion" and asset["depth"] == 1:   # an NPC's own motion member of a BML (motion_writer.encode_nmdm)
             steps = asset["locator"]
             return len(steps) == 2 and steps[0]["op"] == "file" and steps[1]["op"] == "bml" and steps[1].get("part") == "model"
@@ -691,6 +695,8 @@ class Project:
                 and steps[1]["op"] == "slice" and asset["parent"] is not None
                 and self.report["assets"][asset["parent"]]["kind"] == "AFS archive"):
             return True   # a model member of a root AFS (character proportion shapes, plZsmpnj.afs): the AFS is rebuilt
+        if asset["kind"] == "Ninja model" and asset["depth"] == 1 and [s["op"] for s in steps] == ["file", "prs"]:
+            return True   # a PRS-packed model file on the disc (yasi_yasi_gj.prs): packed again on build
         if (asset["kind"] == "Ninja model" and asset["depth"] == 2 and [s["op"] for s in steps] == ["file", "slice", "prs"]
                 and self.report["assets"][self.report["assets"][asset["parent"]]["parent"]]["kind"] == "AFS archive"):
             return True   # a PRS-packed model member of a root AFS (ItemModel.afs): repacked, then the AFS is rebuilt
@@ -1852,11 +1858,9 @@ class Project:
                 progress(fraction, message)
         step(0.0, "Checking the project…")
         from . import game_profiles
-        if game_profiles.is_ep12(self.report):
-            # Caelum (and its modpacks) run only Episode III; Episode I&II projects get a changed-files folder instead
-            # (pso_ep3_caelum_modkit_ep12.md section 6, not built yet).
-            raise FormatError("Caelum modpacks are for Episode III discs. Episode I&II projects will build a folder of "
-                              "changed files instead (not available yet).")
+        # Episode I&II projects build the same ZIP and mod.txt (with game=ep12 / ep12plus): their changed disc files,
+        # every identical copy in the area GSL archives included, and texture edits as texturepack PNGs (ep12_files).
+        ep12 = game_profiles.is_ep12(self.report)
         if self.dirty:
             raise FormatError("Save the project before building")
         target = Path(destination).resolve()
@@ -1865,7 +1869,8 @@ class Project:
         if target.is_dir():
             raise FormatError("The build destination is a folder; choose a ZIP file name")
         # An existing ZIP of that name (an older build) is replaced once the new one is complete and checked.
-        self.validate_map_links()
+        if not ep12:
+            self.validate_map_links()
         from . import new_scenes
         new_scenes.check(self)   # a map moved onto stage 10/16 needs its new scene
         from . import new_lobbies
@@ -1898,8 +1903,13 @@ class Project:
         outputs = {}
         manifest = []
         built_roots = set()
+        self.last_build_notes = []
+        if ep12:
+            from . import ep12_files
+            outputs, manifest, self.last_build_notes = ep12_files.pack_outputs(
+                self, progress=lambda fraction, message: step(0.05 + 0.75 * fraction, message))
         disc_names = {ascii_fold(PurePosixPath(a["name"]).name) for a in self.report["assets"][:self.disc_count] if a["depth"] == 0}
-        edit_keys = list(self.edits)
+        edit_keys = [] if ep12 else list(self.edits)   # (Episode I&II: built above)
         for number, key in enumerate(edit_keys):
             bank_id = int(key)
             step(0.05 + 0.75 * number / max(1, len(edit_keys)),
@@ -1988,7 +1998,7 @@ class Project:
             outputs[folded] = (base, data)
             manifest.append({"path": asset["name"], "entry": base, "stock_sha256": asset["sha256"], "sha256": sha(data), "bytes": len(data)})
         from . import new_cards, modpack_import
-        retained = modpack_import.pack_outputs(self)
+        retained = {} if ep12 else modpack_import.pack_outputs(self)
         # An imported pack's card table and TextCard files are the project's card base now (imported_base), so
         # card_merge.py ships their changes in caelum_cards.bin; the whole files would bind the pack to one region.
         retained = {k: v for k, v in retained.items() if not (k == "psocarddatatbl_base.prs" or k.startswith("textcard"))}
@@ -1998,28 +2008,32 @@ class Project:
             if not any(m.get("entry") == base for m in manifest):
                 manifest.append({"path": base, "entry": base, "imported": True, "sha256": sha(data), "bytes": len(data)})
         step(0.8, "Adding the new cards…")
-        for folded, (base, data) in new_cards.pack_outputs(self, pack_region == self.report["identity"]["region"]).items():
+        for folded, (base, data) in ({} if ep12 else new_cards.pack_outputs(self, pack_region == self.report["identity"]["region"])).items():
             if folded in modpack_import.RULES and folded in outputs:
                 data = modpack_import.combine_rules(outputs[folded][1], data, sounds=folded == 'caelum_card_sound.txt')
             outputs[folded] = (base, data)
             manifest = [m for m in manifest if m.get("entry") != base]
             manifest.append({"path": base, "entry": base, "new_cards": True, "sha256": sha(data), "bytes": len(data)})
         from . import card_merge
-        for folded, (base, data) in card_merge.pack_output(self).items():   # new cards, card stats, card text
+        for folded, (base, data) in ({} if ep12 else card_merge.pack_output(self)).items():   # new cards, card stats, card text
             if folded in outputs:
                 raise FormatError(f"{base} is already in the pack (an imported pack's file): remove that import first")
             outputs[folded] = (base, data)
             manifest.append({"path": base, "entry": base, "card_merge": True, "sha256": sha(data), "bytes": len(data)})
-        from . import scene_culling
-        scene_culling.pack_outputs(self, outputs, manifest)
-        from . import story_chars
-        story_chars.pack_outputs(self, outputs, manifest)   # caelum_story_chars.txt + the Story Characters' single models
+        if not ep12:
+            from . import scene_culling
+            scene_culling.pack_outputs(self, outputs, manifest)
+            from . import story_chars
+            story_chars.pack_outputs(self, outputs, manifest)   # caelum_story_chars.txt + the Story Characters' single models
         self.last_build_online = sorted((PurePosixPath(name).name if not name.startswith("texturepack/") else name,
                                          online_cosmetic(name)) for name, _ in outputs.values())
         lines = [f"name={meta['name']}", f"author={meta['author']}", f"version={version}"]
         if meta.get("website"):
             lines.append(f"website={meta['website']}")
         lines.append(f"region={pack_region}")
+        if ep12:   # (Caelum, an Episode III program, refuses a pack whose game is not ep3)
+            from . import ep12_files
+            lines.append(f"game={ep12_files.game_line(self.report)}")
         text = "\n".join(lines) + "\n"
         target.parent.mkdir(parents=True, exist_ok=True)
         fd, temporary = tempfile.mkstemp(dir=target.parent, suffix=".zip.tmp")

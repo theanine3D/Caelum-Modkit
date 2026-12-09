@@ -247,6 +247,12 @@ def export(report, project, row, title='', motions=True):
             moves = [motion_entry(report, row, motion)]
         if row.get('paths'):
             tracks, paths_skipped = path_tracks(report, row, project)
+    if moves:   # one row per node a motion moves (flag 0x40 nodes take none): shorter motions do not fit this skeleton
+        nodes = sum(1 for n in asm['parts']['model']['nodes'] if not n.get('flags', 0) & 0x40)
+        fitting = [m for m in moves if len(m['motion']['rows']) >= nodes]
+        if len(fitting) < len(moves) and not skipped:
+            skipped = f'{len(moves) - len(fitting)} motion(s) have fewer tracks than the model has nodes'
+        moves = fitting or None
     glb, info = character_gltf.export(asm, report, motions=moves, orient=True, unit=METRES, root_tracks=tracks or None)
     info['units'] = 'metres (10 game units per metre)'
     info['missing_textures'] = texture_info['missing']

@@ -205,4 +205,6 @@ def catalog(report, project=None):
 
 def title(names, card):
     name = names.get(card, ('', ''))[0]
+    if isinstance(card, str):   # an Episode I&II model row (ep12_models.card_catalog): its name alone
+        return name or card
     return f'{card:03d} · {name}' if name else f'{card:03d}'

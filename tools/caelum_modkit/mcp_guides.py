@@ -23,8 +23,8 @@ at once, and the user can watch, undo or continue by hand.
 - **The project**: a folder holding the mod: every edit, a copy of each changed original, and the Undo history. All
   edit tools need an open project (project_open / project_new). Each edit tool call is **one Undo step**
   (project_undo). Edits live in memory until **project_save**.
-- **The modpack**: project_build writes the ZIP the user installs in Caelum. Save first. Episode I&II discs have no
-  modpack: project_build_changed_files writes a folder of changed disc files and a Dolphin texture pack instead.
+- **The modpack**: project_build writes the ZIP the user installs in Caelum. Save first. An Episode I&II project builds
+  the same ZIP (mod.txt has game=ep12 or ep12plus): its changed disc files and texture PNGs.
 
 ## First steps
 1. modkit_status: is a disc open, is a project open, what do the MCP settings allow?
@@ -47,7 +47,7 @@ at once, and the user can watch, undo or continue by hand.
   npc_replace_model; card_model_get, card_export_model, card_import_animations, card_replace_model, card_set_model;
   prop_list, prop_export, prop_import_animation, prop_replace_model.
 - **Project**: project_open, project_new, project_save, project_undo, project_redo, project_changes,
-  project_restore_asset, project_set_metadata, project_build (Episode I&II: project_build_changed_files).
+  project_restore_asset, project_set_metadata, project_build.
 - **Cards**: card_list, card_get, card_set, card_restore, card_ability_catalog, card_set_ability,
   card_restore_ability, card_set_text, card_restore_text, card_set_art, card_restore_art, card_export_art,
   card_new_options, card_new, card_remove_new; Story Characters: card_set_auto_unlock, story_character_set_model,
@@ -83,10 +83,10 @@ PROJECTS = """# Projects, Undo, saving, building
 - Nothing is on disk until project_save. If the user closes the Modkit with unsaved changes, it asks them.
 - project_build(zip_path) needs a saved project and a ZIP path that does not exist. The user installs the ZIP in
   Caelum: launcher, Mods page. project_set_metadata sets the mod's name, author, version and website first.
-- Episode I&II projects: project_build_changed_files(parent_folder) makes a NEW folder <project>_changed_files there:
-  files/ (changed disc files in disc layout; an edit also goes to every identical copy of the file, loose or inside
-  GSL archives, because the game reads the archive's copy first), Load/Textures/<disc ID>/ (a Dolphin texture pack
-  for texture edits) and changed_files.txt. The Modkit never patches the disc; the user copies the files in.
+- Episode I&II projects: project_build writes the same ZIP: each changed disc file at the ZIP's root by its name (an
+  edit also goes to every identical copy of the file, loose or inside GSL archives, because the game reads the
+  archive's copy first), texture edits as texturepack/ PNGs (matched by content), and game=ep12 / ep12plus in mod.txt.
+  Caelum runs Episode III, so it refuses these packs; there is no Test in Caelum for them.
 - After a build in the Modkit's own Build Modpack window (Project menu), its Test in Caelum button starts the game
   with the pack.
 - Editor windows the user has open (Card Stats, Script, Placements...) show what they loaded: after your edits the

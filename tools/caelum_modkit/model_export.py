@@ -553,6 +553,12 @@ def candidate_banks(assets, model):
         # and r_map_02n.rel those digits belong to the bank's base name.
         city = re.fullmatch(r"(map_city\d+)_\d+n", name)
         name = city.group(1) if city else name.removesuffix("n")
+        # Episode I&II (pso-decomp TScene::load_current_floor): the floor scene table's area name plus ".gvm", one
+        # bank per area for all its variants: map_ancient03_03n.rel -> map_ancient03.gvm, map_aancient03_03n.rel ->
+        # map_aancient03.gvm. A scene whose own name is a bank (map_lobby_01) keeps it.
+        area = re.fullmatch(r"(map_[a-z]+\d*)_\d+", name)
+        if area and not any(a["kind"] == "GVM texture bank" and stem(a["name"]) == name for a in assets):
+            name = area.group(1)
     named = [a for a in assets if a["kind"] == "GVM texture bank" and stem(a["name"]) == name]
     named.sort(key=lambda a: (a["parent"] != model["parent"], a["depth"]))
     siblings = [a for a in assets if model["parent"] is not None and a["parent"] == model["parent"]

@@ -25,6 +25,9 @@ def is_part(report, asset):
     steps = asset.get("locator") or []
     if asset["depth"] == 0:
         return len(steps) == 1 and steps[0].get("op") == "file" and asset["name"].lower().endswith(".nj")
+    if (asset["depth"] == 1 and [s.get("op") for s in steps] == ["file", "slice"] and asset.get("parent") is not None
+            and report["assets"][asset["parent"]]["name"].lower() == "plzsmpnj.afs"):
+        return True   # a proportion shape of plZsmpnj.afs (Episode III): a chunk model member, the AFS rebuilt around it
     # .nj: Ninja chunk models (NJCM, after an NJTL texture list when the member has one); .gj GX models are not parts
     return steps[-1].get("op") == "bml" and steps[-1].get("part") == "model" and asset["name"].lower().endswith(".nj")
 

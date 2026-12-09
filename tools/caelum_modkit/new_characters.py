@@ -68,6 +68,8 @@ def outside_motions(report, template_id):
             name = m["name"]
             if m["same_file"] or name.lower() in taken or len(name.encode("latin-1", "replace")) > 32:
                 continue
+            if type(m["id"]) is not int or assets[m["id"]]["kind"] != "Ninja motion":
+                continue   # a motion library entry (PlyMotionData, town motions): not a BML member to copy
             taken.add(name.lower())
             out.append(m["id"])
     return out

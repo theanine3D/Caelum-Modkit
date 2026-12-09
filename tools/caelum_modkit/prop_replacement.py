@@ -176,6 +176,82 @@ def model_chunks(data):
     raise FormatError('Prop replacement supports GX model files laid out GJTL, POF0, GJCM, POF0 or GJCM, POF0')
 
 
+GX_NAMES=('.gj','_gj.bin')   # a GX model file, or a PRS-packed one unpacked (ItemModel.afs members, yasi_yasi_gj.prs)
+
+
+def bml_member(target):
+    """A model member of a BML: a root BML's, or (Episode I&II) one inside an area GSL."""
+    steps=target['locator']
+    return (len(steps)>=2 and steps[0]['op']=='file' and steps[-1]['op']=='bml' and steps[-1].get('part')=='model'
+            and all(s['op']=='slice' and s.get('container')=='gsl' for s in steps[1:-1]))
+
+
+def packed_member(target):
+    """A PRS-packed GX model: a root .prs file or a PRS member of a root AFS (ItemModel.afs)."""
+    return [s['op'] for s in target['locator']] in (['file','prs'],['file','slice','prs'])
+
+
+def packed_bank(report,target):
+    """The texture file of a PRS-packed GX model: bound by position (model_export.candidate_banks), or its sibling
+    file <stem>_tex (yasi_yasi_gj.prs, yasi_yasi_tex.prs); None when none is known."""
+    from . import model_export as models
+    banks,positional=models.candidate_banks(report['assets'],target)
+    if banks and positional:return banks[0]
+    name=target['name'].lower()
+    if not name.endswith('_gj.bin'):return None
+    sibling=name[:-len('_gj.bin')]+'_tex.bin'
+    return next((a for a in report['assets'] if a['kind']=='GVM texture bank' and a['name'].lower()==sibling
+                 and a['parent'] is not None and report['assets'][a['parent']]['locator'][0].get('op')=='file'
+                 and [s['op'] for s in a['locator']]==['file','prs']),None)
+
+
+def plan_named(report,model_id,data,reader,banks,rig=False):
+    """A GX model whose texture list names textures of a GVM it does not own (model_export.candidate_banks, bound by
+    name): the list is kept, each GLB image is matched to the named texture with the same picture, and the model's
+    geometry and materials are rebuilt. New images are refused: the bank belongs to another model of the archive."""
+    from .model_export import gvm_names
+    from .textures import image as bank_image
+    def current(asset_id):
+        return reader.object(reader.edits[str(asset_id)]) if str(asset_id) in reader.edits else reader.read(asset_id,False)
+    stock_file=current(model_id)
+    head,gjcm=model_chunks(stock_file)
+    names=texture_names(parse(stock_file)[0]) if head else []
+    used=[t for t in drawn_faces(gjcm,rig) if t is not None]
+    bank=next((b for b in banks if sr.gvm_layout(current(b['id']))[1]>max(used,default=-1)),banks[0])
+    gvm=current(bank['id'])
+    if not names:   # no (or an empty) texture list: it draws with the archive's bank by number, as a shared list
+        owners=[a['name'] for a in report['assets'] if a['parent']==bank['parent'] and a['kind']=='Ninja model' and a['id']!=model_id]
+        return plan_shared(report,model_id,data,reader,bank['id'],users=owners,rig=rig)
+    in_bank={}
+    for i,n in enumerate(gvm_names(gvm)):
+        if n:in_bank.setdefault(n.lower().encode('latin-1'),i)
+    stock_images={}
+    for slot,name in enumerate(names):
+        index=in_bank.get(name.lower())
+        if index is None:continue
+        try:
+            picture=bank_image(gvm,index).convert('RGBA');stock_images.setdefault((picture.width,picture.height,picture.tobytes()),slot)
+        except FormatError:
+            pass
+    faces=drawn_faces(gjcm,rig)
+    asset=replacement.read_glb(data,skinned=rig)
+    if not asset.meshes:raise FormatError('Replacement GLB has no mesh')
+    materials,textures,notes=sr.convert_materials(asset,len(names),match=lambda im:stock_images.get((im.width,im.height,im.rgba)))
+    if textures:raise FormatError(f'This model draws with textures of {bank["name"]}, which another model of its archive owns: '
+                                  'give its materials the exported images (new images cannot be added)')
+    new_gjcm,cm_pointers,compiled,rig_info=build_gjcm(gjcm,asset,materials,rig)
+    out=head+chunk(b'GJCM',new_gjcm)+chunk(b'POF0',cw.pof0_encode(cm_pointers))
+    read=drawn_faces(new_gjcm,rig)
+    if len(read)!=compiled.triangles or any(t is not None and not 0<=t<len(names) for t in read):raise FormatError('Rebuilt prop does not read back')
+    from prs_encode import compress
+    if len(out)>DECODED_LIMIT:raise FormatError(f'Replacement model is {len(out):,} bytes; the import limit is {DECODED_LIMIT:,}')
+    if len(compress(out))>STORED_LIMIT:raise FormatError(f'Replacement model compresses above the {STORED_LIMIT:,}-byte import limit')
+    return {'model':model_id,'bank':bank['id'],'target':report['assets'][model_id]['name'],'bank_name':bank['name'],'file':out,'gvm':gvm,
+            'source_sha256':sha(stock_file),'bank_sha256':sha(gvm),'triangles':compiled.triangles,'meshes':compiled.meshes,
+            'textures':0,'materials':len(materials),'notes':notes,'nodes':len(nodes_of(gjcm)),'shared':True,
+            'stock_triangles':len(faces),'rig':rig_info}
+
+
 def plan_shared(report,model_id,data,reader,bank_id,users=(),rig=False):
     """Replacement of a prop that draws with a texture list its caller binds, not one of its own: the shared
     obj_lobby_main.GVM of the lobby decorations (r13-0x49B4 from PSO3_LoadObjLobbyMainGvm 801D0BA8, bound with
@@ -185,8 +261,8 @@ def plan_shared(report,model_id,data,reader,bank_id,users=(),rig=False):
     when it has one, is kept as it is (the game does not read it for these props)."""
     if type(model_id) is not int or not 0<=model_id<len(report['assets']):raise FormatError('Invalid model asset')
     target=report['assets'][model_id];steps=target['locator']
-    if target['kind']!='Ninja model' or not target['name'].lower().endswith('.gj'):raise FormatError('Select a GX prop model (.gj)')
-    member=target['depth']==1 and len(steps)==2 and steps[1]['op']=='bml' and steps[1].get('part')=='model'
+    if target['kind']!='Ninja model' or not target['name'].lower().endswith(GX_NAMES):raise FormatError('Select a GX prop model (.gj)')
+    member=bml_member(target) or packed_member(target)
     if not member and not (target['depth']==0 and len(steps)==1):raise FormatError('Prop replacement supports top-level .gj files and BML model members')
     bank=report['assets'][bank_id]
     if bank['kind']!='GVM texture bank':raise FormatError('The prop\'s texture file is not a GVM')
@@ -235,10 +311,21 @@ def plan(report,model_id,data,reader,project=None,bank_id=None,users=(),rig=Fals
     if type(model_id) is not int or not 0<=model_id<len(report['assets']):raise FormatError('Invalid model asset')
     target=report['assets'][model_id];steps=target['locator']
     if target['kind']!='Ninja model':raise FormatError('Select a GX prop model (.gj)')
-    if target['depth']==1 and len(steps)==2 and steps[0]['op']=='file' and steps[1]['op']=='bml' and steps[1].get('part')=='model':
+    if bml_member(target):
         bank=next((a for a in report['assets'] if a['parent']==target['parent'] and a['kind']=='GVM texture bank'
-                   and a['locator'][-1].get('ordinal')==steps[1].get('ordinal') and a['locator'][-1].get('part')=='texture'),None)
-        if bank is None:raise FormatError('This BML model has no texture member of its own; replacement cannot add textures to it')
+                   and a['locator'][-1].get('ordinal')==steps[-1].get('ordinal') and a['locator'][-1].get('part')=='texture'),None)
+        ep12=(report.get('identity') or {}).get('game')=='ep12'
+        if bank is None and not ep12:raise FormatError('This BML model has no texture member of its own; replacement cannot add textures to it')
+        if bank is None:   # Episode I&II: the GVM entry after the model in the same BML, bound by position
+            banks,positional=models.candidate_banks(report['assets'],target)
+            bank=banks[0] if banks and positional and banks[0]['parent']==target['parent'] else None
+            same=[b for b in banks if b['parent']==target['parent']] if not positional else []
+            if bank is None and same:   # bound by name (or by number) to another entry's GVM of the archive
+                return plan_named(report,model_id,data,reader,same,rig)
+        if bank is None:raise FormatError('No texture file is known for this model: its archive holds none and no loader names one')
+    elif packed_member(target) and target['name'].lower().endswith(GX_NAMES):
+        bank=packed_bank(report,target)
+        if bank is None:raise FormatError('No texture file is known for this model (no item uses it); replacement needs one')
     elif target['depth']==0 and len(steps)==1 and steps[0]['op']=='file':
         banks,positional=models.candidate_banks(report['assets'],target)
         bank=banks[0] if banks and positional else None
@@ -258,7 +345,7 @@ def plan(report,model_id,data,reader,project=None,bank_id=None,users=(),rig=Fals
     out=chunk(b'GJTL',new_gjtl)+chunk(b'POF0',cw.pof0_encode(tl_pointers))+chunk(b'GJCM',new_gjcm)+chunk(b'POF0',cw.pof0_encode(cm_pointers))
     new_gvm=sr.grow_gvm(gvm,textures) if textures else gvm
     verify(out,new_gvm,compiled.triangles,rig)
-    if target['depth']==1:
+    if target['depth']>=1:
         from prs_encode import compress
         for label,blob in (('model',out),('texture',new_gvm)):
             if len(blob)>DECODED_LIMIT:raise FormatError(f'Replacement {label} is {len(blob):,} bytes; the import limit is {DECODED_LIMIT:,}')

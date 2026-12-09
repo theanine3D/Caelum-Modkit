@@ -787,7 +787,7 @@ def ep12_field_npcs(report):
     with the GVM member of the same entry, and every npc_XNN_data.rel with its n_XNN*_body.gvm (one per code on the
     four builds). The same rules as field_npcs read them: BML model / texture member by ordinal, REL first root,
     textures bound by position. Copies of these files inside GSL archives are not listed (a GSL copy wins while its
-    area is loaded; Build Changed Files writes them, phase 5)."""
+    area is loaded; Build Modpack writes them, ep12_files)."""
     roots = [a for a in report["assets"][:report["assets_count"]] if a["depth"] == 0]
     by_name = {a["name"].lower(): a for a in roots}
     rows = []
