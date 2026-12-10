@@ -5,7 +5,9 @@ A placement's model, as the rest of the Modkit already links them:
   from Angle X), exported like the NPCs tab does (character_catalog.npc_assembly + character_gltf, rest pose);
 - object sets: the Props tab's model for the class (props.catalog rows, (area, type id)), with its texture bank,
   exported like Export glTF… does (model_export). Episode I&II classes draw the catalog's parts (props_ep12.json: a
-  warp is its base and its beam), each model a child of the placement.
+  warp is its base and its beam; checked against pso-decomp by tools/make_props_ep12_decomp.py), each model a child
+  of the placement; a class that picks its model from its set data (a lazer fence's length, a Lobby decoration's
+  number) draws the one the record picks.
 Placements with no known model (story characters placed by scripts, Episode I&II enemies and NPCs, object types
 whose code names no prop file) keep their arrow, and the export says how many.
 
@@ -184,7 +186,7 @@ class Models:
         self.report, self.project, self.set_name, self.kind = report, project, set_name, kind
         self.qs = qs
         self.field_npcs = self.prop_rows = None
-        self.prop_by_model = {}
+        self.prop_by_model, self.prop_picks = {}, {}
         self.glbs = {}
 
     def _npcs(self):
@@ -205,6 +207,7 @@ class Models:
             try:
                 catalog = props.catalog(self.report, self.project)
                 self.prop_by_model = catalog["rows"]
+                self.prop_picks = {tuple(cls): pick for cls, pick in catalog.get("picks", {}).items()}
                 for cls, ids in catalog.get("parts", {}).items():
                     if ids:
                         self.prop_rows[tuple(cls)] = list(ids)
@@ -244,11 +247,11 @@ class Models:
                     "models": [entry["model_name"]], "exact": True}
         self._props()
         cls = (area, record["type"])
-        parts = self.prop_rows.get(cls)
+        parts = self._prop_ids(cls, record)
         if not parts:
             return None
         every = self.prop_all.get(cls, [])
-        exact = len(every) <= 1 or len(parts) > 1 or _picked_model(self.report, cls, every) is not None
+        exact = cls in self.prop_picks or len(every) <= 1 or len(parts) > 1 or _picked_model(self.report, cls, every) is not None
         shown = parts if exact else every
         assets = self.report["assets"]
         files = []
@@ -259,6 +262,17 @@ class Models:
                 files.append(name)
         return {"tab": "Props", "target": shown[0], "file": ", ".join(files),
                 "models": [assets[m]["name"].rsplit("/", 1)[-1] for m in shown], "exact": exact}
+
+    def _prop_ids(self, cls, record):
+        """The model asset ids a placement of the class draws: the choice its record picks (props_ep12.json "pick",
+        props.pick_value; an empty choice draws nothing), else the class's parts."""
+        if cls in self.prop_picks:
+            from . import props
+            rule, choices = self.prop_picks[cls]
+            key = props.pick_value(rule, record)
+            if key in choices:
+                return list(choices[key])
+        return self.prop_rows.get(cls)
 
     @staticmethod
     def parts(key):
@@ -276,7 +290,8 @@ class Models:
             side = npc_links.side_of(self.set_name)
             index = npc_links.entry_for(self._npcs(), cls, side, npc_links.model_number(cls, side, record["angle"][0]))
             return None if index is None else ("npc", index)
-        ids = self._props().get((area, record["type"]))
+        self._props()
+        ids = self._prop_ids((area, record["type"]), record)
         if not ids:
             return None
         return ("prop", ids[0]) if len(ids) == 1 else ("parts", tuple(ids))

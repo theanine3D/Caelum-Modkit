@@ -25,6 +25,7 @@ Only the parts carry the class; every other model of the file is listed too, and
 listed under OTHER_GROUP.
 """
 import json
+import math
 from functools import lru_cache
 from pathlib import Path
 
@@ -302,10 +303,40 @@ def _bank(report, roots, file_id, member, loaded):
     return None, None, False
 
 
+def _roots_ep12(report):
+    """Root files by name, then the members of the area GSL archives for the names no root file has (the game opens
+    a GSL member by name like a disc file: the Lab doors and warp, the jungle and seabed fish)."""
+    out = _roots(report)
+    assets = report['assets']
+    for a in assets:
+        parent = a.get('parent')
+        if a['depth'] == 1 and parent is not None and assets[parent]['name'].lower().endswith('.gsl'):
+            out.setdefault(a['name'].rsplit('/', 1)[-1].lower(), a)
+    return out
+
+
+def pick_value(rule, record):
+    """The choice key a placement's record selects in a "pick" rule of props_ep12.json (the class's own reading of its
+    set data: WORK 1-3 are set_params[0..2], signed; Scale X/Y/Z truncated toward zero), as a string."""
+    field = rule['field']
+    if field.startswith('work'):
+        value = int(record['work'][int(field[4:])])
+        value = value - (1 << 32) if value >= 1 << 31 else value
+    else:
+        value = int(float(record['scale']['xyz'.index(field[-1])]))
+    if 'mask' in rule:value &= rule['mask']
+    if rule.get('abs'):value = abs(value)
+    if 'mod' in rule:value = int(math.fmod(value, rule['mod']))
+    if 'clamp' in rule:value = max(rule['clamp'][0], min(rule['clamp'][1], value))
+    return str(value)
+
+
 def _catalog_ep12(report, project=None):
-    """The Episode I&II catalog (props_ep12.json): rows per model of each prop file, the classes on the models they draw."""
-    roots = _roots(report);spec = data('ep12')
-    rows, files, parts, groups = {}, {}, {}, []
+    """The Episode I&II catalog (props_ep12.json): rows per model of each prop file, the classes on the models they draw.
+    'picks': {(area, type id): (rule, {choice key: [model asset ids]})} for the classes that pick their models from
+    the placement's fields (pick_value)."""
+    roots = _roots_ep12(report);spec = data('ep12')
+    rows, files, parts, groups, picks = {}, {}, {}, [], {}
 
     def add_file(group, file_name, loaded, load, how):
         asset = roots.get(file_name.lower())
@@ -327,15 +358,26 @@ def _catalog_ep12(report, project=None):
             files[asset['id']].append(m['id'])
         return asset
 
+    def drawn_ids(group, names, file_names, banks, load):
+        by_name = {}
+        for file_name in file_names:   # a class may draw models of several files (TOKeyGenericSw: body and light)
+            asset = add_file(group, file_name, banks, load['load_name'], load['how'])
+            if asset is not None:
+                for i in files[asset['id']]:by_name.setdefault(report['assets'][i]['name'].lower(), i)
+        return [by_name[p.lower()] for p in names if p.lower() in by_name], bool(by_name)
+
     for load in spec['loads']:
-        asset = add_file(load['group'], load['files'][0], load['banks'], load['load_name'], load['how'])
-        if asset is None:continue
-        by_name = {report['assets'][i]['name'].lower(): i for i in files[asset['id']]}
-        drawn = [by_name[p.lower()] for p in load['parts'] if p.lower() in by_name]
+        drawn, found = drawn_ids(load['group'], load['parts'], load['files'], load['banks'], load)
+        if not found:continue   # a file of another disc version
+        choices = {}
+        if load.get('pick'):
+            for key, choice in load['pick']['choices'].items():
+                choices[key] = drawn_ids(load['group'], choice['parts'], choice['files'], choice.get('banks', load['banks']), load)[0]
         for t in load['classes']:
             cls = (load['area'], t)
             parts.setdefault(cls, drawn)
-            for i in drawn:
+            if load.get('pick'):picks.setdefault(cls, (load['pick'], choices))
+            for i in drawn + [i for ids in choices.values() for i in ids]:
                 if cls not in rows[i]['classes']:rows[i]['classes'].append(cls)
     for entry in spec['unlinked']:
         add_file(OTHER_GROUP, entry['file'], entry['banks'], 'no object type', 'a prop file (bm_obj_* / bm_fs_* / fs_obj_* / ...) that no object '
@@ -357,7 +399,7 @@ def _catalog_ep12(report, project=None):
             group = max(counts, key=lambda r: (counts[r], -EP12_GROUPS.index(r)))
             for i in model_ids:rows[i]['group'] = group
     groups = sorted({r['group'] for r in rows.values()}, key=lambda g: EP12_GROUPS.index(g) if g in EP12_GROUPS else len(EP12_GROUPS))
-    return {'rows': rows, 'files': files, 'groups': groups, 'parts': parts, 'placements': placed_}
+    return {'rows': rows, 'files': files, 'groups': groups, 'parts': parts, 'picks': picks, 'placements': placed_}
 
 
 def title(report, row):
