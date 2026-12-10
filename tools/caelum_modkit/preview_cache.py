@@ -19,13 +19,19 @@ _parsers=hashlib.sha256(b''.join(Path(__file__).with_name(name).read_bytes() for
     ('props.py','prop_rig.py','character_motion.py','model_export.py','scene_parts.py','scene_placement.py','scene_collision.py','collision_move.py','preview.py','ninja_reader.py','character_assembly.py','character_catalog.py','formats.py','textures.py'))).digest()
 
 
+def _plain(value):
+    """JSON form of the values an entry can carry besides JSON types: bytes as hex (a quest look's or save file's
+    character record, serialized_visual), anything else as its repr."""
+    return bytes(value).hex() if isinstance(value,(bytes,bytearray,memoryview)) else repr(value)
+
+
 def key(report,kind,entry,dependencies=()):
     path=Path(report['source']).resolve()
     helpers=[]
     for name in ('gvm_bridge','character_bridge'):
         helper=native.bridge_path(name)
         helpers.append(source_stamp(helper) if helper.is_file() else None)
-    return (str(path),source_stamp(path),tuple(report['identity'][k] for k in IDENTITY),_parsers,tuple(helpers),kind,json.dumps(entry,sort_keys=True),tuple(dependencies))
+    return (str(path),source_stamp(path),tuple(report['identity'][k] for k in IDENTITY),_parsers,tuple(helpers),kind,json.dumps(entry,sort_keys=True,default=_plain),tuple(dependencies))
 
 
 def size(value,seen=None):

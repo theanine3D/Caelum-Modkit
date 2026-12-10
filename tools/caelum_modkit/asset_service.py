@@ -15,6 +15,18 @@ from .formats import LIMIT, FormatError, span, prs_decode, bml_decode, pae_paylo
 IDENTITY = ('disc_id', 'revision', 'fst_sha256', 'header_sha256')
 
 
+_REAL = {}
+
+
+def real_path(source):
+    """Path(source).resolve(), remembered per source string (the stamp check on every read still sees a changed
+    file)."""
+    path = _REAL.get(source)
+    if path is None:
+        path = _REAL[source] = Path(source).resolve()
+    return path
+
+
 def source_stamp(path):
     s=path.stat()
     return (s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_dev,s.st_ino)
@@ -94,7 +106,7 @@ class AssetService:
 
     def resolve(self,report,asset_id,*,limit=LIMIT):
         asset=report['assets'][asset_id];steps=asset['locator']
-        path=Path(report['source']).resolve();stamp=source_stamp(path)
+        path=real_path(report['source']);stamp=source_stamp(path)
         identity=tuple(report['identity'][k] for k in IDENTITY)
         disc=self.session(path,stamp)
         if tuple(disc.identity[k] for k in IDENTITY)!=identity:

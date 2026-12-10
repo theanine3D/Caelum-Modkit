@@ -41,7 +41,9 @@ def table():
     return json.loads(Path(__file__).with_name('quest_ops.json').read_text(encoding='utf-8'))
 
 
+@lru_cache(None)
 def ops():
+    """{opcode: (name, decoder)}, built once (read-only: callers must not change it)."""
     t = table();return {int(k, 16): (v[0], v[1]) for k, v in t['ops'].items()}
 
 
@@ -130,8 +132,8 @@ class Script:
             out += seg[:keep]
             if kept_end < b:out.append(Instruction(kept_end, None, DATA, None, [('x', self.code[kept_end:b])], b))
         if not any(i.name != DATA for i in out):raise linear
-        self.data_labels = sorted(n for n, o in enumerate(self.labels) if o != 0xFFFFFFFF
-                                  and any(i.name == DATA and i.pc == o for i in out))
+        data_starts = {i.pc for i in out if i.name == DATA}
+        self.data_labels = sorted(n for n, o in enumerate(self.labels) if o != 0xFFFFFFFF and o in data_starts)
         return out
 
     def _one(self, pc):

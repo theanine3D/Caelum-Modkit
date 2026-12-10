@@ -26,16 +26,31 @@ CAPABILITIES = [
     {"format": "Scene render/set/collision REL", "read": "fmt2 sections/instances, one GLB with collision, lighting, fog and texture animation", "write": "Scene GLB import: textures, vertex colours, UVs, positions, reshaped / new / deleted objects, collision, lighting and fog", "gate": "Game-checked on PAL scenes; quest-spawned objects live in placement sets (Quests)"},
     {"format": "Motion / PAE / TAM", "read": "player, town NPC and meka motions; PAE embedded GVMs; texture animation", "write": "motions through character / NPC glTF imports; PAE textures; texture animation through the scene GLB", "gate": "Motions keep their bone count and frame layout; PAE bank size unchanged"},
     {"format": "ADX/ACX/MusyX/Sofdec", "read": "stream headers/bank discovery; built-in player", "write": "Import WAV for music, voice and jingles; sound-effect samples; loop points", "gate": "16-bit PCM at the stream's rate and channels (FFmpeg converts others); Sofdec movies read-only"},
-    {"format": "Cards", "read": "700 x 0x128 records and complete sentinel/tail", "write": "stats, names and existing ability slots (Edit → Card Stats…); models through the Creatures and Items tabs", "gate": "IDs read-only; no new ability slots or cards"},
-    {"format": "NPC appearances", "read": "documented 0x50 records; assembled with the game's loader routines", "write": "textures, hair/cap shapes and proportion shape keys through Character glTF; new NPCs in the free NPC slots", "gate": "The records themselves (part choices, colours) are read-only"},
-    {"format": "AIPrm personalities", "read": "30 verified named/faction record sets; signed parameters and recipe references", "write": "score/strategy/probability parameters; source-region-bound raw override", "gate": "Combo references, names, faction and record ordering read-only; full battle/planner acceptance pending"},
+    {"format": "Cards", "games": ("ep3",), "read": "700 x 0x128 records and complete sentinel/tail", "write": "stats, names and existing ability slots (Edit → Card Stats…); models through the Creatures and Items tabs", "gate": "IDs read-only; no new ability slots or cards"},
+    {"format": "NPC appearances", "games": ("ep3",), "read": "documented 0x50 records; assembled with the game's loader routines", "write": "textures, hair/cap shapes and proportion shape keys through Character glTF; new NPCs in the free NPC slots", "gate": "The records themselves (part choices, colours) are read-only"},
+    {"format": "AIPrm personalities", "games": ("ep3",), "read": "30 verified named/faction record sets; signed parameters and recipe references", "write": "score/strategy/probability parameters; source-region-bound raw override", "gate": "Combo references, names, faction and record ordering read-only; full battle/planner acceptance pending"},
     {"format": "Other battle/parameter tables", "read": "profile-based discovery; existing validators", "write": "export raw only", "gate": "Typed schemas, counts, IDs and pointer fixups not written yet"},
-    {"format": "Battle map grids/index", "read": "156 indexed maps per language; pinned PAL E/F/G/J/S and USA/Japan E/J", "write": "floor/blocked cells, start tiles and random spots with paired index updates", "gate": "Border/special cells, dimensions, cameras and text read-only"},
-    {"format": "Map battle rules", "read": "20-byte map-specific default table", "write": "12 bounded existing override fields; inherit preserved; normal region-bound map PRS", "gate": "All-inherit maps, dialogue and reserved bytes read-only"},
-    {"format": "Map CPU opponents", "read": "three stock deck/AI slots and CPU player mapping", "write": "15-byte names; same-faction Story Character swaps and card pools; global/embedded AI selection and map AI tables", "gate": "Existing 24 normal SC identities only; levels, player layout and boss/special decks read-only"},
-    {"format": "TextCard", "read": "pinned PAL/USA/Japan E/F/G/J/S files; 753 IDs plus sentinel/trailer", "write": "existing translated pages; stock tokens/newlines and per-run byte budgets; region-bound raw overrides", "gate": "Observed glyphs only; no new pages or translations"},
-    {"format": "Other text/quests", "read": "UI, dice, status and shop text; chapter scripts, dialogue, descriptors and placement sets", "write": "UI / dice / status / shop text; quest scripts (assembled), dialogue, chapter descriptors, placements, new chapters", "gate": "Glyphs the fonts have; script labels and relocation checked when assembling"},
+    {"format": "Battle map grids/index", "games": ("ep3",), "read": "156 indexed maps per language; pinned PAL E/F/G/J/S and USA/Japan E/J", "write": "floor/blocked cells, start tiles and random spots with paired index updates", "gate": "Border/special cells, dimensions, cameras and text read-only"},
+    {"format": "Map battle rules", "games": ("ep3",), "read": "20-byte map-specific default table", "write": "12 bounded existing override fields; inherit preserved; normal region-bound map PRS", "gate": "All-inherit maps, dialogue and reserved bytes read-only"},
+    {"format": "Map CPU opponents", "games": ("ep3",), "read": "three stock deck/AI slots and CPU player mapping", "write": "15-byte names; same-faction Story Character swaps and card pools; global/embedded AI selection and map AI tables", "gate": "Existing 24 normal SC identities only; levels, player layout and boss/special decks read-only"},
+    {"format": "TextCard", "games": ("ep3",), "read": "pinned PAL/USA/Japan E/F/G/J/S files; 753 IDs plus sentinel/trailer", "write": "existing translated pages; stock tokens/newlines and per-run byte budgets; region-bound raw overrides", "gate": "Observed glyphs only; no new pages or translations"},
+    {"format": "Other text/quests", "games": ("ep3",), "read": "UI, dice, status and shop text; chapter scripts, dialogue, descriptors and placement sets", "write": "UI / dice / status / shop text; quest scripts (assembled), dialogue, chapter descriptors, placements, new chapters", "gate": "Glyphs the fonts have; script labels and relocation checked when assembling"},
 ]
+# Episode I&II rows in place of the Episode III ones the game does not have (cards, battle maps, card text) or that
+# read differently there; the other rows hold for both games.
+CAPABILITIES_EP12 = [
+    {"format": "NPC appearances", "read": "documented 0x50 records of npcplayerchar.dat / gameshowchar.dat; assembled with this build's loader tables", "write": "textures, hair/cap shapes and proportion shape keys through Character glTF", "gate": "The records themselves (part choices, colours) are read-only"},
+    {"format": "Quests", "read": "quest and area scripts (Episode I&II opcode table), dialogue, placement sets and quest placement files", "write": "quest scripts (assembled), dialogue, placements", "gate": "Script labels and relocation checked when assembling"},
+    {"format": "Creatures and items", "read": "enemy and boss archives of the game's resource descriptors; ItemPMT weapons, shields and mags", "write": "model, texture and motion replacement through glTF", "gate": "Unanimated GX items only by Replace Item Model; parameter tables read-only"},
+]
+
+
+def capabilities(game):
+    """The Audit tab's format rows for a game ('ep3' / 'ep12')."""
+    if game != "ep12":
+        return CAPABILITIES
+    rows = [c for c in CAPABILITIES if "ep12" in c.get("games", ("ep3", "ep12"))]
+    return rows + CAPABILITIES_EP12
 
 
 class Cancelled(Exception):

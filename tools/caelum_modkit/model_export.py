@@ -536,6 +536,25 @@ def stem(name):
 GAME_BANKS = {"bm_map_cyber": "map_cyber", "fd_obj804_gorl03_dai": "fd_obj804_gorl03"}
 
 
+_BANKS = {}
+
+
+def _bank_index(assets):
+    """({stem: [GVM banks]}, {parent: [GVM banks]}) in catalog order, built once per asset list and length (a project
+    appends its new files to the same list)."""
+    key = (id(assets), len(assets))
+    index = _BANKS.get(key)
+    if index is None or index[0] is not assets:
+        by_stem, by_parent = {}, {}
+        for a in assets:
+            if a["kind"] == "GVM texture bank":
+                by_stem.setdefault(stem(a["name"]), []).append(a)
+                by_parent.setdefault(a["parent"], []).append(a)
+        _BANKS.clear()
+        index = _BANKS[key] = (assets, by_stem, by_parent)
+    return index[1], index[2]
+
+
 def candidate_banks(assets, model):
     """(banks, positional): GVM banks to search for a model's textures.
 
@@ -557,12 +576,12 @@ def candidate_banks(assets, model):
         # bank per area for all its variants: map_ancient03_03n.rel -> map_ancient03.gvm, map_aancient03_03n.rel ->
         # map_aancient03.gvm. A scene whose own name is a bank (map_lobby_01) keeps it.
         area = re.fullmatch(r"(map_[a-z]+\d*)_\d+", name)
-        if area and not any(a["kind"] == "GVM texture bank" and stem(a["name"]) == name for a in assets):
+        if area and not _bank_index(assets)[0].get(name):
             name = area.group(1)
-    named = [a for a in assets if a["kind"] == "GVM texture bank" and stem(a["name"]) == name]
+    by_stem, by_parent = _bank_index(assets)
+    named = list(by_stem.get(name, ()))
     named.sort(key=lambda a: (a["parent"] != model["parent"], a["depth"]))
-    siblings = [a for a in assets if model["parent"] is not None and a["parent"] == model["parent"]
-                and a["kind"] == "GVM texture bank" and a not in named]
+    siblings = [a for a in by_parent.get(model["parent"], ()) if a not in named] if model["parent"] is not None else []
     return named[:1] + siblings, bool(named)
 
 

@@ -33,6 +33,10 @@ HELP = {
 The list is split into City scenes (the town), Lobby scenes (the online lobbies,
 soccer fields and card lobbies; Custom Lobbies holds the lobbies your project adds)
 and Battle scenes (the card-battle stages). A search opens the groups it matches.
+On an Episode I&II disc the groups are the game's areas (Forest, Caves, Mines, Ruins, the
+bosses, VR Temple, VR Spaceship, Central Control Area, Control Tower, Seabed, lobbies and
+Battle mode stages), with a node per floor of the game's scene tables; a floor holds its
+normal and Ultimate files. Scene tables holds the fog, light and indirect-texture tables.
 
 EDIT A SCENE IN BLENDER
 1. Select the scene's render file (a name ending in n.rel) and press Export: glTF….
@@ -255,6 +259,13 @@ Selecting a field NPC lists where the story chapters and the free-battle city pl
 NPC sets of …"), and the Related list has one row per placement: double-click opens the Placements window at
 that NPC (with a project open; otherwise its set in the Quests tab). In the Placements window, Open NPC Model
 comes back here. Scientists and aides pick their model from the placement's Angle X, as the game does.
+Selecting a named appearance lists in Related the quest scripts that create it as an NPC player (one row
+per script, its language copies folded into one): double-click opens the script in the Quests tab. On
+Episode III these are the story chapters' city scripts, on Episode I&II the quests that bring the NPC.
+On Episode I&II a quest can also draw an NPC it creates with a look of its own, which can be another
+character entirely (Soul of Steel draws TACHIBANA as SAKON; Seat of the Heart puts MARVEL in HOPKINS's
+place). These looks are listed under Quest appearances (preview and export only; search finds them by
+the NPC they replace too), and the NPC's Related list has a "Replaced by" row that leads to the look.
 
 REPLACING A FIELD NPC'S MODEL (Import Character glTF…)
 For field NPCs (citizens, soldiers, scientists, aides, governors, secretary, walking mekas, and the
@@ -564,7 +575,10 @@ III does not use - skip them when modding). Expand All / Collapse All (or + / -)
 Game parameter tables: particle effect tables (particleentry*.dat), the Episode I/II enemy, item, technique and mag
 tables the engine still carries (with the Battle and Challenge mode stages), map-name tables and item model tables. Card pictures
 and story character textures are in Textures, episode and tutorial dialogue and the chat word lists in Text, battle
-cameras and CPU combo recipes in Battles, and fog, light and placement tables in Scenes.""",
+cameras and CPU combo recipes in Battles, and fog, light and placement tables in Scenes.
+On an Episode I&II disc the subcategories are that game's own tables: Particle effects, Enemy parameters, Item
+and technique tables, Item drop tables, Map data (one node per area, as in Scenes), Battle and Challenge modes
+and Other game data. The tables the Episode III list calls leftovers are in use there.""",
 }
 
 VIEW_ONLY = """Nothing in this tab can be edited yet. You can browse, preview and export what's here (Preview 3D, \

@@ -154,9 +154,15 @@ class Dol:
         firsts = set(self.string_addresses(names[0]))
         if not firsts:
             return None, None
-        for at in range(0, len(self.data) - 4 * len(names) + 1, 4):
-            if struct.unpack_from(">I", self.data, at)[0] not in firsts:
-                continue
+        limit = len(self.data) - 4 * len(names)
+        hits = set()   # word-aligned offsets holding a pointer to the first name (bytes.find: no per-word unpacking)
+        for first in firsts:
+            needle, at = struct.pack(">I", first), 0
+            while (at := self.data.find(needle, at)) >= 0:
+                if at % 4 == 0 and at <= limit:
+                    hits.add(at)
+                at += 1
+        for at in sorted(hits):
             address = next((a + at - o for o, a, s in self.sections if o <= at < o + s), None)
             if address is None:
                 continue

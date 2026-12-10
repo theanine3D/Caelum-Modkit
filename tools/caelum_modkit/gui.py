@@ -20,7 +20,7 @@ from .props_tab import PropsTab
 from .cards_tab import CardsTab
 from .audio_tab import AudioTab, MUSIC_ACTIONS
 from . import VERSION
-from .catalog import CAPABILITIES, Cancelled, atomic_json, resolve
+from .catalog import CAPABILITIES, Cancelled, atomic_json, capabilities, resolve
 from .index_cache import load_index
 from .formats import FormatError
 from .preview import mesh_preview
@@ -916,7 +916,8 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                 continue
             needs_project = needs_project or action["project"]
             if action["name"] in CHARACTER_ACTIONS:
-                relevant = self.selected_npc is not None and self.characters is not None
+                relevant = self.selected_npc is not None and self.characters is not None and not (
+                    self.selected_npc[0] == "nqa" and action["name"] == "Import Character glTF…")
             elif action["name"] in MUSIC_ACTIONS:
                 relevant = self.music_relevant(action["name"])
             else:
@@ -964,7 +965,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
     def can_do(self, asset):
         """The list's "You can" column: the action groups that apply to an asset (View, Export, Import, Replace,
         Edit), "Export raw only" when only the raw export does, cached per catalog and project."""
-        category = self.category() if hasattr(self, "tabs") else None
+        category = getattr(self, "refresh_tab", None) or (self.category() if hasattr(self, "tabs") else None)
         key = (id(self.report), id(self.project), category, id(self.card_models))
         if getattr(self, "can_do_key", None) != key:
             self.can_do_key, self.can_do_cache = key, {}
@@ -1078,6 +1079,9 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             return
         if isinstance(target, tuple) and target[0] == "appearance":
             self.go_to_appearance(target[1])
+            return
+        if isinstance(target, tuple) and target[0] == "quest_look":
+            self.go_to_appearance(target[1], "nqa")
             return
         if isinstance(target, tuple) and target[0] == "field_npc":
             self.go_to_field_npc(target[1])
@@ -1492,6 +1496,17 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                             if chosen and self.tree.exists(chosen[0]):
                                 self.tree.selection_set(chosen[0]);self.tree.see(chosen[0]);self.selection()
                     continue
+                if kind == "npc_quests":
+                    key, data = value
+                    if key == getattr(self, "npc_quests_building", None):
+                        self.npc_quests_building = None
+                        self.npc_quests_key, self.npc_quests_cache = key, data
+                        if self.category() == "NPCs":
+                            chosen = self.tree.selection()   # keep the row the user picked meanwhile
+                            self.refresh()
+                            if chosen and self.tree.exists(chosen[0]):
+                                self.tree.selection_set(chosen[0]);self.tree.see(chosen[0]);self.selection()
+                    continue
                 if kind in ("characters", "characters_error"):
                     if value[0] is self.report:
                         self.characters_building = None
@@ -1639,6 +1654,14 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         return None
 
     def refresh(self):
+        """Refill the open tab's list. The tab is read once here for can_do (a Tk round trip per row otherwise)."""
+        self.refresh_tab = self.category() if hasattr(self, "tabs") else None
+        try:
+            return self.refresh_list()
+        finally:
+            self.refresh_tab = None
+
+    def refresh_list(self):
         if not hasattr(self, "tree"):
             return
         self.imported_selection = None
@@ -1677,7 +1700,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             return
         if category == "Audit":
             self.count.set(f"{len(self.report['issues']):,} diagnostics")
-            for i, cap in enumerate(CAPABILITIES):
+            for i, cap in enumerate(capabilities(game_profiles.game(self.report))):
                 self.tree.insert("", "end", iid="cap" + str(i), text=cap["format"], values=(cap["read"], "", cap["write"]))
             identity = self.report.get("identity", {})
             self.write_details("\n".join(line for line in (
@@ -2203,13 +2226,22 @@ class Modkit(PropsTab, CardsTab, AudioTab):
     def list_parameters(self, rows, types, query):
         """Parameters tab: one subcategory per kind of table (asset_info.PARAMETER_GROUPS); Episode I/II leftovers sit
         in their own, closed, group at the end so they are easy to skip. A search opens the groups it matches."""
-        from .asset_info import PARAMETER_GROUPS, parameter_group
+        from .asset_info import PARAMETER_GROUPS, EP12_PARAMETER_GROUPS, EP12_SCENE_GROUPS, parameter_group
+        from .asset_info import ep12_parameter_group, ep12_scene_floor
         self.count.set(f"{len(rows):,} assets")
+        ep12 = game_profiles.is_ep12(self.report)
+        groups = EP12_PARAMETER_GROUPS if ep12 else PARAMETER_GROUPS
         by_group = {}
         for asset in rows:
-            by_group.setdefault(parameter_group(asset, types[asset["id"]]), []).append(asset)
+            key = ep12_parameter_group(asset) if ep12 else parameter_group(asset, types[asset["id"]])
+            by_group.setdefault(key, []).append(asset)
         self.parameter_groups = {}
-        for n, (key, title, note, opened, _) in enumerate(PARAMETER_GROUPS):
+        def add(parent, asset):
+            kind = types[asset["id"]].replace(" (Episode I/II)", "") if ep12 else types[asset["id"]]
+            self.tree.insert(parent, "end", iid=str(asset["id"]), text=asset["name"],
+                             values=(kind, f"{asset['size']:,}",
+                                     "Modified" if self.project and self.asset_modified(asset["id"]) else self.can_do(asset)))
+        for n, (key, title, note, opened, _) in enumerate(groups):
             members = by_group.get(key, [])
             if not members:
                 continue
@@ -2217,10 +2249,25 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             self.parameter_groups[iid] = key
             self.tree.insert("", "end", iid=iid, text=f"{title} ({len(members)})", values=(note, "", ""),
                              open=opened or bool(query))
+            if key != "maps":
+                for asset in members:
+                    add(iid, asset)
+                continue
+            # Episode I&II map files: a node per area of the Scenes tab (EP12_SCENE_GROUPS), the name tables last
+            by_area = {}
             for asset in members:
-                self.tree.insert(iid, "end", iid=str(asset["id"]), text=asset["name"],
-                                 values=(types[asset["id"]], f"{asset['size']:,}",
-                                         "Modified" if self.project and self.asset_modified(asset["id"]) else self.can_do(asset)))
+                floor = ep12_scene_floor(asset)
+                by_area.setdefault(floor[0] if floor else None, []).append(asset)
+            for area, area_title, _, _, _ in EP12_SCENE_GROUPS:
+                if by_area.get(area):
+                    sub = f"pga{area}"
+                    self.parameter_groups[sub] = key
+                    self.tree.insert(iid, "end", iid=sub, text=f"{area_title} ({len(by_area[area])})", values=("", "", ""),
+                                     open=bool(query))
+                    for asset in by_area[area]:
+                        add(sub, asset)
+            for asset in by_area.get(None, []):
+                add(iid, asset)
 
     def list_character_files(self, rows, types, query):
         """Characters tab: subcategories by what a file holds (asset_info.CHARACTER_GROUPS); the files no code or data
@@ -2268,6 +2315,8 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         from .asset_info import SCENE_GROUPS, scene_group
         from . import new_lobbies
         self.count.set(f"{len(rows):,} assets")
+        if game_profiles.is_ep12(self.report):
+            return self.list_ep12_scene_files(rows, types, query)
         by_group = {}
         for asset in rows:
             by_group.setdefault(scene_group(asset), []).append(asset)
@@ -2316,6 +2365,43 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                 if self.tree.exists(str(asset["id"])):
                     continue   # already under Custom stages
                 add(iid, asset)
+
+    def list_ep12_scene_files(self, rows, types, query):
+        """Scenes tab on an Episode I&II disc: one subcategory per area (asset_info.EP12_SCENE_GROUPS), a node per floor
+        (EP12_SCENE_FLOORS: a row of the game's scene tables) where an area has several, its files (normal and
+        Ultimate maps) under it."""
+        from .asset_info import EP12_SCENE_GROUPS, EP12_SCENE_FLOORS, ep12_scene_floor, scene_group
+        by_group, by_floor = {}, {}
+        for asset in rows:
+            by_group.setdefault(scene_group(asset, "ep12"), []).append(asset)
+            floor = ep12_scene_floor(asset)
+            if floor:
+                by_floor.setdefault(floor[1], []).append(asset)
+        self.scene_groups = {}
+        def add(parent, asset):
+            self.tree.insert(parent, "end", iid=str(asset["id"]), text=asset["name"],
+                             values=(types[asset["id"]], f"{asset['size']:,}",
+                                     "Modified" if self.project and self.asset_modified(asset["id"]) else self.can_do(asset)))
+        for key, title, note, opened, _ in EP12_SCENE_GROUPS:
+            members = by_group.get(key, [])
+            if not members:
+                continue
+            iid = "sgr" + key
+            self.scene_groups[iid] = ("group", key)
+            self.tree.insert("", "end", iid=iid, text=f"{title} ({len(members)})", values=(note, "", ""), open=opened or bool(query))
+            floors = [f for f in EP12_SCENE_FLOORS if f[0] == key and by_floor.get(f[1])]
+            if len(floors) < 2:
+                for asset in members:
+                    add(iid, asset)
+                continue
+            for floor in floors:
+                sub = f"sgf{floor[1]}"
+                self.scene_groups[sub] = ("floor", floor[1])
+                files = by_floor[floor[1]]
+                maps = ", ".join(m for m in floor[3:] if m)
+                self.tree.insert(iid, "end", iid=sub, text=f"{floor[2]} ({len(files)})", values=(maps, "", ""), open=bool(query))
+                for asset in files:
+                    add(sub, asset)
 
     def list_custom_cities(self, parent, add, files, query):
         """Scenes tab: the city scenes this project adds (new_cities: Chapter window > City scene), under "Custom cities"
@@ -2415,8 +2501,18 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             self.show_related(None)
             self.update_controls()
             return
-        if what == "group":
-            about = next((g for g in SCENE_GROUPS if g[0] == key), None)
+        if what == "floor":   # Episode I&II: a floor of an area group
+            from .asset_info import EP12_SCENE_FLOORS
+            floor = next(f for f in EP12_SCENE_FLOORS if f[1] == key)
+            about = (f"{floor[2]}: area {floor[1]} of the game's scene tables, map {floor[3]} (Ultimate: {floor[4]})."
+                     if floor[4] else f"{floor[2]}: area {floor[1]} of the game's scene tables, map {floor[3]}.")
+            self.write_details(about + "\n\n"
+                               "Each layout variant (_00, _01, ...) has its own render file (n.rel), collision (c.rel), "
+                               "routes (r.rel) and effect files; select a render file to preview or export it.")
+        elif what == "group":
+            from .asset_info import EP12_SCENE_GROUPS
+            groups = EP12_SCENE_GROUPS if game_profiles.is_ep12(self.report) else SCENE_GROUPS
+            about = next((g for g in groups if g[0] == key), None)
             self.write_details(about[4] if about else "")
         else:
             try:
@@ -2468,9 +2564,10 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         self.update_controls()
 
     def show_parameter_group(self, iid):
-        from .asset_info import PARAMETER_GROUPS
+        from .asset_info import PARAMETER_GROUPS, EP12_PARAMETER_GROUPS
         key = self.parameter_groups.get(iid)
-        about = next((g for g in PARAMETER_GROUPS if g[0] == key), None)
+        groups = EP12_PARAMETER_GROUPS if game_profiles.is_ep12(self.report) else PARAMETER_GROUPS
+        about = next((g for g in groups if g[0] == key), None)
         self.selected = None;self.selected_npc = None
         self.orbit.load({})
         if about is not None:
@@ -2483,17 +2580,15 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         """card_models.catalog for the open report, built once in the worker (None until ready)."""
         if self.card_models is not None or self.card_models_error:
             return self.card_models
-        if game_profiles.is_ep12(self.report):   # Episode I&II: the enemies' and items' models in card form (ep12_models)
-            from . import ep12_models
-            try:self.card_models = ep12_models.card_catalog(self.report)
-            except Exception as error:self.card_models_error = str(error)
-            return self.card_models
         if self.card_models_building is not self.report:
             report = self.card_models_building = self.report
-            from . import card_models
+            from . import card_models, ep12_models
+            # Episode I&II: the enemies' and items' models in card form (ep12_models); both read every model file,
+            # so never on the UI thread
+            build = ep12_models.card_catalog if game_profiles.is_ep12(report) else card_models.catalog
             def work():
                 try:
-                    self.events.put(("card_models", self.generation, (report, card_models.catalog(report))))
+                    self.events.put(("card_models", self.generation, (report, build(report))))
                 except Exception as error:
                     self.events.put(("card_models_error", self.generation, (report, str(error))))
             self.preview_pool.submit(work)
@@ -3371,13 +3466,13 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             self.tree.selection_set(f"mot{chunk}");self.tree.see(f"mot{chunk}");self.selection()
             self.status.set(f"Opened motion {chunk} of PlyMotionData.rlc (Files)")
 
-    def go_to_appearance(self, index):
+    def go_to_appearance(self, index, prefix="npc"):
         self.tabs.select(CATEGORIES.index("NPCs"));self.root.update()
         if self.search.get():
             self.search.set("")
         self.refresh()
-        if self.tree.exists(f"npc{index}"):
-            self.tree.selection_set(f"npc{index}");self.tree.see(f"npc{index}");self.selection()
+        if self.tree.exists(f"{prefix}{index}"):
+            self.tree.selection_set(f"{prefix}{index}");self.tree.see(f"{prefix}{index}");self.selection()
 
     def schedule_auto_preview(self, action):
         """Start `action` (a preview) once the selection has stayed on the same row for AUTO_PREVIEW_DELAY ms."""
@@ -3446,7 +3541,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             self.show_town_motion(int(selection[0][3:]))
             self.update_controls()
             return
-        if selection[0].startswith("pgr"):
+        if selection[0].startswith(("pgr", "pga")):
             self.show_parameter_group(selection[0])
             return
         if selection[0].startswith(("qgr", "qch")):
@@ -3455,7 +3550,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         if selection[0].startswith(("cgr", "cgu")):
             self.show_character_group(selection[0])
             return
-        if selection[0].startswith(("sgr", "sgl", "sgs", "sgc")):
+        if selection[0].startswith(("sgr", "sgl", "sgs", "sgc", "sgf")):
             self.show_scene_group(selection[0])
             return
         if selection[0].startswith("prg"):
@@ -3527,7 +3622,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             self.show_motion(int(selection[0][3:]))
             self.update_controls()
             return
-        if selection[0].startswith(("npc", "fld", "grp", "scn")):
+        if selection[0].startswith(("npc", "fld", "grp", "scn", "nqa")):
             self.selected = None
             self.selected_npc = None if selection[0].startswith("grp") else (selection[0][:3], int(selection[0][3:]))
             self.orbit.load({})
@@ -3539,6 +3634,8 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             if self.selected_npc:
                 kind, index = self.selected_npc
                 text = character_details(entry) if kind != "fld" else field_npc_details(entry)
+                if kind == "nqa":
+                    text = self.quest_look_text(index) + "\n\n" + text
                 if kind == "scn":
                     text = (f"NEW STORY CHARACTER: card {index}, {entry['name']}, made with New Card…. Its body is "
                             f"{entry['body_of']}'s (the record below): Caelum draws that look in battles unless the card "
@@ -3547,6 +3644,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                             "No other character changes.\n\n" + text)
                 if kind == "fld" and self.characters.get("ep12"):   # no slot pool or placement tables yet
                     self.related_list.delete(0, "end");self.related_targets = []
+                    text = self.related_ep12_field_npc(entry) + text
                 elif kind == "fld":
                     slot = self.npc_slot_text(index)
                     if slot:
@@ -3555,6 +3653,10 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                     self.show_npc_related(index)
                 else:
                     self.related_list.delete(0, "end");self.related_targets = []
+                    if kind == "npc":
+                        self.related_npc_quests(entry)
+                    if kind == "nqa":
+                        self.related_quest_look(index)
                     self.related_motions([entry.get("class_index")])
                 from . import story_chars
                 custom = story_chars.model_of(self.project, entry) if kind != "fld" else None
@@ -3566,7 +3668,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                             "Export glTF writes this model; Import glTF replaces it; Restore Asset removes it.\n\n" + text)
                 # Story Characters: Import glTF makes a single custom model and never writes the shared part files
                 # (story_chars), so the sharing list is not shown for them. The data stays (add_sharing) for other tools.
-                warnings = [] if kind != "fld" and story_chars.is_story_character(entry) else \
+                warnings = [] if kind == "nqa" or (kind != "fld" and story_chars.is_story_character(entry)) else \
                     character_catalog.sharing_warnings(self.characters, kind, entry)
                 if warnings:
                     # Shown first: edits to this character change these too (see character_catalog.add_sharing).
@@ -3580,7 +3682,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         self.selected_npc = None
         if selection[0].startswith("cap"):
             self.selected = None
-            cap = CAPABILITIES[int(selection[0][3:])]
+            cap = capabilities(game_profiles.game(self.report))[int(selection[0][3:])]
             self.show_fields([("Name", cap["format"]), ("What it is", "Reading: " + cap["read"]),
                               ("Working with it", "Writing: " + cap["write"]), ("Warnings", "Limits: " + cap["gate"])])
             return
@@ -3670,7 +3772,8 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         self.write_details("Named appearances: records from npcplayerchar.dat and gameshowchar.dat, with the parts, textures "
                            "and proportion morphs the game's loader picks for each.\nField NPC classes: the game's NPC "
                            "objects that draw one model (from a BML or a model REL) with its own textures; \"free slot\" marks the 21 classes no quest on the disc places, which New NPC… can turn into new NPCs.\nNew NPCs: this project's NPCs made with New NPC….\nUnused NPCs: NPC models on the disc that no code or data of this game loads (Episode I/II leftovers); edits to them have no effect in game.\nNot covered: "
-                           "which quests place which NPCs, and quest-specific appearance overrides.")
+                           "quest-specific appearance overrides. Related lists the quest scripts that create a selected named "
+                           "appearance.")
 
     def list_ep12_npcs(self, query):
         """NPCs tab on an Episode I&II disc: the named appearances (npcplayerchar.dat / gameshowchar.dat recipes, built
@@ -3690,6 +3793,19 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             for i, r in rows:
                 self.tree.insert("grpapp", "end", iid=f"npc{i}", text=r["name"] or f"({r['table']} #{r['index']})",
                                  values=(f"{r['table']} #{r['index']}", f"{len(r['parts'])} parts", self.npc_can_do("npc", r)))
+            records = self.characters["records"]
+            drawn_names = lambda l: ", ".join(records[r]["name"] for r in l["drawn_for"] if 0 <= r < len(records))
+            # found by its own name, its quest and the NPCs it stands in for (search HOPKINS: MARVEL in Seat of the Heart)
+            looks = [(k, l) for k, l in enumerate(self.npc_quest_looks()) if l.get("entry")
+                     and query in (l["name"] + " " + l["title"] + " " + drawn_names(l) + " quest appearance").lower()]
+            if looks:
+                self.tree.insert("", "end", iid="grpnqa", text=f"Quest appearances ({len(looks)})", open=True,
+                                 values=("a quest's own look, read only", "", ""))
+                for k, l in looks:
+                    drawn = drawn_names(l)
+                    self.tree.insert("grpnqa", "end", iid=f"nqa{k}", text=l["name"],
+                                     values=(l["title"] + (f" · in {drawn}'s place" if drawn else ""),
+                                             f"{len(l['entry']['parts'])} parts", "Export, View"))
         self.tree.insert("", "end", iid="grpfld", text=f"NPC models ({len(fields)})", open=True,
                          values=("one model with its own textures", "", ""))
         for i, n in fields:
@@ -3697,7 +3813,10 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                              values=(n["texture_name"] or "no texture bank of its own", "1 model", self.npc_can_do("fld", n)))
         self.write_details(("Named appearances (Episode I&II disc): records from npcplayerchar.dat and gameshowchar.dat, "
                             "with the parts, textures and proportion morphs the game's loader picks for each (this build's "
-                            "own game tables).\n" if self.characters["records"] else "") +
+                            "own game tables); Related lists the quests that create one.\n"
+                            "Quest appearances: looks a quest carries itself; the game draws the NPC the quest creates "
+                            "next with one instead of its own record (Soul of Steel's TACHIBANA). Read only.\n"
+                            if self.characters["records"] else "") +
                            "NPC models (Episode I&II disc): every NPC model on the disc, with its own textures: the models "
                            "of the NPC archives (bm_n_*, bm_nc*, bm_npc_*, rico_*) and the model RELs (npc_*_data.rel) "
                            "with their texture banks. Preview, export, import and replace them as on Episode III.\n"
@@ -3790,6 +3909,125 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             self.npc_placements_cache = npc_links.placements(self.report, scene_import.Reader(self.report, self.project),
                                                              self.characters["field_npcs"])
         return self.npc_placements_cache
+
+    def npc_quest_data(self):
+        """(uses, looks) of npc_quests.scan for the open catalog/project, or None while the worker reads the quest
+        scripts (every script is decoded: a few seconds, so never on the UI thread). Looks (Episode I&II only) carry
+        their assembly-ready record (character_catalog.custom_records, as a save file's character) under "entry".
+        Read again only when the disc or the project's quest scripts change; the "npc_quests" event refreshes the tab."""
+        from . import quest_script
+        assets = self.report["assets"]
+        edits = self.project.edits if self.project else {}
+        scripts = tuple(sorted((k, v) for k, v in edits.items() if k.isdigit() and int(k) < len(assets)
+                               and quest_script.is_script(assets[int(k)])))
+        key = (id(self.report), id(self.project), scripts)
+        if getattr(self, "npc_quests_key", None) == key:
+            return self.npc_quests_cache
+        if getattr(self, "npc_quests_building", None) != key:
+            self.npc_quests_building = key
+            report, project, ep12 = self.report, self.project, game_profiles.is_ep12(self.report)
+            def work():
+                from . import npc_quests, scene_import
+                try:
+                    uses, looks = npc_quests.scan(report, scene_import.Reader(report, project))
+                except Exception:
+                    uses, looks = ({}, {}), []
+                if not ep12:
+                    looks = []
+                try:
+                    items = [{"table": report["assets"][l["pick"]]["name"].rsplit("/", 1)[-1], "index": l["label"],
+                              "name": l["name"], "visual": character_catalog.native_visual(l["visual"])} for l in looks]
+                    for look, entry in zip(looks, character_catalog.custom_records(report, items)):
+                        look["entry"] = entry
+                except Exception:
+                    looks = []
+                self.events.put(("npc_quests", self.generation, (key, (uses, looks))))
+            self.preview_pool.submit(work)
+        return None
+
+    def npc_quest_uses(self):
+        """({npcplayerchar.dat record: [quest script asset id]}, {asset id: quest name}), or None while being read."""
+        data = self.npc_quest_data()
+        return data[0] if data else None
+
+    def related_npc_quests(self, entry):
+        """Related rows: the quest scripts whose NPC-creating opcodes load this npcplayerchar.dat record, then the quest
+        looks (npc_quest_looks) the game draws it with in some of them."""
+        if entry.get("table", "").lower() != "npcplayerchar.dat":
+            return
+        from . import npc_quests
+        if game_profiles.is_ep12(self.report):   # the field NPC model the same person is drawn with
+            fields = (self.characters or {}).get("field_npcs") or []
+            for model, where in npc_quests.field_npcs_for(entry.get("name", "")):
+                k = next((k for k, n in enumerate(fields) if n["name"].lower() == model), None)
+                if k is not None:
+                    self.related_list.insert("end", f"NPC model:  {model} (as {where})")
+                    self.related_targets.append(("field_npc", k))
+        uses = self.npc_quest_uses()
+        if uses is None:
+            self.related_list.insert("end", "(finding the quests that create it…)");self.related_targets.append(None)
+            return
+        by_record, titles = uses
+        rows = npc_quests.related_rows(self.report, by_record.get(entry["index"], []), titles)
+        for label, asset_id in rows:
+            self.related_list.insert("end", f"Quest:  {label}");self.related_targets.append(asset_id)
+        if not rows:
+            self.related_list.insert("end", "(no quest script creates this appearance)");self.related_targets.append(None)
+        for k, look in enumerate(self.npc_quest_looks()):
+            if entry["index"] in look["drawn_for"]:
+                self.related_list.insert("end", f"Replaced by:  {look['name']} in {look['title']} (a look the quest draws in this NPC's place)")
+                self.related_targets.append(("quest_look", k))
+
+    def related_ep12_field_npc(self, entry):
+        """Episode I&II NPC model standing for a named appearance (npc_quests.FIELD_NPCS): a Related row to that
+        appearance and a details line (else '')."""
+        from . import npc_quests
+        found = npc_quests.field_npc_of(entry["name"])
+        if not found:
+            return ""
+        who, where = found
+        records = (self.characters or {}).get("records") or []
+        k = next((k for k, r in enumerate(records) if r["table"].lower() == "npcplayerchar.dat"
+                  and r["name"].strip().upper() == who), None)
+        if k is not None:
+            self.related_list.insert("end", f"Named appearance:  {records[k]['name']} (npcplayerchar.dat #{records[k]['index']})")
+            self.related_targets.append(("appearance", k))
+        return f"WHO: {who}, as {where}. In other quests the same person is a named appearance (Related).\n\n"
+
+    def npc_quest_looks(self):
+        """The quests' own NPC looks on an Episode I&II disc (npc_quests.looks), each with its assembly-ready record
+        (character_catalog.custom_records, as a save file's character) under "entry"; cached like npc_quest_uses.
+        Episode III discs: none (left as they were)."""
+        if not game_profiles.is_ep12(self.report):
+            return []
+        data = self.npc_quest_data()
+        return data[1] if data else []
+
+    def quest_look_text(self, index):
+        """The details header of a quest look: where it comes from and which NPCs the game draws with it."""
+        look = self.npc_quest_looks()[index]
+        records = self.characters.get("records", []) if self.characters else []
+        names = [records[r]["name"] if 0 <= r < len(records) else f"record {r}" for r in look["drawn_for"]]
+        base = self.report["assets"][look["pick"]]["name"].rsplit("/", 1)[-1]
+        text = (f"QUEST APPEARANCE: {look['name']}, an appearance record that {look['title']} ({base}, label "
+                f"{look['label']}) carries itself. The game draws the next NPC the quest creates after it with this look "
+                "instead of that NPC's own npcplayerchar.dat record.")
+        if names:
+            text += (f"\nIn this quest it takes the place of {', '.join(names)}: the NPC the quest creates from that "
+                     "record is drawn with this look, so it can be another character entirely.")
+        return text + ("\nRead only: the look is quest data, so Import Character glTF is not offered. Its parts and "
+                       "textures are the shared character files listed below.")
+
+    def related_quest_look(self, index):
+        """Related rows of a quest look: its quest script and the named appearances the game draws with it."""
+        from . import npc_quests
+        look = self.npc_quest_looks()[index]
+        for label, asset_id in npc_quests.related_rows(self.report, look["scripts"], look["titles"]):
+            self.related_list.insert("end", f"Quest:  {label}");self.related_targets.append(asset_id)
+        records = self.characters.get("records", []) if self.characters else []
+        for r in look["drawn_for"]:
+            if 0 <= r < len(records):
+                self.related_list.insert("end", f"In the place of:  {records[r]['name']}");self.related_targets.append(("appearance", r))
 
     def npc_slot_text(self, index):
         """What the free NPC pool says about a field NPC entry (npc_pool), else ''."""
@@ -3986,6 +4224,9 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                 return story_chars.new_entry(self.project, self.characters, index)
             except Exception:
                 return None
+        if kind == "nqa":
+            looks = self.npc_quest_looks()
+            return looks[index]["entry"] if 0 <= index < len(looks) else None
         return self.characters["field_npcs" if kind == "fld" else "records"][index]
 
     def confirm_story_char(self, entry, plan):

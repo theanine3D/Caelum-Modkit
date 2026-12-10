@@ -88,8 +88,22 @@ def _roots(report):
     return {a["name"].lower(): a for a in report["assets"] if a["depth"] == 0}
 
 
+_CHILDREN = {}
+
+
 def _children(report, asset_id):
-    return [a for a in report["assets"] if a.get("parent") == asset_id]
+    """The assets whose parent is asset_id, in catalog order (a parent index built once per catalog and asset count:
+    a project adds assets to the same list)."""
+    assets = report["assets"]
+    key = (id(report), len(assets))
+    index = _CHILDREN.get(key)
+    if index is None or index[0] is not assets:
+        by_parent = {}
+        for a in assets:
+            by_parent.setdefault(a.get("parent"), []).append(a)
+        _CHILDREN.clear()
+        index = _CHILDREN[key] = (assets, by_parent)
+    return list(index[1].get(asset_id, ()))
 
 
 def texts(report, group):

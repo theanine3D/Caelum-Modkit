@@ -239,9 +239,104 @@ SCENE_GROUPS = (
 )
 
 
-def scene_group(asset):
-    """Scenes subcategory key of a Scenes-tab asset, from its file name ("custom" for a new lobby's file)."""
+# Episode I&II Scenes subcategories: the game's areas, in the order of its area ids. Each floor is one row of the
+# game's scene tables (pso-decomp src/pso/map/FloorWaveEvents.cpp: normal_floor_scene_table and, for Ultimate,
+# ult_floor_scene_table, indexed by the area ids of include/pso/map/FloorArea.h): (group key, area id, floor name,
+# normal map, Ultimate map). A floor's files are Scene/<map>... of both maps.
+EP12_SCENE_FLOORS = (
+    ("pioneer2", 0x00, "Pioneer 2", "map_city00", "map_acity00"),
+    ("forest", 0x01, "Forest 1", "map_forest01", "map_aforest01"),
+    ("forest", 0x02, "Forest 2", "map_forest02", "map_aforest02"),
+    ("caves", 0x03, "Cave 1", "map_cave01", "map_acave01"),
+    ("caves", 0x04, "Cave 2", "map_cave02", "map_acave02"),
+    ("caves", 0x05, "Cave 3", "map_cave03", "map_acave03"),
+    ("mines", 0x06, "Mine 1", "map_machine01", "map_amachine01"),
+    ("mines", 0x07, "Mine 2", "map_machine02", "map_amachine02"),
+    ("ruins", 0x08, "Ruins 1", "map_ancient01", "map_aancient01"),
+    ("ruins", 0x09, "Ruins 2", "map_ancient02", "map_aancient02"),
+    ("ruins", 0x0A, "Ruins 3", "map_ancient03", "map_aancient03"),
+    ("bosses1", 0x0B, "Dragon", "map_boss01", "map_aboss01"),
+    ("bosses1", 0x0C, "De Rol Le", "map_boss02", "map_aboss02"),
+    ("bosses1", 0x0D, "Vol Opt", "map_boss03", "map_aboss03"),
+    ("bosses1", 0x0E, "Dark Falz", "map_darkfalz00", None),
+    ("pioneer2", 0x12, "Lab", "map_labo00", None),
+    ("vrtemple", 0x13, "VR Temple Alpha", "map_ruins01", None),
+    ("vrtemple", 0x14, "VR Temple Beta", "map_ruins02", None),
+    ("vrspaceship", 0x15, "VR Spaceship Alpha", "map_space01", None),
+    ("vrspaceship", 0x16, "VR Spaceship Beta", "map_space02", None),
+    ("cca", 0x17, "Central Control Area", "map_jungle01", None),
+    ("cca", 0x18, "Jungle North", "map_jungle02", None),
+    ("cca", 0x19, "Jungle East", "map_jungle03", None),
+    ("cca", 0x1A, "Mountain", "map_jungle04", None),
+    ("cca", 0x1B, "Seaside", "map_jungle05", None),
+    ("cca", 0x22, "Seaside at Night", "map_jungle06", None),
+    ("tower", 0x23, "Control Tower", "map_jungle07", None),
+    ("seabed", 0x1C, "Seabed Upper", "map_seabed01", None),
+    ("seabed", 0x1D, "Seabed Lower", "map_seabed02", None),
+    ("bosses2", 0x1E, "Gal Gryphon", "map_boss05", None),
+    ("bosses2", 0x1F, "Olga Flow", "map_boss06", None),
+    ("bosses2", 0x20, "Barba Ray", "map_boss07", None),
+    ("bosses2", 0x21, "Gol Dragon", "map_boss08", None),
+    ("battle", 0x10, "Spaceship", "map_vs01", None),
+    ("battle", 0x11, "Palace", "map_vs02", None),
+)
+EP12_SCENE_GROUPS = (
+    ("pioneer2", "Pioneer 2 and Lab", "Episode I / Episode II town", True,
+     "The towns: Pioneer 2 (area 0, map_city00; Ultimate map_acity00) and the Lab of Episode II (area 18, map_labo00)."),
+    ("forest", "Forest", "Episode I", False,
+     "Forest 1 and 2 (areas 1-2): map_forest01 / 02, Ultimate map_aforest01 / 02."),
+    ("caves", "Caves", "Episode I", False,
+     "Cave 1-3 (areas 3-5): map_cave01-03, one set of files per layout variant (_00, _01, ...); Ultimate map_acave01-03."),
+    ("mines", "Mines", "Episode I", False,
+     "Mine 1 and 2 (areas 6-7): map_machine01 / 02 with their variants; Ultimate map_amachine01 / 02."),
+    ("ruins", "Ruins", "Episode I", False,
+     "Ruins 1-3 (areas 8-10): map_ancient01-03 with their variants; Ultimate map_aancient01-03."),
+    ("bosses1", "Episode I bosses", "Episode I", False,
+     "The boss arenas of Episode I: Dragon (map_boss01), De Rol Le (map_boss02), Vol Opt (map_boss03), Ultimate "
+     "map_aboss01-03, and Dark Falz (map_darkfalz00)."),
+    ("vrtemple", "VR Temple", "Episode II", False,
+     "VR Temple Alpha and Beta (areas 19-20): map_ruins01 / 02 with their variants."),
+    ("vrspaceship", "VR Spaceship", "Episode II", False,
+     "VR Spaceship Alpha and Beta (areas 21-22): map_space01 / 02 with their variants."),
+    ("cca", "Central Control Area", "Episode II", False,
+     "Gal Da Val Island: the Central Control Area (map_jungle01), Jungle North and East (map_jungle02 / 03), the Mountain "
+     "(map_jungle04, three variants), the Seaside (map_jungle05) and the Seaside at Night (map_jungle06)."),
+    ("tower", "Control Tower", "Episode II", False,
+     "The Control Tower (area 35): map_jungle07 with its five variants."),
+    ("seabed", "Seabed", "Episode II", False,
+     "Seabed Upper and Lower (areas 28-29): map_seabed01 / 02 with their variants."),
+    ("bosses2", "Episode II bosses", "Episode II", False,
+     "The boss arenas of Episode II: Gal Gryphon (map_boss05), Olga Flow (map_boss06), Barba Ray (map_boss07) and Gol "
+     "Dragon (map_boss08)."),
+    ("lobby", "Lobby scenes", "", False,
+     "The online lobbies (area 15): lobbies 01-10 (map_lobby_*), the event lobbies (red, yellow, green) and the soccer "
+     "fields (map_soccer11 / 12)."),
+    ("battle", "Battle mode stages", "", False,
+     "The Battle mode stages: Spaceship (area 16, map_vs01) and Palace (area 17, map_vs02), with their variants."),
+    ("other", "Scene tables", "", False,
+     "Tables shared by every scene: fog (fogentry.dat, Ultimate fogentry_a.dat), lights (lightentry.bin) and indirect "
+     "textures (indinfo.dat)."),
+)
+EP12_FLOOR_BY_MAP = {m: floor for floor in EP12_SCENE_FLOORS for m in floor[3:] if m}
+
+
+def ep12_scene_floor(asset):
+    """The EP12_SCENE_FLOORS row of an Episode I&II scene file (Scene/<map>... of its normal or Ultimate map), or
+    None."""
     n = asset['locator'][0]['path'].lower().rsplit('/', 1)[-1]
+    m = re.match(r'(map_[a-z]+\d\d)', n)
+    return EP12_FLOOR_BY_MAP.get(m.group(1)) if m else None
+
+
+def scene_group(asset, game=None):
+    """Scenes subcategory key of a Scenes-tab asset, from its file name ("custom" for a new lobby's file). On an
+    Episode I&II disc (game "ep12") the key of its area (EP12_SCENE_GROUPS)."""
+    n = asset['locator'][0]['path'].lower().rsplit('/', 1)[-1]
+    if game == 'ep12':
+        floor = ep12_scene_floor(asset)
+        if floor:
+            return floor[0]
+        return 'lobby' if re.match(r'map_(lobby|soccer)', n) else 'other'
     m = re.match(r'map_cardlobby(\d{2})', n)
     if m and int(m.group(1)) >= 6 or n == 'caelum_lobbies.txt':
         return 'custom'
@@ -323,6 +418,54 @@ def character_group(asset, game="ep3"):
     return 'objects', None
 
 
+# Episode I&II Parameters subcategories (key, title, Type-column note, open at start, details), from the loaders in
+# pso-decomp: TItemDrop (ItemPT.gsl / ItemRT.gsl drop tables), TSetManager (map d.dat / Ultimate ad.dat), TScene
+# load_floor_bin_file (b.bin, split-screen bm.bin), TQuestListChallenge (the challenge stage tables).
+EP12_PARAMETER_GROUPS = (
+    ("particles", "Particle effects", "Edit → Particles…", True,
+     "Particle effect tables: particleentry.dat and one table per area (particleentrya*.dat). Export only on Episode I&II."),
+    ("enemies", "Enemy parameters", "", False,
+     "Enemy stats per difficulty: BattleParamEntry.dat (offline Episode I), _on (online), _lab / _lab_on (Episode II). "
+     "Export only."),
+    ("items", "Item and technique tables", "", False,
+     "ItemPMT (weapons, armour, mags), ItemShieldEntry, ItemMagEdit / ItemMagMotion, the shop and box random tables "
+     "(WeaponRandom*, ArmorRandom, ToolRandom), the tekker's appraisal (JudgeItem, JudgeMes* texts) and the "
+     "techniques (technic.rel). Export only."),
+    ("drops", "Item drop tables", "", False,
+     "Enemy and box drop tables per Section ID and difficulty: the ItemPT*.rel members of ItemPT.gsl and ItemRT*.rel "
+     "members of ItemRT.gsl (TItemDrop), one set per mode (normal, Episode II, challenge). Export only."),
+    ("maps", "Map data", "", False,
+     "Per-floor map files, grouped by area: placement rows (map_*d.dat, Ultimate ad.dat; the Quests tab edits the "
+     "placement sets), floor data (b.bin, split-screen bm.bin) and im.bin; and the map-name tables of the quest "
+     "modes (SetDataTable*.rel). Export only."),
+    ("modes", "Battle and Challenge modes", "", False,
+     "Stage data of the Battle mode (battle_mlt_stg*) and the Challenge mode of Episode I (challenge_mlt_stg*) and "
+     "Episode II (challenge2_mlt_stg*). Export only."),
+    ("other", "Other game data", "", False,
+     "Game data whose layout is not decoded yet (the effect module, the symbol chat collision table, De Rol Le's "
+     "tunnel screen, sound.bin members). Export only."),
+)
+
+
+def ep12_parameter_group(asset):
+    """EP12_PARAMETER_GROUPS key of an Episode I&II Parameters-tab asset, from its file name."""
+    from .particle_tables import is_asset as is_particle_table
+    if is_particle_table(asset):
+        return "particles"
+    n = asset['name'].replace('\\', '/').rsplit('/', 1)[-1].lower()
+    if n.startswith('battleparamentry'):
+        return "enemies"
+    if re.match(r'item(pt|rt)', n):
+        return "drops"
+    if re.match(r'(itempmt|itemshield|itemmag|weaponrandom|armorrandom|toolrandom|judge|technic)', n):
+        return "items"
+    if re.match(r'(map_|setdatatable)', n):
+        return "maps"
+    if re.match(r'(battle|challenge2?)_mlt_stg', n):
+        return "modes"
+    return "other"
+
+
 def parameter_group(asset, type_name):
     """The Parameters subcategory key of an asset (its Type column text decides the Episode I/II group)."""
     from .particle_tables import is_asset as is_particle_table
@@ -331,6 +474,36 @@ def parameter_group(asset, type_name):
     if "(Episode I/II)" in type_name:
         return "episode12"
     return "other"
+
+
+# Episode I&II (game "ep12"): the game data the Episode III table above lists as Episode I/II leftovers is this
+# game's own (loaders in pso-decomp: BattleParamTables, item_pmt.cpp ItemPMT.prs, TItemMagSub ItemMagEdit.prs /
+# itemmagmotion.dat, TItemProShield ItemShieldEntry.dat, TItemDrop ItemPT.gsl / ItemRT.gsl, ShopWeaponStock
+# WeaponRandom<difficulty>.rel, ShopArmorStock ArmorRandom.rel, ShopToolStock ToolRandom.rel, the city's JudgeItem,
+# FloorWaveEvents SetDataTable*.rel). describe() looks here first on such a disc.
+EP12_FAMILIES = [
+    (None, r'(challenge|battle)_mlt_stg\d+_j\.dat|challenge_stg\d+_j\.dat', 'Battle / Challenge mode stage data',
+     'Stage data of the Battle mode and of the Challenge mode (Episode I: challenge_*, Episode II: challenge2_*).',
+     'The Battle and Challenge modes.', 'Export raw only.'),
+    (None, r'battleparamentry.*\.dat', 'Enemy parameter table',
+     'Enemy stats, attacks, resistances and movement per difficulty: BattleParamEntry.dat (offline Episode I), _on '
+     '(online), _lab / _lab_on (Episode II).', 'Every enemy, per episode and mode.', 'Export raw only.'),
+    (None, r'(itemmagedit\.(prs|bin)|itemmagmotion\.dat|itemshieldentry\.dat|item(pt|rt)\.gsl)', 'Item table',
+     'The mag editor data and mag motions, the shield entries, or the enemy and box drop tables per Section ID and '
+     'difficulty (ItemPT.gsl, ItemRT.gsl).', 'Mags, shields and item drops.', 'Export raw only.'),
+    (None, r'(weaponrandom\w*|armorrandom|toolrandom|judgeitem|technic)\.rel', 'Item / technique table',
+     'The shops\' random weapon (per difficulty), armour and tool stock, the tekker\'s appraisal (JudgeItem) or the '
+     'technique parameters (technic.rel).', 'Shops, the tekker and techniques.', 'Export raw only.'),
+    (None, r'setdatatable\w*\.rel', 'Map-name table',
+     'Map file names of the adventure areas per quest mode (offline, online, Ultimate and the event-demo variant).',
+     'Loading the floors of a quest.', 'Export raw only.'),
+    (None, r'itempmt\.prs', 'Item parameter table',
+     'Weapon, armour, shield, unit, mag and tool parameters (ItemPMT).', 'Every item.', 'Export raw only.'),
+    (None, r'qtoff.*\.rel', 'Unused quest list',
+     'An offline quest list (titles, clients, rewards, quest file names) or Challenge mode stage list that no code '
+     'of this game names (neither PsoV3.dol nor the decompiled source loads it).', 'Nothing in this game.',
+     'Export raw only.'),
+]
 
 
 def describe(asset, report=None):
@@ -347,7 +520,9 @@ def describe(asset, report=None):
     for pattern, title, what, used, edit in FOLDERS:
         if path.startswith(pattern):
             return {'type': title, 'what': what, 'used': used, 'edit': edit}
-    for kind, pattern, title, what, used, edit in FAMILIES:
+    from .game_profiles import is_ep12
+    families = EP12_FAMILIES + list(FAMILIES) if report is not None and is_ep12(report) else FAMILIES
+    for kind, pattern, title, what, used, edit in families:
         if (kind is None or kind == asset['kind']) and re.fullmatch(pattern, name):
             return {'type': title, 'what': what, 'used': used, 'edit': edit}
     if report is not None and asset.get('parent') is not None and asset['kind'] in ('Data (schema unresolved)', 'Unknown', 'GX texture/palette'):
