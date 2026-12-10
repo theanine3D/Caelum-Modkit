@@ -26,7 +26,11 @@ Objects - Ep1&2, Other. A file goes
 to the tabs the Modkit lists it on (modpack_import.file_tabs: the same loader-derived file lists the tabs use), else by
 its name (2D layout packages and menu / title / font / radar textures: UI; map_* and Scene/: Scenes; eff_*: Effects).
 The Episode I/II leftovers no tab lists (texture files the executable still names) go by name to
-Characters - Ep1&2 (enemies, bosses, NPC bodies) or Objects - Ep1&2 (field objects); the few left are Other. Each texture is written once: files are read in the group order, so a texture used in several places goes
+Characters - Ep1&2 (enemies, bosses, NPC bodies) or Objects - Ep1&2 (field objects); the few left are Other.
+On an Episode I&II disc the asset categories are not used (most BMLs read as Characters there): Creatures and NPCs are
+the Modkit's own Episode I&II lists (ep12_models.creatures, character_catalog.ep12_field_npcs), by the bank's nearest
+listed archive, Characters only the player part textures (pl?tex), and a member of an area GSL file (where most enemy
+archives are) goes by its own name into <group>/<gsl file>/<member>. Each texture is written once: files are read in the group order, so a texture used in several places goes
 to the first group (a card picture also in a menu stays under Cards); the others count as duplicates. Left out: palettes (.gvp), and colour-
 indexed textures whose palette is not in their file (their name needs the palette the game uses at draw time; use
 Caelum's in-game dump for those).
@@ -215,14 +219,78 @@ def texture_group(asset, tabs, stems=None):
     return 'Other'
 
 
+def _ep12_owners(report):
+    """{asset id: group} of the Episode I&II files the Modkit's own Episode I&II tabs list: every creature archive
+    (ep12_models.creatures: normal, Ultimate, split-screen and event BMLs, most of them members of the area GSL files)
+    with its extra texture files, and every NPC model's texture bank and archive (character_catalog.ep12_field_npcs).
+    Errors leave a list out (the name rules then place its files)."""
+    out = {}
+    try:
+        from . import ep12_models
+        for row in ep12_models.creatures(report):
+            for asset_id in [row['archive']] + list(row.get('extra') or ()):
+                out.setdefault(asset_id, 'Creatures')
+    except Exception:
+        pass
+    try:
+        from . import character_catalog
+        assets = report['assets']
+        for npc in character_catalog.ep12_field_npcs(report):
+            for asset_id in (npc.get('texture_asset'), npc.get('model_asset')):
+                if asset_id is None:
+                    continue
+                parent = assets[asset_id].get('parent')
+                out.setdefault(asset_id, 'NPCs')
+                if parent is not None and assets[parent]['kind'] == 'BML archive':
+                    out.setdefault(parent, 'NPCs')
+    except Exception:
+        pass
+    return out
+
+
+def _ep12_place(report, asset, owners, tabs, stems):
+    """(group, folder) of an Episode I&II texture container. Its archive chain decides: a creature / NPC archive
+    (owners) first; else the file's name: the member of an area GSL file (gsl_*.gsl) by its own name, other files by
+    the disc file's. The Episode I&II asset categories are not used (most BMLs read as "Characters" there), so
+    Characters holds the player part textures (pl?tex) only. The folder is "<group>/<disc file>", plus
+    "/<member>" for a GSL member."""
+    from .modpack_import import key
+    assets = report['assets']
+    chain, at = [], asset
+    while at is not None:
+        chain.append(at)
+        at = assets[at['parent']] if at.get('parent') is not None else None
+    path = asset['locator'][0]['path']
+    member = chain[-2] if len(chain) > 1 and chain[-1]['name'].lower().endswith('.gsl') else None
+    folder = safe_name(PurePosixPath(path).name, 'disc') + ('/' + safe_name(member['name'], 'member') if member else '')
+    group = next((owners[a['id']] for a in chain if a['id'] in owners), None)
+    name = member['name'] if member else PurePosixPath(path).name
+    if group is None:
+        on = tabs.get(key(name), set()) - {'Characters'}
+        if any(step['op'] == 'pae' for step in asset['locator']) or _UI_NAMES.search(name):group = 'UI'
+        elif _SCENE_NAMES.search(path if member is None else name):group = 'Scenes'
+        else:
+            group = next((g for pattern, g in _NAME_GROUPS if pattern.search(name)), None)
+            group = group or next((g for tab, g in _TAB_GROUPS[1:] if tab in on and g != 'Characters'), None)
+            if group is None:
+                stem = stems.get(_stem(name))
+                group = (stem if stem not in (None, 'Characters') else 'Effects' if _EFFECT_NAMES.search(name)
+                         else 'Objects - Ep1&2' if _EP12_OBJECTS.search(name)
+                         else 'Characters - Ep1&2' if _EP12_CHARACTERS.search(name) else 'Other')
+    return group, group + '/' + folder
+
+
 def texture_jobs(report):
     """[(asset id, folder, is a loose GVR)] of every texture container of the disc: GVM banks (Project.bank_asset's
     readable locators) and loose GVR textures (Project.loose_texture), folder "<group>/<disc file>", in the order of
-    TEXTURE_GROUPS (then disc order). Added project files are not the disc's and are left out."""
+    TEXTURE_GROUPS (then disc order). Added project files are not the disc's and are left out. Episode I&II discs
+    are placed by their own lists (_ep12_place)."""
     from . import palettes
+    from .game_profiles import is_ep12
     from .modpack_import import file_tabs
     tabs = file_tabs(_ReportOnly(report))
     stems = _stem_groups(tabs)
+    owners = _ep12_owners(report) if is_ep12(report) else None
     by_id = report['assets']
     out = []
     for asset in report['assets']:
@@ -238,8 +306,12 @@ def texture_jobs(report):
             if not loose or palettes.is_asset(asset):continue
         else:
             continue
-        group = texture_group(asset, tabs, stems)
-        out.append((TEXTURE_GROUPS.index(group), asset['id'], group + '/' + safe_name(PurePosixPath(locator[0]['path']).name, 'disc'), loose))
+        if owners is not None:
+            group, folder = _ep12_place(report, asset, owners, tabs, stems)
+        else:
+            group = texture_group(asset, tabs, stems)
+            folder = group + '/' + safe_name(PurePosixPath(locator[0]['path']).name, 'disc')
+        out.append((TEXTURE_GROUPS.index(group), asset['id'], folder, loose))
     out.sort(key=lambda job: job[:2])
     return [job[1:] for job in out]
 
