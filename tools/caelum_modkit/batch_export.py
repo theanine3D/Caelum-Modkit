@@ -22,7 +22,9 @@ a texture-pack PNG by, so an edited or upscaled copy of a file, kept under its n
 mipmapped draws). The pictures are the disc's: project edits are not included (the names are the disc's in any case).
 The textures are sorted by what they are used for, <group>/<disc file>/<name>.png (Caelum and Dolphin look into
 subfolders; texture_group): Cards, UI, Scenes, Characters, NPCs, Creatures, Items, Props, Effects, Characters - Ep1&2,
-Objects - Ep1&2, Other. A file goes
+Objects - Ep1&2, Other. A bank a tab's own list shows goes to that tab first (_list_owners: the creature and item
+cards' banks, the field NPCs' banks, the props' banks); Characters holds the player characters' files only (the
+Episode I/II leftovers on an Episode III disc carry that category too). Otherwise a file goes
 to the tabs the Modkit lists it on (modpack_import.file_tabs: the same loader-derived file lists the tabs use), else by
 its name (2D layout packages and menu / title / font / radar textures: UI; map_* and Scene/: Scenes; eff_*: Effects).
 The Episode I/II leftovers no tab lists (texture files the executable still names) go by name to
@@ -162,10 +164,11 @@ _TAB_GROUPS = (('Cards', 'Cards'), ('Scenes', 'Scenes'), ('Characters', 'Charact
 # file names of 2D / menu textures that are not inside a layout package (title, logo, loading, radar, info icons,
 # the per-language interface textures, the card city console, fonts, the simple map, card frames)
 _UI_NAMES = re.compile(r'(title|logo|nowloading|infodsp|infoicon|radermap|texture(english|french|german|japanese|spanish)|'
-                       r'ccconsole|simple_|cardwindow|cardtitle|cardtex_|kihon_|f\d{3}_|ed\d+_font|ed_\d+kabe|ending)', re.I)
-_SCENE_NAMES = re.compile(r'(map_|scene/|set/map)', re.I)
+                       r'ccconsole|simple_|cardwindow|cardtitle|cardtex_|kihon_|f\d{3}_|ed\d+_font|ed_\d+kabe|ending|staffroll)', re.I)
+_SCENE_NAMES = re.compile(r'(map_|scene/|set/map|^fo\d+_sky)', re.I)
 _NAME_GROUPS = ((re.compile(r'^(cardplayertex|pl[a-z0-9]?tex)', re.I), 'Characters'), (re.compile(r'^item', re.I), 'Items'),
                 (re.compile(r'^card', re.I), 'Cards'))
+_PLAYER_NAMES = re.compile(r'^(cardplayer|bm_cardplayer|pl[a-z0-9]?tex|bm_ply_|ply|pl[a-z0-9]{2}\d)', re.I)
 _MODEL_PREFIX = re.compile(r'^(bm_ene_|bm_n_|bm_obj_|bm_)', re.I)
 
 
@@ -173,7 +176,7 @@ def _stem(name):
     return _MODEL_PREFIX.sub('', PurePosixPath(name).name.lower()).rsplit('.', 1)[0]
 
 
-_EFFECT_NAMES = re.compile(r'(eff_|_eff[._]|^ef_|^effect|technic|tecregular|lens_flare|shockwave|indtex|_kage\.|inazuma|lightning|footstamp|soft_ball|biri_ball)', re.I)
+_EFFECT_NAMES = re.compile(r'(eff_|_eff[._]|^ef_|^effect|technic|tecregular|lens_flare|shockwave|indtex|_kage\.|inazuma|lightning|footstamp|soft_ball|biri_ball|figureeff)', re.I)
 # Episode I/II leftovers no tab lists (texture files of their own the executable still names): enemies and NPCs
 # (bm1_..bm9_, re*/me*/df* area enemies, bosses, *_body, ...) and field objects (fs_/fe_/fd_/de_obj, obj_, o_, ...)
 _EP12_OBJECTS = re.compile(r'((^|_)obj|^o_|^bm_o_|warp|^mahoujin|^ryuuboku|_iwa|^r_guard|^[ls]_kusa|^shareobj|^crash_|^new_marker|^grid_norm|^item\.bml)', re.I)
@@ -192,7 +195,7 @@ def _stem_groups(tabs):
     out = {}
     for name, on in tabs.items():
         for tab, group in _TAB_GROUPS[1:]:
-            if tab in on:
+            if tab in on and (group != 'Characters' or _PLAYER_NAMES.search(PurePosixPath(name).name)):
                 out.setdefault(_stem(name), group);break
     return out
 
@@ -207,7 +210,9 @@ def texture_group(asset, tabs, stems=None):
     if 'Cards' in on:return 'Cards'
     if any(step['op'] == 'pae' for step in asset['locator']) or _UI_NAMES.search(name):return 'UI'
     for tab, group in _TAB_GROUPS[1:]:
-        if tab in on:return group
+        # Characters: the player characters' files only; the Episode I/II leftovers the disc still holds (bosses,
+        # field objects, NPC bodies) carry that category too and go by name below
+        if tab in on and (group != 'Characters' or _PLAYER_NAMES.search(name)):return group
     if _SCENE_NAMES.search(path):return 'Scenes'
     for pattern, group in _NAME_GROUPS:
         if pattern.search(name):return group
@@ -219,33 +224,70 @@ def texture_group(asset, tabs, stems=None):
     return 'Other'
 
 
-def _ep12_owners(report):
-    """{asset id: group} of the Episode I&II files the Modkit's own Episode I&II tabs list: every creature archive
-    (ep12_models.creatures: normal, Ultimate, split-screen and event BMLs, most of them members of the area GSL files)
-    with its extra texture files, and every NPC model's texture bank and archive (character_catalog.ep12_field_npcs).
-    Errors leave a list out (the name rules then place its files)."""
+def _list_owners(report, ep12):
+    """{asset id: group} of the files the Modkit's own tabs list, so a bank goes where its tab shows it (before the
+    file-tab and name rules; an archive id stands for every bank in it):
+    - Creatures: Episode I&II every creature archive (ep12_models.creatures: normal, Ultimate, split-screen and event
+      BMLs, most of them members of the area GSL files) with its extra texture files; Episode III the creature cards'
+      texture banks (card_models.catalog: the row's own bank, else the model's positional bank);
+    - Items: Episode III the item cards' texture banks (Episode I&II: ItemTexture.afs by name);
+    - NPCs: every NPC model's texture bank and its archive (character_catalog.ep12_field_npcs / the build's
+      field_npcs);
+    - Props: every prop's texture bank (props.catalog).
+    A file on two lists keeps the first (in that order). Errors leave a list out (the other rules then place it)."""
+    from . import model_export
     out = {}
+    assets = report['assets']
     try:
-        from . import ep12_models
-        for row in ep12_models.creatures(report):
-            for asset_id in [row['archive']] + list(row.get('extra') or ()):
-                out.setdefault(asset_id, 'Creatures')
+        if ep12:
+            from . import ep12_models
+            for row in ep12_models.creatures(report):
+                for asset_id in [row['archive']] + list(row.get('extra') or ()):
+                    out.setdefault(asset_id, 'Creatures')
+        else:
+            from . import card_models
+            cards = card_models.catalog(report)
+            for tab, part in (('Creatures', 'creatures'), ('Items', 'items')):
+                for row in cards[part].values():
+                    own = [row.get(k) for k in ('texture', 'texture_member', 'bank') if row.get(k) is not None]
+                    if not own and tab == 'Creatures' and row.get('model') is not None:
+                        banks, positional = model_export.candidate_banks(assets, assets[row['model']])
+                        own = [banks[0]['id']] if banks and positional else []
+                    for asset_id in own:
+                        out.setdefault(asset_id, tab)
     except Exception:
         pass
     try:
         from . import character_catalog
-        assets = report['assets']
-        for npc in character_catalog.ep12_field_npcs(report):
+        npcs = character_catalog.ep12_field_npcs(report) if ep12 else character_catalog.build(report)['field_npcs']
+        for npc in npcs:
             for asset_id in (npc.get('texture_asset'), npc.get('model_asset')):
                 if asset_id is None:
                     continue
                 parent = assets[asset_id].get('parent')
                 out.setdefault(asset_id, 'NPCs')
-                if parent is not None and assets[parent]['kind'] == 'BML archive':
+                if parent is not None and assets[parent]['kind'] == 'BML archive' and ep12:
                     out.setdefault(parent, 'NPCs')
     except Exception:
         pass
+    try:
+        from . import props
+        for row in props.catalog(report)['rows'].values():
+            if row.get('bank') is not None:
+                out.setdefault(row['bank'], 'Props')
+    except Exception:
+        pass
     return out
+
+
+def _owner(report, asset, owners):
+    """The group of the nearest listed file in a texture container's archive chain (_list_owners), else None."""
+    assets = report['assets']
+    while asset is not None:
+        if asset['id'] in owners:
+            return owners[asset['id']]
+        asset = assets[asset['parent']] if asset.get('parent') is not None else None
+    return None
 
 
 def _ep12_place(report, asset, owners, tabs, stems):
@@ -284,13 +326,14 @@ def texture_jobs(report):
     """[(asset id, folder, is a loose GVR)] of every texture container of the disc: GVM banks (Project.bank_asset's
     readable locators) and loose GVR textures (Project.loose_texture), folder "<group>/<disc file>", in the order of
     TEXTURE_GROUPS (then disc order). Added project files are not the disc's and are left out. Episode I&II discs
-    are placed by their own lists (_ep12_place)."""
+    are placed by their own lists (_ep12_place); on both games the tabs' lists come first (_list_owners)."""
     from . import palettes
     from .game_profiles import is_ep12
     from .modpack_import import file_tabs
     tabs = file_tabs(_ReportOnly(report))
     stems = _stem_groups(tabs)
-    owners = _ep12_owners(report) if is_ep12(report) else None
+    ep12 = is_ep12(report)
+    owners = _list_owners(report, ep12)
     by_id = report['assets']
     out = []
     for asset in report['assets']:
@@ -306,10 +349,10 @@ def texture_jobs(report):
             if not loose or palettes.is_asset(asset):continue
         else:
             continue
-        if owners is not None:
+        if ep12:
             group, folder = _ep12_place(report, asset, owners, tabs, stems)
         else:
-            group = texture_group(asset, tabs, stems)
+            group = _owner(report, asset, owners) or texture_group(asset, tabs, stems)
             folder = group + '/' + safe_name(PurePosixPath(locator[0]['path']).name, 'disc')
         out.append((TEXTURE_GROUPS.index(group), asset['id'], folder, loose))
     out.sort(key=lambda job: job[:2])
