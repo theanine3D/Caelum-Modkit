@@ -447,6 +447,48 @@ def scene_for(report, name):
     return names[hits[0]] if hits else None
 
 
+def room_frames(reader, set_name, area):
+    """{section id: (row-vector matrix, angles)} of the scene a set is placed in, for Episode I&II sets; {} otherwise.
+    Episode I&II placement positions and angles are relative to their room (the record's Block, a scene section id):
+    TSetManager::apply_floor_set_rows -> apply_room_transform_to_object_rows / _to_enemy_rows look the room up with
+    find_scene_room_by_id (the section whose id, +0 of its 0x34-byte record, equals Block) and apply_room_transform
+    moves the position by translate(room position) * Rz * Rx * Ry and adds the room's angles (pso-decomp
+    src/pso/map/TSetManager.cpp). A Block with no such section is left as it is, as the game does."""
+    if not str(area).startswith('ep12:'):return {}
+    scene = scene_for(reader.report, set_name)
+    if scene is None:return {}
+    from . import scene_parts, ninja_reader as ninja
+    try:
+        data = reader.read(scene['id']);sections = scene_parts.inspect(data, scene['name'])['sections']
+    except (OSError, FormatError, ValueError, struct.error):
+        return {}
+    out = {}
+    for section in sections:
+        sid = struct.unpack_from('>i', data, section['offset'])[0]
+        x, y, z = section['angles']
+        m = ninja.mul(ninja.mul(ninja.mul(ninja.axis_rotation(1, y), ninja.axis_rotation(0, x)), ninja.axis_rotation(2, z)),
+                      ninja.translation(*section['position']))
+        out.setdefault(sid, (m, tuple(section['angles'])))
+    return out
+
+
+def to_world(record, frames):
+    """(world position in game units, world facing in degrees) of a record (room_frames)."""
+    from . import ninja_reader as ninja
+    frame = frames.get(record['block'])
+    if frame is None:return list(record['pos']), facing_degrees(record)
+    return list(ninja.point(frame[0], record['pos'])), round((facing_degrees(record) + frame[1][1] * 360 / ANGLE_UNITS) % 360, 4)
+
+
+def to_room(position, degrees, block, frames):
+    """The inverse of to_world: (room-relative position, room-relative facing in degrees)."""
+    frame = frames.get(block)
+    if frame is None:return list(position), degrees
+    m = frame[0];d = [position[c] - m[3][c] for c in range(3)]
+    local = [sum(d[c] * m[r][c] for c in range(3)) for r in range(3)]   # row-vector rotation: inverse = transpose
+    return local, (degrees - frame[1][1] * 360 / ANGLE_UNITS) % 360
+
+
 def _quaternion_y(degrees):
     half = math.radians(degrees) / 2
     return [0.0, math.sin(half), 0.0, math.cos(half)]
@@ -534,9 +576,12 @@ def export_glb(report, asset, project=None, meshes=False, section=None):
         builder = placement_models.Builder(doc, blob);models = placement_models.Models(report, project, set_name, kind)
     placed = []
     drawn = 0;fallback = 0;errors = []
+    from .scene_import import Reader
+    frames = room_frames(Reader(report, project), set_name, area)   # Episode I&II: room-relative -> scene positions
     for r in records:
         name = f"{r['index']:03d} {friendly(class_of(kind, area, r['type']), r['type'])}"
-        node = {'name': name, 'translation': [v / units.GAME_UNITS_PER_METRE for v in r['pos']], 'rotation': _quaternion_y(facing_degrees(r)),
+        world, facing = to_world(r, frames)
+        node = {'name': name, 'translation': [v / units.GAME_UNITS_PER_METRE for v in world], 'rotation': _quaternion_y(facing),
                 'extras': properties(r, kind, area)}
         key = None
         if models is not None:
@@ -558,7 +603,8 @@ def export_glb(report, asset, project=None, meshes=False, section=None):
         blob = builder.blob
     doc['nodes'].append({'name': ROOT, 'children': placed,
                          'extras': {'caelum_placements': dict({'schema': 1, 'source': asset['name'], 'sha256': _sha(data), 'kind': kind, 'area': area,
-                                                               units.KEY: units.GAME_UNITS_PER_METRE, 'meshes': bool(meshes)}, **extra),
+                                                               units.KEY: units.GAME_UNITS_PER_METRE, 'meshes': bool(meshes),
+                                                               'room_transform': bool(frames), 'set_name': set_name}, **extra),
                                     'note': 'Move, turn (around the vertical axis), duplicate (Shift+D) or delete the placements (the arrows, or '
                                             'the objects carrying the placement number when models are shown); edit their custom properties. '
                                             'Each one faces where its NPC or object faces. Import it into the Blender file of its scene: the '
@@ -662,6 +708,9 @@ def plan_glb(report, asset_id, data, reader):
     stock = parse(base, kind);by_index = {r['index']: r for r in stock}
     if not dat:area = area_of(asset['name'], kind, {r['type'] for r in stock}, report)
     world = _world(doc, roots[0]);seen = set();out = [];moved = turned = edited = added = 0;notes = []
+    # GLBs written since the room fix (2026-12-10) hold scene positions; older ones the set's room-relative ones
+    frames = room_frames(reader, meta.get('set_name') or (quest_dat.section(whole, number)[3] if dat else asset['name']), area) \
+        if meta.get('room_transform') else {}
     def order(i):
         extras = doc['nodes'][i].get('extras') if isinstance(doc['nodes'][i].get('extras'), dict) else {}
         index = extras.get('caelum_placement');index = index if type(index) is int else 1 << 30
@@ -692,15 +741,17 @@ def plan_glb(report, asset_id, data, reader):
         new_placement = index not in by_index
         base = _new_placement(extras, kind, name) if new_placement else by_index[index]
         record = dict(base);record['pos'] = list(base['pos']);record['angle'] = list(base['angle'])
+        _edited(extras, record, base, kind, name)   # first: the Block says which room the position is relative to
         m = world[i];position = [m[3][c] * UNITS_PER_METRE for c in range(3)]
-        changed_pos = any(abs(position[c] - base['pos'][c]) > POSITION_EPSILON * UNITS_PER_METRE for c in range(3))
-        if changed_pos:record['pos'] = position
         forward = (m[2][0], m[2][2])          # the node's +Z axis in world space
         if math.hypot(*forward) < 1e-6:raise FormatError(f'"{name}" has no horizontal facing (scaled to zero or tipped over)')
         degrees = math.degrees(math.atan2(forward[0], forward[1])) % 360
+        position, degrees = to_room(position, degrees, record['block'], frames)
+        changed_pos = any(abs(position[c] - base['pos'][c]) > POSITION_EPSILON * UNITS_PER_METRE for c in range(3)) \
+            or (record['block'] != base['block'] and record['block'] in frames)
+        if changed_pos:record['pos'] = position
         changed_turn = abs((degrees - facing_degrees(base) + 180) % 360 - 180) > FACING_EPSILON
         if changed_turn:record['angle'][1] = round(degrees * ANGLE_UNITS / 360) % ANGLE_UNITS
-        _edited(extras, record, base, kind, name)
         fields_changed = any(record[k] != base[k] for k in ('type', 'block', 'wave', 'work')) or record['angle'][0] != base['angle'][0] \
             or record['angle'][2] != base['angle'][2] or any(record[k] != base[k] for k in ('move', 'ident', 'id_num', 'scale') if k in base)
         if new_placement or index in seen:added += 1
