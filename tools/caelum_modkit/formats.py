@@ -7,6 +7,15 @@ from pathlib import PurePosixPath
 
 LIMIT = 64 * 1024 * 1024
 MEMBERS = 8192
+# Episode I&II SOUND.BIN: an AFS without a name table holding 38 MusyX banks of four files each, in this order
+# (pso-decomp src/pso/audio/SoundControlState.cpp sound_bank_filenames / sound_bank_file_indices: <bank>.proj,
+# .pool, .sdir, .samp). Episode III's sound.bin names its members itself.
+EP12_SOUND_BANKS = ("player", "weapon", "technic", "system", "a_enemy", "a_env", "b1_enemy", "b2_enemy", "b3_enemy",
+                    "b4_enemy", "b5_enemy", "b6_enemy", "b7_enemy", "b81_enemy", "b82_enemy", "c_enemy", "c_env", "city",
+                    "d1_enemy", "d1_env", "d2_enemy", "d2_env", "f_enemy", "f_env", "j_enemy", "j_env", "m_enemy",
+                    "m_env", "nb_enemy", "nb_env", "t_enemy", "t_env", "v1_enemy", "v1_env", "v2_enemy", "v2_env",
+                    "w_enemy", "w_env")
+EP12_SOUND_FILES = tuple(f"{bank}.{part}" for bank in EP12_SOUND_BANKS for part in ("proj", "pool", "sdir", "samp"))
 
 
 class FormatError(ValueError):
@@ -148,6 +157,8 @@ def children(name, data, gsl=False):
             no, ns = struct.unpack_from("<II", data, table_end)
             if ns >= count * 48 and no >= table_end and no + ns <= len(data):
                 names = [data[no+i*48:no+i*48+32].split(b"\0")[0].decode("latin-1") for i in range(count)]
+        if not names and PurePosixPath(name).name.lower() == "sound.bin" and count == len(EP12_SOUND_FILES):
+            names = list(EP12_SOUND_FILES)
         for i in range(count):
             off, size = struct.unpack_from("<II", data, 8 + i * 8)
             if size and off < 8 + count * 8:

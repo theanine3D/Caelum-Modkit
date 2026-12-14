@@ -73,6 +73,53 @@ class AudioTab:
                 self.tree.selection_set(keep);self.tree.see(keep);self.selection()
 
     # ---- list ----
+    sound_search = ""
+
+    def list_ep12_sounds(self, group, asset_row, query):
+        """Episode I&II Sound effects: the 38 banks of sound.bin, one row each labelled by what it holds
+        (musyx.EP12_BANK_LABELS), its four files under it. The search matches a bank's name, its label and the game
+        functions the hints say request its sounds (sound_names_ep12.json), so a function name finds its bank; Edit
+        Sound Effects… then opens with that search. Other sound files (browser/sound) follow under Other files."""
+        from . import musyx
+        assets = self.report["assets"]
+        banks = {}
+        for asset in assets:
+            kind = asset["depth"] == 1 and asset["locator"][0].get("path", "").lower() == "sound.bin"
+            if kind:
+                banks.setdefault(asset["name"].rpartition(".")[0], []).append(asset)
+        others = [a for a in assets if a["depth"] == 0 and a["category"] == "Audio"
+                  and a["kind"] in ("MusyX samples", "MusyX sample directory", "MusyX pool", "MusyX project")
+                  and (not query or query in a["name"].lower())]
+        matched = []
+        for bank in musyx.EP12_BANKS:
+            if bank not in banks:
+                continue
+            label = musyx.EP12_BANK_LABELS.get(bank, "")
+            hints = musyx.names(bank, ep12=True)
+            hits = 0
+            if query and query not in f"{bank} {label} sound effects sound.bin".lower():
+                hits = sum(1 for row in hints.values() if any(query in c.lower() for c in row["callers"]))
+                if not hits:
+                    continue
+            matched.append((bank, label, hints, hits))
+        if not matched and not others:
+            return 0 if query else None
+        parent = group("", f"Sound effects ({len(matched)} banks)", self.audio_group_note("Sound effects"), bool(query),
+                       "Sound effects")
+        shown = 0
+        self.sound_search = query if query and any(hits for *_, hits in matched) else ""
+        for bank, label, hints, hits in matched:
+            named = sum(1 for row in hints.values() if row["callers"])
+            text = (f"{bank} ({hits} samples match)" if hits != 1 else f"{bank} ({hits} sample match)") if hits else bank
+            sub = group(parent, text, f"{label} · {len(hints)} samples, {named} with hints", bool(query), "Sound effects")
+            for asset in sorted(banks[bank], key=lambda a: a["locator"][1].get("ordinal", 0)):
+                asset_row(sub, asset);shown += 1
+        if others:
+            sub = group(parent, f"Other files ({len(others)})", "sound banks outside sound.bin", False, "Sound effects")
+            for asset in others:
+                asset_row(sub, asset);shown += 1
+        return shown
+
     def list_audio(self, query, rows, types):
         """Fill the tree with the Audio subcategories. rows: the tab's catalog assets (already filtered by query)."""
         query = (query or "").lower()
@@ -173,9 +220,12 @@ class AudioTab:
                                      values=(f"{s['function']} · plays {custom_cards.sound_text(s['replace'])}", "",
                                              "Modified" if s["replace"] else "Import, Export"))
                     shown += 1
+        hint_banks = self.list_ep12_sounds(group, asset_row, query) if ep12 else None
+        if hint_banks is not None:
+            shown += hint_banks
         for name in mc.GROUPS[2:]:
             members = by_group[name]
-            if not members:
+            if not members or (ep12 and name == "Sound effects"):
                 continue
             parent = group("", f"{name} ({len(members)})", self.audio_group_note(name), False, name)
             if name == "Area music":   # one subgroup per slbgm_<area>.afs bank, tracks by member number
@@ -193,7 +243,10 @@ class AudioTab:
         if ep12:
             self.write_details(
                 "Audio (Episode I&II disc): Music lists every background stream, Area music the tracks of the area music banks "
-                "(slbgm_<area>.afs, by track number); Jingles, Sound effects and Movies and unused hold the other audio files. Export WAV… and Import WAV… work on each stream. Which scene plays "
+                "(slbgm_<area>.afs, by track number); Sound effects the 38 banks of sound.bin by floor or use (search a "
+                "game function name to find the bank that plays it); Jingles and Movies and unused hold the other audio "
+                "files. Export WAV… and Import WAV… work on each stream; Edit Sound Effects… plays, exports and replaces "
+                "the samples of a bank. Which scene plays "
                 "which track is not known yet for Episode I&II (it is a table in the game's executable).")
             return
         self.write_details(
@@ -347,7 +400,9 @@ class AudioTab:
             "Free slots": "Names the game asks for that this disc does not have; those places are silent. Fill Slot… adds a "
                           "stream under that name.",
             "Jingles": "The four loading stings (bass, map1, map2, quest .acx).",
-            "Sound effects": "sound.bin's sound banks: select a .samp or .sdir and use Edit Sound Effects….",
+            "Sound effects": "sound.bin's sound banks: select a .samp or .sdir and use Edit Sound Effects…. On an Episode "
+                             "I&II disc each bank is labelled by the floors or use it serves, and the search also finds "
+                             "the game functions that play its sounds (hints from pso-decomp).",
             "Battle announcer": "The voice that calls each battle phase as its banner comes up (Dice, Set, Move, Action, "
                                 "Draw, Defense). Each line is a sample of sound.bin's system sound group: select one and "
                                 "press Edit Sound Effects… to play, export or replace it.",

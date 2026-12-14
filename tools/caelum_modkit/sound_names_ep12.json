@@ -1,0 +1,11885 @@
+{
+"groups": {
+"a_enemy": {
+"321": {
+"callers": [
+"TObjEneDimedian::play_attack_sound",
+"TObjEneDimedian::spawn_death_effect",
+"TObjEneSaver::state_attack"
+],
+"fx": [
+527,
+589
+]
+},
+"322": {
+"callers": [
+"TObjEneDf2Bringer::update_slash_state"
+],
+"fx": [
+538
+]
+},
+"595": {
+"callers": [],
+"fx": [
+526
+]
+},
+"596": {
+"callers": [
+"TObjEneSaver::state_nail"
+],
+"fx": [
+528
+]
+},
+"597": {
+"callers": [
+"TObjEneSaver::state_jump_attack"
+],
+"fx": [
+529
+]
+},
+"598": {
+"callers": [
+"TObjEneSaver::state_jump_attack"
+],
+"fx": [
+530
+]
+},
+"599": {
+"callers": [
+"TObjEneSaver::state_defence"
+],
+"fx": [
+531
+]
+},
+"600": {
+"callers": [],
+"fx": [
+532,
+539,
+549,
+565,
+572,
+582
+]
+},
+"601": {
+"callers": [
+"TObjEneSaver::update_collapse_and_destroy"
+],
+"fx": [
+533
+]
+},
+"602": {
+"callers": [
+"TObjEneDf2Bringer::play_move_sound"
+],
+"fx": [
+534
+]
+},
+"603": {
+"callers": [
+"TObjEneDf2Bringer::update_rush_state",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+535
+]
+},
+"604": {
+"callers": [
+"TObjEneDf2Bringer::update_shot_state"
+],
+"fx": [
+536
+]
+},
+"605": {
+"callers": [
+"TObjEneDf2Bringer::update_shot_state",
+"TObjEneSaver::state_nail",
+"play_ground_contact_sound"
+],
+"fx": [
+537,
+591
+]
+},
+"606": {
+"callers": [
+"TObjEneDf2Bringer::update_rush_state"
+],
+"fx": [
+540
+]
+},
+"607": {
+"callers": [
+"TObjEneDf2Bringer::update_stagger_state"
+],
+"fx": [
+541
+]
+},
+"608": {
+"callers": [],
+"fx": [
+543
+]
+},
+"609": {
+"callers": [
+"TObjEneRe4Sorcerer::create_effect"
+],
+"fx": [
+544
+]
+},
+"610": {
+"callers": [
+"TObjEneRe4Sorcerer::create_effect"
+],
+"fx": [
+545
+]
+},
+"611": {
+"callers": [],
+"fx": [
+546
+]
+},
+"612": {
+"callers": [],
+"fx": [
+547
+]
+},
+"613": {
+"callers": [],
+"fx": [
+548
+]
+},
+"614": {
+"callers": [
+"TObjEneBalClawBody::run_death_sequence",
+"TObjEneBalClawClaw::run_death_sequence",
+"TObjEneDarkGunner::update_dying",
+"TObjEneDimedian::spawn_death_effect",
+"TObjEneRe4Sorcerer::update_death_state",
+"TObjEneRe7Berura::update_death_state"
+],
+"fx": [
+551,
+563,
+581
+]
+},
+"615": {
+"callers": [
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+555
+]
+},
+"616": {
+"callers": [
+"TObjEneRe7Berura::update_dizzy_state",
+"TObjEneRe7Berura::update_emerge_state",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+556,
+561
+]
+},
+"617": {
+"callers": [
+"TObjEneRe7Berura::play_band_sound"
+],
+"fx": [
+557
+]
+},
+"618": {
+"callers": [
+"TObjEneRe7Berura::update_punch_state"
+],
+"fx": [
+558
+]
+},
+"619": {
+"callers": [
+"TObjEneRe7Berura::update_punch_state"
+],
+"fx": [
+559
+]
+},
+"620": {
+"callers": [
+"TObjEneRe7Berura::update_melee_state"
+],
+"fx": [
+560
+]
+},
+"621": {
+"callers": [
+"TObjEneRe7Berura::update_damage_state"
+],
+"fx": [
+564
+]
+},
+"622": {
+"callers": [
+"TObjEneDarkGunner::update_move"
+],
+"fx": [
+566
+]
+},
+"623": {
+"callers": [
+"TObjEneDarkGunner::update_attack"
+],
+"fx": [
+567
+]
+},
+"624": {
+"callers": [
+"TObjEneDarkGunner::update_attack"
+],
+"fx": [
+568
+]
+},
+"625": {
+"callers": [
+"TObjEneDarkGunner::update_attack",
+"play_ground_landing_sound"
+],
+"fx": [
+569
+]
+},
+"626": {
+"callers": [
+"TObjEneDarkGunner::run_miss_reaction",
+"play_ground_step_sound"
+],
+"fx": [
+571
+]
+},
+"627": {
+"callers": [
+"TObjEneDarkGunner::update_attack"
+],
+"fx": [
+573
+]
+},
+"628": {
+"callers": [
+"TObjEneBalClawBody::update_combine"
+],
+"fx": [
+574
+]
+},
+"629": {
+"callers": [],
+"fx": [
+575
+]
+},
+"630": {
+"callers": [
+"TObjEneBalClawClaw::update_attack"
+],
+"fx": [
+576
+]
+},
+"631": {
+"callers": [
+"TObjEneBalClawBody::update_combined_attack",
+"play_ground_landing_sound"
+],
+"fx": [
+577
+]
+},
+"632": {
+"callers": [
+"TObjEneBalClawBody::update_attack",
+"play_ground_contact_sound"
+],
+"fx": [
+578
+]
+},
+"633": {
+"callers": [
+"TObjEneBalClawBody::update_chase",
+"TObjEneBalClawClaw::update_chase",
+"TObjEneBalClawClaw::update_damage",
+"play_ground_step_sound"
+],
+"fx": [
+579
+]
+},
+"634": {
+"callers": [],
+"fx": [
+585
+]
+},
+"635": {
+"callers": [],
+"fx": [
+586
+]
+},
+"636": {
+"callers": [
+"TObjEneDimedian::play_death_sound"
+],
+"fx": [
+587
+]
+},
+"637": {
+"callers": [
+"TObjEneDimedian::play_hurt_sound"
+],
+"fx": [
+588
+]
+},
+"638": {
+"callers": [
+"TObjEneDimedian::play_group_chase_sound",
+"play_ground_landing_sound"
+],
+"fx": [
+590
+]
+}
+},
+"a_env": {
+"103": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TObjPlayer::record_kill"
+],
+"fx": [
+602
+]
+},
+"111": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+603
+]
+},
+"117": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+604
+]
+},
+"120": {
+"callers": [
+"TOKeyAncient03::trigger_activate_sound",
+"TOKeyAncient03::trigger_deactivate_sound"
+],
+"fx": [
+605
+]
+},
+"130": {
+"callers": [],
+"fx": [
+606
+]
+},
+"139": {
+"callers": [
+"TDuelEffectCtrl::update_duel_start_countdown",
+"TOMineIcon04::play_trigger_sound",
+"TOTrapAncient01::update_holding",
+"TOTrapAncient02::update_effects",
+"play_container_break_sound"
+],
+"fx": [
+608
+]
+},
+"639": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoorAncient08::play_open_sound",
+"TODoorAncient09::play_open_sound"
+],
+"fx": [
+592
+]
+},
+"640": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TODoorAncient08::update_closed",
+"TODoorAncient08::update_open",
+"TODoorAncient09::update_closed",
+"TODoorAncient09::update_open",
+"TOKey::play_activate_sound"
+],
+"fx": [
+593
+]
+},
+"641": {
+"callers": [
+"TOKey::play_activate_sound"
+],
+"fx": [
+594
+]
+},
+"642": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+595
+]
+},
+"643": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TODoorAncient08::play_open_sound",
+"TODoorAncient09::play_open_sound",
+"TOKey::play_activate_sound"
+],
+"fx": [
+596
+]
+},
+"644": {
+"callers": [
+"TODoor::update_open",
+"TOKey::play_deactivate_sound",
+"play_container_break_sound"
+],
+"fx": [
+597
+]
+},
+"645": {
+"callers": [],
+"fx": [
+598
+]
+},
+"646": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_closing",
+"TODoor::update_open",
+"TODoor::update_opening",
+"TODoorAncient01::update_closed",
+"TODoorAncient01::update_open",
+"TODoorAncient03::update_closed",
+"TODoorAncient03::update_open",
+"TODoorAncient04::update_closed",
+"TODoorAncient04::update_open",
+"TODoorAncient05::update_closed",
+"TODoorAncient05::update_open",
+"TODoorAncient06::update_closed",
+"TODoorAncient06::update_open",
+"TODoorAncient07::update_closed",
+"TODoorAncient07::update_open",
+"TODoorAncient08::update_closed",
+"TODoorAncient08::update_open",
+"TODoorAncient09::update_closed",
+"TODoorAncient09::update_open",
+"TObjPlayer::play_heal_effect"
+],
+"fx": [
+600
+]
+},
+"647": {
+"callers": [
+"TContainerAncient01::update_blast",
+"TContainerAncient01R::update_blast",
+"TObjFogCollisionPoison::play_poison_persistent_sound",
+"play_container_break_sound"
+],
+"fx": [
+614
+]
+},
+"648": {
+"callers": [
+"TOTrapAncient02::update_effects",
+"TObjFogCollisionPoison::play_poison_sound"
+],
+"fx": [
+619
+]
+},
+"649": {
+"callers": [
+"TContainerAncient01::update_blast",
+"TContainerAncient01R::update_blast",
+"TOSensor::play_off_loop_sound",
+"TObjFogCollisionPoison::play_poison_persistent_sound"
+],
+"fx": [
+620
+]
+},
+"725": {
+"callers": [
+"TOFence::update_trigger",
+"play_container_break_sound"
+],
+"fx": [
+607
+]
+},
+"74": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TODoor::update_open",
+"TODoorAncient08::play_open_sound",
+"TODoorAncient08::update_closed",
+"TODoorAncient08::update_open",
+"TODoorAncient09::play_open_sound",
+"TODoorAncient09::update_closed",
+"TODoorAncient09::update_open",
+"TOMineIcon04::play_trigger_sound",
+"TOTrapAncient01::play_sounds"
+],
+"fx": [
+599
+]
+},
+"798": {
+"callers": [
+"TOTrapAncient01::play_sounds",
+"TOTrapAncient01::update_springing",
+"TOTrapAncient02::update_effects"
+],
+"fx": [
+610
+]
+},
+"799": {
+"callers": [
+"TOKey::play_deactivate_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+611
+]
+},
+"800": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TOTrapAncient01::update_springing",
+"TOWreckAncientBrakable::run_task"
+],
+"fx": [
+609
+]
+},
+"814": {
+"callers": [
+"TOTrapAncient01::play_sounds",
+"TOTrapAncient01::update_holding",
+"TOTrapAncient02::update_effects"
+],
+"fx": [
+616
+]
+},
+"816": {
+"callers": [
+"TOTrapAncient01::update_springing"
+],
+"fx": [
+615
+]
+},
+"93": {
+"callers": [
+"TOKey::play_activate_sound",
+"play_container_break_sound"
+],
+"fx": [
+601
+]
+}
+},
+"b1_enemy": {
+"106": {
+"callers": [
+"TBoss1DragonEffBullet"
+],
+"fx": [
+275
+]
+},
+"113": {
+"callers": [
+"TBoss1DragonEffBullet::run_task"
+],
+"fx": [
+276
+]
+},
+"119": {
+"callers": [
+"TBoss1Dragon::update_breath_attack_state"
+],
+"fx": [
+277
+]
+},
+"126": {
+"callers": [
+"TBoss1Dragon::handleFallState",
+"TBoss1Dragon::update_appearance_state"
+],
+"fx": [
+278
+]
+},
+"132": {
+"callers": [
+"TBoss1Dragon::update_dive_state",
+"TBoss1Dragon::update_emergence_state"
+],
+"fx": [
+279
+]
+},
+"14": {
+"callers": [
+"TBoss1Dragon::play_sound_if_in_band"
+],
+"fx": [
+265
+]
+},
+"140": {
+"callers": [
+"TBoss1Dragon::update_dive_state",
+"TBoss1Dragon::update_spinning_projectile_attack"
+],
+"fx": [
+280
+]
+},
+"147": {
+"callers": [
+"TBoss1Dragon::update_head_down_attack_state"
+],
+"fx": [
+282
+]
+},
+"153": {
+"callers": [
+"TBoss1Dragon::handle_spiral_state",
+"TBoss1Dragon::update_burrow_inward_run",
+"TBoss1Dragon::update_burrow_outward_run"
+],
+"fx": [
+281
+]
+},
+"25": {
+"callers": [],
+"fx": [
+266
+]
+},
+"36": {
+"callers": [
+"TBoss1Dragon::update_lift_state"
+],
+"fx": [
+267
+]
+},
+"4": {
+"callers": [
+"TBoss1Dragon::update_stand_state"
+],
+"fx": [
+264
+]
+},
+"45": {
+"callers": [
+"TBoss1Dragon::handleFallState",
+"TBoss1Dragon::play_flap_sound",
+"TBoss1Dragon::update_air_fire_state",
+"TBoss1Dragon::update_appearance_state",
+"TBoss1Dragon::update_lift_state"
+],
+"fx": [
+268
+]
+},
+"54": {
+"callers": [],
+"fx": [
+269
+]
+},
+"63": {
+"callers": [
+"TBoss1Dragon::update_appearance_state",
+"TBoss1Dragon::update_head_down_attack_state"
+],
+"fx": [
+270
+]
+},
+"72": {
+"callers": [
+"TBoss1Dragon::update_death_state"
+],
+"fx": [
+271
+]
+},
+"82": {
+"callers": [],
+"fx": [
+272
+]
+},
+"91": {
+"callers": [
+"TBoss1Dragon::update_tail_attack_state"
+],
+"fx": [
+273
+]
+},
+"99": {
+"callers": [
+"TBoss1Dragon::update_air_fire_state"
+],
+"fx": [
+274
+]
+}
+},
+"b2_enemy": {
+"703": {
+"callers": [
+"TBoss2DeRolLe::update_sound_origins_and_loop"
+],
+"fx": [
+405
+]
+},
+"704": {
+"callers": [
+"TObjBoss2CeilJunk::run_task"
+],
+"fx": [
+406
+]
+},
+"705": {
+"callers": [
+"TBoss2DeRolLe::handle_ceiling_pass_state"
+],
+"fx": [
+407
+]
+},
+"706": {
+"callers": [
+"TBoss2DeRolLe::state_launch_mines"
+],
+"fx": [
+408
+]
+},
+"707": {
+"callers": [
+"TBoss2FloorMine::state_armed",
+"TBoss2TargetMine::state_launch"
+],
+"fx": [
+409
+]
+},
+"708": {
+"callers": [
+"TBoss2Mine::state_explode"
+],
+"fx": [
+410
+]
+},
+"709": {
+"callers": [
+"TBoss2DeRolLe::break_shell"
+],
+"fx": [
+411
+]
+},
+"710": {
+"callers": [
+"TBoss2DeRolLe::handle_bite_state",
+"TBoss2Tentacle::run_task"
+],
+"fx": [
+412
+]
+},
+"711": {
+"callers": [
+"TBoss2DeRolLe::spawn_photon_pad"
+],
+"fx": [
+413
+]
+},
+"712": {
+"callers": [
+"TBoss2DeRolLe::handle_laser_attack_state"
+],
+"fx": [
+414
+]
+},
+"713": {
+"callers": [
+"TBoss2DeRolLe::handle_laser_attack_state"
+],
+"fx": [
+415
+]
+},
+"714": {
+"callers": [
+"TObjBoss2Tunnel::run_task"
+],
+"fx": [
+416
+]
+},
+"715": {
+"callers": [
+"TObjBoss2Tunnel::run_task"
+],
+"fx": [
+417
+]
+},
+"716": {
+"callers": [],
+"fx": [
+418
+]
+},
+"717": {
+"callers": [
+"TObjBoss2Tunnel::run_task"
+],
+"fx": [
+419
+]
+},
+"718": {
+"callers": [
+"TBoss2DeRolLe::apply_hp_damage_with_sound",
+"TBoss2DeRolLe::run_hit_reaction"
+],
+"fx": [
+420
+]
+},
+"719": {
+"callers": [],
+"fx": [
+421
+]
+},
+"720": {
+"callers": [
+"TBoss2DeRolLe::handle_bite_state",
+"TBoss2DeRolLe::handle_death_state",
+"TBoss2DeRolLe::handle_forward_jump_state",
+"TBoss2DeRolLe::handle_intro_camera_state",
+"TBoss2DeRolLe::handle_side_jump_state"
+],
+"fx": [
+422
+]
+},
+"721": {
+"callers": [
+"TBoss2DeRolLe::handle_bite_state",
+"TBoss2DeRolLe::handle_ceiling_pass_state",
+"TBoss2DeRolLe::handle_death_state",
+"TBoss2DeRolLe::handle_forward_jump_state",
+"TBoss2DeRolLe::handle_intro_camera_state",
+"TBoss2DeRolLe::handle_roll_dive_state",
+"TBoss2DeRolLe::handle_side_jump_state",
+"TBoss2DeRolLe::state_ceiling_attack"
+],
+"fx": [
+423
+]
+}
+},
+"b3_enemy": {
+"763": {
+"callers": [
+"TBoss3Volopt::dispatch_mode",
+"TBoss3Volopt::update_phase1"
+],
+"fx": [
+491
+]
+},
+"764": {
+"callers": [
+"TBoss3Volopt::dispatch_mode",
+"TBoss3Volopt::update_phase2"
+],
+"fx": [
+492
+]
+},
+"765": {
+"callers": [
+"TBoss3Volopt::update_intro_cutscene"
+],
+"fx": [
+493
+]
+},
+"766": {
+"callers": [
+"TBoss3VoloptMonitor::update_hit"
+],
+"fx": [
+494
+]
+},
+"767": {
+"callers": [
+"TBoss3VoloptMonitor::update_destroyed"
+],
+"fx": [
+495
+]
+},
+"768": {
+"callers": [
+"TBoss3VoloptCore::update_orbit_state",
+"TBoss3VoloptCore::update_topple_state"
+],
+"fx": [
+496
+]
+},
+"769": {
+"callers": [
+"TBoss3VoloptHiraisin::update_descend",
+"TBoss3VoloptP01::update_attack"
+],
+"fx": [
+497
+]
+},
+"770": {
+"callers": [
+"TBoss3VoloptP01::update_breakup"
+],
+"fx": [
+498
+]
+},
+"771": {
+"callers": [
+"TBoss3VoloptHiraisin::update_drop"
+],
+"fx": [
+499
+]
+},
+"772": {
+"callers": [
+"TObjGrassWeb::update_hold",
+"TObjVoloptPillar::run_task"
+],
+"fx": [
+500
+]
+},
+"773": {
+"callers": [
+"TObjVoloptCage::update_rise"
+],
+"fx": [
+501
+]
+},
+"774": {
+"callers": [
+"TBoss3VoloptP02::update_front_attack",
+"TBoss3VoloptP02::update_pillar_heal_state"
+],
+"fx": [
+502
+]
+},
+"775": {
+"callers": [
+"TBoss3VoloptP02::update_front_attack"
+],
+"fx": [
+503
+]
+},
+"776": {
+"callers": [
+"TBoss3VoloptP02::update_front_attack"
+],
+"fx": [
+504
+]
+},
+"777": {
+"callers": [
+"TBoss3VoloptP02::update_attack",
+"TBoss3VoloptP02::update_front_attack"
+],
+"fx": [
+505
+]
+},
+"778": {
+"callers": [
+"TBoss3VoloptP02::break_off_part_b",
+"TBoss3VoloptP02::break_off_part_c",
+"TBoss3VoloptP02::trigger_breakup",
+"TBoss3VoloptP02::update_death_sequence"
+],
+"fx": [
+506
+]
+},
+"779": {
+"callers": [
+"TBoss3VoloptP01::update_attack",
+"TBoss3VoloptP01::update_hit"
+],
+"fx": [
+507
+]
+},
+"780": {
+"callers": [
+"TBoss3VoloptP02::update_back_attack"
+],
+"fx": [
+508
+]
+},
+"781": {
+"callers": [
+"TBoss3VoloptP02::update_back_attack"
+],
+"fx": [
+509
+]
+},
+"782": {
+"callers": [
+"TBoss3VoloptP02::update_back_attack"
+],
+"fx": [
+510
+]
+},
+"783": {
+"callers": [
+"TBoss3VoloptMissile::run_task"
+],
+"fx": [
+511
+]
+},
+"784": {
+"callers": [
+"TBoss3VoloptMissile::explode_and_destroy"
+],
+"fx": [
+512
+]
+},
+"785": {
+"callers": [
+"TBoss3VoloptP02::update_attack",
+"TBoss3VoloptP02::update_ring_attack"
+],
+"fx": [
+513
+]
+},
+"786": {
+"callers": [
+"TBoss3VoloptP02::update_attack",
+"TBoss3VoloptP02::update_pillar_heal_state",
+"TBoss3VoloptP02::update_ring_attack"
+],
+"fx": [
+514
+]
+},
+"787": {
+"callers": [
+"TBoss3VoloptP02::update_attack",
+"TBoss3VoloptP02::update_ring_attack"
+],
+"fx": [
+515
+]
+},
+"788": {
+"callers": [
+"TBoss3VoloptP02::update_pillar_heal_state"
+],
+"fx": [
+516
+]
+},
+"789": {
+"callers": [
+"TBoss3VoloptP02::update_attack",
+"TBoss3VoloptP02::update_ring_attack"
+],
+"fx": [
+517
+]
+},
+"790": {
+"callers": [
+"TBoss3VoloptP02::update_front_attack"
+],
+"fx": [
+518
+]
+},
+"791": {
+"callers": [
+"TBoss3VoloptP02::update_front_attack"
+],
+"fx": [
+519
+]
+},
+"792": {
+"callers": [
+"TBoss3VoloptCageShot::run_task",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+520
+]
+},
+"793": {
+"callers": [
+"TBoss3VoloptCore::update_orbit_end_state",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+521
+]
+},
+"794": {
+"callers": [
+"TBoss3VoloptCore::update_grabbed_state"
+],
+"fx": [
+522
+]
+},
+"795": {
+"callers": [
+"TBoss3VoloptCore::update_grabbed_state",
+"play_appear_effects"
+],
+"fx": [
+523
+]
+},
+"796": {
+"callers": [
+"TBoss3Volopt::update_phase1",
+"TBoss3VoloptP02::spawn_ambient_particles",
+"TBoss3VoloptP02::update_death_sequence"
+],
+"fx": [
+524
+]
+},
+"797": {
+"callers": [
+"TBoss3VoloptP02::update_attack",
+"TBoss3VoloptP02::update_ring_attack"
+],
+"fx": [
+525
+]
+}
+},
+"b4_enemy": {
+"319": {
+"callers": [],
+"fx": [
+680
+]
+},
+"320": {
+"callers": [],
+"fx": [
+681
+]
+},
+"380": {
+"callers": [
+"TBoss4DarkFalz::update_roar_sound_timer"
+],
+"fx": [
+621
+]
+},
+"381": {
+"callers": [
+"TBoss4DarkFalz::update_roar_sound_timer"
+],
+"fx": [
+622
+]
+},
+"382": {
+"callers": [
+"TObjDFDemoF"
+],
+"fx": [
+623
+]
+},
+"383": {
+"callers": [
+"TObjDFDemo0::run_task"
+],
+"fx": [
+624
+]
+},
+"384": {
+"callers": [
+"TObjDFDemo0::run_task"
+],
+"fx": [
+625
+]
+},
+"385": {
+"callers": [
+"TObjDFDemo0::run_task"
+],
+"fx": [
+627
+]
+},
+"386": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjDFDemo5",
+"play_ground_step_sound"
+],
+"fx": [
+628,
+674
+]
+},
+"387": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjDFDemo4::run_task"
+],
+"fx": [
+630
+]
+},
+"388": {
+"callers": [
+"TBoss4DarkFalz::play_zako_sound",
+"TBoss4DarkFalz::spawn_ancient_trap"
+],
+"fx": [
+631
+]
+},
+"389": {
+"callers": [
+"TBoss4DarkFalz::start_effect"
+],
+"fx": [
+632
+]
+},
+"390": {
+"callers": [
+"TBoss4Type1::update_move_stnd_pos"
+],
+"fx": [
+634
+]
+},
+"391": {
+"callers": [
+"TBoss4Type1::update_effect_positions"
+],
+"fx": [
+635
+]
+},
+"392": {
+"callers": [
+"TBoss4Type1::update_spawn_uro"
+],
+"fx": [
+636
+]
+},
+"393": {
+"callers": [
+"TBoss4Type1::update_spawn_uro"
+],
+"fx": [
+637
+]
+},
+"394": {
+"callers": [
+"TBoss4Type1::update_attack_countdown"
+],
+"fx": [
+638
+]
+},
+"395": {
+"callers": [
+"TBoss4Type1::update_tech_charge",
+"TBoss4Type2::beam_update"
+],
+"fx": [
+639
+]
+},
+"396": {
+"callers": [
+"TBoss4Type1::update_tech_charge",
+"TBoss4Type2::beam_update"
+],
+"fx": [
+640
+]
+},
+"397": {
+"callers": [],
+"fx": [
+641
+]
+},
+"398": {
+"callers": [
+"TObjDFDemo2::run_task"
+],
+"fx": [
+642
+]
+},
+"399": {
+"callers": [
+"TBoss4Type1::update_tenchu",
+"TBoss4Type2::tenchu_update"
+],
+"fx": [
+644
+]
+},
+"400": {
+"callers": [
+"apply_tenchu_hits"
+],
+"fx": [
+645
+]
+},
+"401": {
+"callers": [
+"TObjDFRecover::run_task"
+],
+"fx": [
+646
+]
+},
+"402": {
+"callers": [
+"TBoss4Type2::md_recover_update"
+],
+"fx": [
+647
+]
+},
+"403": {
+"callers": [
+"TBoss4Type2::md_recover_enter",
+"TObjDFDemo0",
+"TObjDFDemo0::run_task"
+],
+"fx": [
+654
+]
+},
+"404": {
+"callers": [
+"TBoss4Type1::run_hit_reaction"
+],
+"fx": [
+655
+]
+},
+"405": {
+"callers": [
+"TBoss4Type2::run_hit_reaction"
+],
+"fx": [
+656
+]
+},
+"406": {
+"callers": [
+"TObjDFDemo1"
+],
+"fx": [
+657
+]
+},
+"407": {
+"callers": [
+"TObjDFDemo2"
+],
+"fx": [
+658
+]
+},
+"408": {
+"callers": [
+"TObjDFDemo1::run_task"
+],
+"fx": [
+659
+]
+},
+"409": {
+"callers": [
+"TObjDFDemo4::run_task"
+],
+"fx": [
+660
+]
+},
+"410": {
+"callers": [
+"TBoss4Type3::update_cut"
+],
+"fx": [
+661
+]
+},
+"411": {
+"callers": [
+"TBoss4Type3::update_homing"
+],
+"fx": [
+662
+]
+},
+"412": {
+"callers": [
+"TBoss4Type3::enter_capture",
+"play_ground_landing_sound"
+],
+"fx": [
+664
+]
+},
+"413": {
+"callers": [
+"TBoss4Type3::advance_capture",
+"play_ground_contact_sound"
+],
+"fx": [
+665
+]
+},
+"414": {
+"callers": [
+"TBoss4Type3::enter_go_down",
+"play_ground_step_sound"
+],
+"fx": [
+666
+]
+},
+"415": {
+"callers": [
+"TBoss4Type3::update_capture"
+],
+"fx": [
+667
+]
+},
+"416": {
+"callers": [
+"TBoss4Type3::update_scale_sound"
+],
+"fx": [
+668
+]
+},
+"417": {
+"callers": [
+"TBoss4Type3::update_scale_sound"
+],
+"fx": [
+669
+]
+},
+"418": {
+"callers": [
+"TBoss4DarkFalz::spawn_defeat_effects",
+"TBoss4Thanks::update_fade_out",
+"TBoss4Type3::enter_go_up"
+],
+"fx": [
+670
+]
+},
+"419": {
+"callers": [
+"TBoss4Thanks::update_fade_out",
+"TBoss4Type3::enter_go_down"
+],
+"fx": [
+671
+]
+},
+"420": {
+"callers": [
+"TBoss4Type3::update_target_effect_timer",
+"play_ground_landing_sound"
+],
+"fx": [
+672
+]
+},
+"421": {
+"callers": [
+"TBoss4Type3::run_hit_reaction",
+"play_ground_contact_sound"
+],
+"fx": [
+673
+]
+},
+"422": {
+"callers": [
+"TObjDFDemo3::run_task"
+],
+"fx": [
+679
+]
+},
+"439": {
+"callers": [],
+"fx": [
+675
+]
+},
+"440": {
+"callers": [],
+"fx": [
+676
+]
+},
+"470": {
+"callers": [
+"TBoss4Type3::enter_dark_magic"
+],
+"fx": [
+677
+]
+},
+"472": {
+"callers": [],
+"fx": [
+678
+]
+},
+"495": {
+"callers": [
+"TBoss4Type2::jisin_update",
+"TBoss4Type2::tenchu_update",
+"TObjDFDemo0::run_task"
+],
+"fx": [
+626,
+643
+]
+},
+"600": {
+"callers": [
+"TBoss4DarkFalz::enter_zako"
+],
+"fx": [
+633
+]
+}
+},
+"b5_enemy": {
+"105": {
+"callers": [
+"TBoss7Crawfish::update_attack_state"
+],
+"fx": [
+1230
+]
+},
+"112": {
+"callers": [
+"TBoss7Crawfish::update_attack_state"
+],
+"fx": [
+1231
+]
+},
+"118": {
+"callers": [
+"TBoss7Crawfish::update_walk"
+],
+"fx": [
+1232
+]
+},
+"125": {
+"callers": [
+"TBoss7Crawfish::update_dive"
+],
+"fx": [
+1233
+]
+},
+"131": {
+"callers": [
+"TBoss7Crawfish::change_state"
+],
+"fx": [
+1234
+]
+},
+"137": {
+"callers": [
+"TBoss7DeRolLeC::handle_laser_attack_state"
+],
+"fx": [
+1235
+]
+},
+"145": {
+"callers": [
+"TBoss7DeRolLeC::handle_laser_attack_state"
+],
+"fx": [
+1236
+]
+},
+"151": {
+"callers": [
+"TBoss7DeRolLeC::spawn_photon_pad"
+],
+"fx": [
+1237
+]
+},
+"158": {
+"callers": [
+"TBoss7DeRolLeC::break_shell",
+"TBoss7Joint::break_shell"
+],
+"fx": [
+1238
+]
+},
+"163": {
+"callers": [
+"TBoss7DeRolLeC::apply_hp_damage_with_sound",
+"TBoss7DeRolLeC::run_hit_reaction"
+],
+"fx": [
+1239
+]
+},
+"169": {
+"callers": [
+"TBoss7DeRolLeC::handle_death_state"
+],
+"fx": [
+1240
+]
+},
+"20": {
+"callers": [
+"TBoss7DeRolLeC::handle_position_travel_state"
+],
+"fx": [
+1221
+]
+},
+"29": {
+"callers": [
+"TBoss7DeRolLeC::handle_position_travel_state"
+],
+"fx": [
+1222
+]
+},
+"42": {
+"callers": [
+"TBoss7DeRolLeC::update_sound_origins_and_loop"
+],
+"fx": [
+1223
+]
+},
+"51": {
+"callers": [
+"TBoss7DeRolLeC::update_sound_origins_and_loop"
+],
+"fx": [
+1224
+]
+},
+"61": {
+"callers": [
+"TBoss7DeRolLeC::handle_bite_state",
+"TBoss7DeRolLeC::handle_ceiling_attack_state",
+"TBoss7DeRolLeC::handle_forward_jump_state",
+"TBoss7DeRolLeC::handle_side_jump_state"
+],
+"fx": [
+1225
+]
+},
+"70": {
+"callers": [
+"TBoss7DeRolLeC::handle_bite_state",
+"TBoss7DeRolLeC::handle_forward_jump_state",
+"TBoss7DeRolLeC::handle_intro_camera_state",
+"TBoss7DeRolLeC::handle_roll_dive_state",
+"TBoss7DeRolLeC::handle_side_jump_state",
+"TBoss7DeRolLeC::handle_surface_state"
+],
+"fx": [
+1226
+]
+},
+"79": {
+"callers": [
+"TBoss7DeRolLeC::handle_bite_state"
+],
+"fx": [
+1227
+]
+},
+"89": {
+"callers": [
+"TBoss7DeRolLeC::update_sound_origins_and_loop"
+],
+"fx": [
+1228
+]
+},
+"9": {
+"callers": [
+"TBoss7DeRolLeC::handle_intro_camera_state"
+],
+"fx": [
+1220
+]
+},
+"97": {
+"callers": [
+"TBoss7Tentacle::run_task",
+"TBoss7TentacleNeedle::restart_particle_effect"
+],
+"fx": [
+1229
+]
+}
+},
+"b6_enemy": {
+"0": {
+"callers": [
+"TBoss8Dragon::update_stand_state"
+],
+"fx": [
+1368
+]
+},
+"106": {
+"callers": [
+"TBoss8DragonEffBullet"
+],
+"fx": [
+1379
+]
+},
+"113": {
+"callers": [
+"TBoss8DragonEffBullet::run_task"
+],
+"fx": [
+1380
+]
+},
+"119": {
+"callers": [
+"TBoss8Dragon::state_breath_attack"
+],
+"fx": [
+1381
+]
+},
+"126": {
+"callers": [
+"TBoss8Dragon::update_appearance_state",
+"TBoss8Dragon::update_fall_state"
+],
+"fx": [
+1382
+]
+},
+"132": {
+"callers": [
+"TBoss8Dragon::handle_leap_state",
+"TBoss8Dragon::update_dive_state"
+],
+"fx": [
+1383
+]
+},
+"14": {
+"callers": [
+"TBoss8Dragon::play_sound_if_in_band"
+],
+"fx": [
+1369
+]
+},
+"140": {
+"callers": [
+"TBoss8Dragon::update_dive_state",
+"TBoss8Dragon::update_spinning_projectile_attack"
+],
+"fx": [
+1384
+]
+},
+"147": {
+"callers": [
+"TBoss8Dragon::update_head_down_attack_state"
+],
+"fx": [
+1386
+]
+},
+"153": {
+"callers": [
+"TBoss8Dragon::handle_spiral_state",
+"TBoss8Dragon::update_burrow_inward_run",
+"TBoss8Dragon::update_burrow_outward_run"
+],
+"fx": [
+1385
+]
+},
+"25": {
+"callers": [],
+"fx": [
+1370
+]
+},
+"36": {
+"callers": [
+"TBoss8Dragon::update_lift_state"
+],
+"fx": [
+1371
+]
+},
+"430": {
+"callers": [
+"TBoss8Dragon::update_appear_fall_state"
+],
+"fx": [
+1388
+]
+},
+"45": {
+"callers": [
+"TBoss8Dragon::play_flap_sound",
+"TBoss8Dragon::update_air_fire_state",
+"TBoss8Dragon::update_appearance_state",
+"TBoss8Dragon::update_fall_state",
+"TBoss8Dragon::update_lift_state"
+],
+"fx": [
+1372
+]
+},
+"477": {
+"callers": [
+"TBoss8Dragon::play_persistent_sound_if_closest"
+],
+"fx": [
+1387
+]
+},
+"52": {
+"callers": [],
+"fx": [
+1373
+]
+},
+"535": {
+"callers": [
+"TBoss8Dragon::update_appear_walk_state"
+],
+"fx": [
+1389
+]
+},
+"62": {
+"callers": [
+"TBoss8Dragon::update_appearance_state",
+"TBoss8Dragon::update_head_down_attack_state"
+],
+"fx": [
+1374
+]
+},
+"72": {
+"callers": [
+"TBoss8Dragon::update_death_state"
+],
+"fx": [
+1375
+]
+},
+"80": {
+"callers": [],
+"fx": [
+1376
+]
+},
+"91": {
+"callers": [
+"TBoss8Dragon::handle_tail_attack_state"
+],
+"fx": [
+1377
+]
+},
+"99": {
+"callers": [
+"TBoss8Dragon::update_air_fire_state"
+],
+"fx": [
+1378
+]
+}
+},
+"b7_enemy": {
+"100": {
+"callers": [],
+"fx": [
+934
+]
+},
+"107": {
+"callers": [],
+"fx": [
+935
+]
+},
+"121": {
+"callers": [
+"TBoss5Gryphon::handle_descend_state",
+"TBoss5Gryphon::update_bezier_descent",
+"TBoss5Gryphon::update_demo_state",
+"TBoss5Gryphon::update_landing_attack",
+"TBoss5Gryphon::update_offscreen_dive",
+"TBoss5Gryphon::update_run_out"
+],
+"fx": [
+937
+]
+},
+"127": {
+"callers": [
+"TBoss5Gryphon::update_crouch_in"
+],
+"fx": [
+938
+]
+},
+"133": {
+"callers": [
+"TBoss5Gryphon::update_horn_in"
+],
+"fx": [
+939
+]
+},
+"141": {
+"callers": [
+"TBoss5Gryphon::update_horn_out"
+],
+"fx": [
+940
+]
+},
+"148": {
+"callers": [],
+"fx": [
+941
+]
+},
+"155": {
+"callers": [
+"TBoss5Gryphon::update_offscreen_dive"
+],
+"fx": [
+942
+]
+},
+"16": {
+"callers": [
+"TBoss5Gryphon::spawn_ground_splash"
+],
+"fx": [
+925
+]
+},
+"161": {
+"callers": [
+"TBoss5GryphonShockWave::run_task"
+],
+"fx": [
+943
+]
+},
+"167": {
+"callers": [],
+"fx": [
+944
+]
+},
+"173": {
+"callers": [
+"TObjBoss5Ctrl::run_task"
+],
+"fx": [
+945
+]
+},
+"177": {
+"callers": [
+"TBoss5GryphonLightningWing::run_task"
+],
+"fx": [
+946
+]
+},
+"181": {
+"callers": [
+"TBoss5Gryphon::update_howl_state"
+],
+"fx": [
+947
+]
+},
+"185": {
+"callers": [
+"TBoss5Gryphon::update_offscreen_dive"
+],
+"fx": [
+948
+]
+},
+"26": {
+"callers": [],
+"fx": [
+926
+]
+},
+"37": {
+"callers": [
+"TBoss5Gryphon::update_shockwave_attack"
+],
+"fx": [
+927
+]
+},
+"443": {
+"callers": [
+"TObjBoss5Pillar::play_sound_once"
+],
+"fx": [
+949
+]
+},
+"47": {
+"callers": [
+"TBoss5Gryphon::update_shockwave_attack"
+],
+"fx": [
+928
+]
+},
+"5": {
+"callers": [
+"TBoss5Gryphon::update_demo_state"
+],
+"fx": [
+924
+]
+},
+"55": {
+"callers": [
+"TBoss5GryphonTornado::run_task"
+],
+"fx": [
+929
+]
+},
+"64": {
+"callers": [
+"TBoss5Gryphon::update_roar_state"
+],
+"fx": [
+930
+]
+},
+"728": {
+"callers": [
+"TBoss5Gryphon::update_death_state"
+],
+"fx": [
+936
+]
+},
+"73": {
+"callers": [],
+"fx": [
+931
+]
+},
+"83": {
+"callers": [
+"TBoss5Gryphon::play_run_footsteps",
+"TBoss5Gryphon::play_walk_footsteps"
+],
+"fx": [
+932
+]
+},
+"92": {
+"callers": [
+"TBoss5Gryphon::update_demo_state",
+"TBoss5Gryphon::update_ground_takeoff"
+],
+"fx": [
+933
+]
+}
+},
+"b81_enemy": {
+"10": {
+"callers": [
+"TBoss6PlotFalz::advance_intro_timer"
+],
+"fx": [
+1472
+]
+},
+"21": {
+"callers": [
+"TBoss6Type1::run_hit_reaction"
+],
+"fx": [
+1473
+]
+},
+"307": {
+"callers": [
+"TBoss6Demo10_TYPE1_APPEAR::run_task"
+],
+"fx": [
+1506
+]
+},
+"308": {
+"callers": [
+"TBoss6Demo11_TYPE1_DEAD::run_task"
+],
+"fx": [
+1507
+]
+},
+"309": {
+"callers": [
+"TBoss6Demo15_TYPE2_WAIT::run_task"
+],
+"fx": [
+1510
+]
+},
+"310": {
+"callers": [
+"TBoss6Demo20_TYPE2_APPEAR::run_task"
+],
+"fx": [
+1512
+]
+},
+"311": {
+"callers": [
+"TBoss6Demo20_TYPE2_APPEAR::run_task"
+],
+"fx": [
+1513
+]
+},
+"312": {
+"callers": [
+"TBoss6Demo20_TYPE2_APPEAR::run_task"
+],
+"fx": [
+1514
+]
+},
+"313": {
+"callers": [
+"TBoss6Demo20_TYPE2_APPEAR::run_task"
+],
+"fx": [
+1515
+]
+},
+"314": {
+"callers": [
+"TBoss6Demo21_TYPE2_DEAD::run_task"
+],
+"fx": [
+1516
+]
+},
+"315": {
+"callers": [
+"TBoss6Demo21_TYPE2_DEAD::run_task"
+],
+"fx": [
+1517
+]
+},
+"316": {
+"callers": [
+"TBoss6Demo21_TYPE2_DEAD::run_task"
+],
+"fx": [
+1518
+]
+},
+"317": {
+"callers": [
+"TBoss6Demo21_TYPE2_DEAD::run_task"
+],
+"fx": [
+1519
+]
+},
+"318": {
+"callers": [
+"TBoss6Demo21_TYPE2_DEAD::run_task"
+],
+"fx": [
+1520
+]
+},
+"319": {
+"callers": [
+"TBoss6PlotFalz::spawn_player_hit_effects",
+"TBoss6Thanks::update_fade_out"
+],
+"fx": [
+1521
+]
+},
+"32": {
+"callers": [
+"TBoss6Type1::act_scream"
+],
+"fx": [
+1474
+]
+},
+"320": {
+"callers": [
+"TBoss6Thanks::update_fade_out"
+],
+"fx": [
+1522
+]
+},
+"41": {
+"callers": [
+"TBoss6Type1::init_state",
+"TBoss6Type1::init_work",
+"TBoss6Type1::update_hit_timer"
+],
+"fx": [
+1475
+]
+},
+"554": {
+"callers": [
+"TBoss6Demo11_TYPE1_DEAD::run_task"
+],
+"fx": [
+1476
+]
+},
+"556": {
+"callers": [
+"TBoss6Type1::start_attack"
+],
+"fx": [
+1478
+]
+},
+"558": {
+"callers": [
+"TBoss6Type1::init_attack_timer",
+"TBoss6Type1::set_phase_timer_3E"
+],
+"fx": [
+1479
+]
+},
+"559": {
+"callers": [
+"TBoss6Type1::act_fllsr_mv"
+],
+"fx": [
+1480
+]
+},
+"560": {
+"callers": [
+"TBoss6Type1::update_beam_attack",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+1481
+]
+},
+"561": {
+"callers": [
+"TBoss6Type1::update_beam_attack"
+],
+"fx": [
+1482
+]
+},
+"562": {
+"callers": [
+"TBoss6Type1::fire_kakusan_shots"
+],
+"fx": [
+1483
+]
+},
+"563": {
+"callers": [],
+"fx": [
+1484
+]
+},
+"564": {
+"callers": [],
+"fx": [
+1485
+]
+},
+"565": {
+"callers": [
+"TBoss6Type1::check_sweep_hits"
+],
+"fx": [
+1486
+]
+},
+"566": {
+"callers": [
+"TBoss6Type1::tick_trap_countdown",
+"TBoss6Type1::update_charge"
+],
+"fx": [
+1487
+]
+},
+"567": {
+"callers": [
+"TBoss6Type1::spawn_sword_shots"
+],
+"fx": [
+1488
+]
+},
+"568": {
+"callers": [
+"TBoss6Demo10_TYPE1_APPEAR::run_task",
+"TBoss6Demo11_TYPE1_DEAD::run_task",
+"TBoss6Type1::init_charge",
+"TBoss6Type1::init_charge_attack",
+"TBoss6Type1::init_state",
+"TBoss6Type1::init_work"
+],
+"fx": [
+1489
+]
+},
+"569": {
+"callers": [
+"TBoss6Type1::update_down_centop"
+],
+"fx": [
+1490
+]
+},
+"570": {
+"callers": [
+"TBoss6Type1::advance_plot_to_state2"
+],
+"fx": [
+1491
+]
+},
+"571": {
+"callers": [
+"TBoss6Type1::update_hit_timer"
+],
+"fx": [
+1492
+]
+},
+"572": {
+"callers": [
+"TBoss6Type1::enter_release_state"
+],
+"fx": [
+1493
+]
+},
+"573": {
+"callers": [
+"TBoss6GravBall::update_state"
+],
+"fx": [
+1494
+]
+},
+"574": {
+"callers": [
+"TBoss6GravBall::update_charge_effects"
+],
+"fx": [
+1495
+]
+},
+"575": {
+"callers": [
+"TBoss6GravBall::update_charge_effects"
+],
+"fx": [
+1496
+]
+},
+"576": {
+"callers": [
+"TBoss6Type1::init_move_attack"
+],
+"fx": [
+1497
+]
+},
+"577": {
+"callers": [
+"TBoss6GravBall::update_state"
+],
+"fx": [
+1498
+]
+},
+"578": {
+"callers": [
+"TBoss6Type1::spawn_mines"
+],
+"fx": [
+1499
+]
+},
+"579": {
+"callers": [
+"TBoss6Mine::state_2"
+],
+"fx": [
+1500
+]
+},
+"580": {
+"callers": [
+"TBoss6Mine::state_4",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+1501
+]
+},
+"581": {
+"callers": [
+"TBoss6MagMine::explode",
+"TBoss6Mine::explode_damage_players",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+1502
+]
+},
+"582": {
+"callers": [
+"TBoss6Tube::activate_warp",
+"TBoss6Tube::update_countdown"
+],
+"fx": [
+1503
+]
+},
+"584": {
+"callers": [
+"TBoss6Tube::accelerate_scroll_with_sound"
+],
+"fx": [
+1504
+]
+},
+"585": {
+"callers": [
+"TBoss6Type1::init_action_timer"
+],
+"fx": [
+1505
+]
+},
+"592": {
+"callers": [
+"TBoss6Demo11_TYPE1_DEAD::run_task"
+],
+"fx": [
+1508
+]
+},
+"593": {
+"callers": [
+"TBoss6Demo11_TYPE1_DEAD::run_task"
+],
+"fx": [
+1509
+]
+},
+"594": {
+"callers": [
+"TBoss6Demo20_TYPE2_APPEAR::run_task"
+],
+"fx": [
+1511
+]
+},
+"60": {
+"callers": [
+"TBoss6Demo10_TYPE1_APPEAR::run_task"
+],
+"fx": [
+1477
+]
+}
+},
+"b82_enemy": {
+"214": {
+"callers": [
+"TBoss6Type2::update_footstep_effects"
+],
+"fx": [
+1523
+]
+},
+"218": {
+"callers": [
+"TBoss6Type2::update_death_sequence"
+],
+"fx": [
+1524
+]
+},
+"222": {
+"callers": [
+"TBoss6Type2::turn_toward_target_position"
+],
+"fx": [
+1525
+]
+},
+"224": {
+"callers": [
+"TBoss6Type2::update_death_sequence"
+],
+"fx": [
+1526
+]
+},
+"227": {
+"callers": [
+"TBoss6Type2::update_timer"
+],
+"fx": [
+1527
+]
+},
+"230": {
+"callers": [],
+"fx": [
+1528
+]
+},
+"234": {
+"callers": [],
+"fx": [
+1529
+]
+},
+"237": {
+"callers": [
+"TBoss6Type2::update_iai"
+],
+"fx": [
+1530
+]
+},
+"240": {
+"callers": [],
+"fx": [
+1531
+]
+},
+"243": {
+"callers": [],
+"fx": [
+1532
+]
+},
+"245": {
+"callers": [
+"TBoss6Type2::update_niramu"
+],
+"fx": [
+1533
+]
+},
+"248": {
+"callers": [
+"TBoss6Type2::update_attack_timer",
+"TBoss6Type2::update_charge_timer",
+"TBoss6Type2::update_chg_to_bsk"
+],
+"fx": [
+1534
+]
+},
+"251": {
+"callers": [
+"TBoss6Type2::run_task"
+],
+"fx": [
+1535
+]
+},
+"254": {
+"callers": [],
+"fx": [
+1536
+]
+},
+"257": {
+"callers": [
+"TBoss6Type2::init_attack_timers"
+],
+"fx": [
+1537
+]
+},
+"261": {
+"callers": [
+"TBoss6DPB"
+],
+"fx": [
+1539
+]
+},
+"264": {
+"callers": [
+"TBoss6DPB::run_task"
+],
+"fx": [
+1540
+]
+},
+"266": {
+"callers": [
+"TBoss6Type2::update_info_stat"
+],
+"fx": [
+1541
+]
+},
+"268": {
+"callers": [
+"TBoss6Type2::start_flow_soul_effect",
+"TBoss6Type2::update_attack_timer",
+"TBoss6Type2::update_chg_to_bsk",
+"TBoss6Type2::update_info_stat",
+"TBoss6Type2::update_possess_target"
+],
+"fx": [
+1542
+]
+},
+"270": {
+"callers": [
+"TBoss6Mag::act_revival"
+],
+"fx": [
+1543
+]
+},
+"272": {
+"callers": [],
+"fx": [
+1544
+]
+},
+"274": {
+"callers": [
+"TBoss6Mag::run_hit_reaction"
+],
+"fx": [
+1545
+]
+},
+"276": {
+"callers": [
+"TBoss6Mag::run_death_reaction"
+],
+"fx": [
+1546
+]
+},
+"278": {
+"callers": [],
+"fx": [
+1547
+]
+},
+"280": {
+"callers": [],
+"fx": [
+1548
+]
+},
+"281": {
+"callers": [],
+"fx": [
+1549
+]
+},
+"284": {
+"callers": [],
+"fx": [
+1551
+]
+},
+"287": {
+"callers": [
+"TBoss6Type2::drop_random_rocks",
+"TBoss6Type2::spawn_rocks_around_players"
+],
+"fx": [
+1552
+]
+},
+"289": {
+"callers": [
+"TBoss6Rock::update_fall",
+"TBoss6RockChase::run_task"
+],
+"fx": [
+1553
+]
+},
+"290": {
+"callers": [
+"TBoss6Rock::break_and_release",
+"TBoss6RockChase::run_task"
+],
+"fx": [
+1554
+]
+},
+"291": {
+"callers": [],
+"fx": [
+1555
+]
+},
+"292": {
+"callers": [],
+"fx": [
+1556
+]
+},
+"293": {
+"callers": [],
+"fx": [
+1557
+]
+},
+"294": {
+"callers": [],
+"fx": [
+1558
+]
+},
+"295": {
+"callers": [
+"TBoss6Type1::enter_release_state",
+"TBoss6Type1::start_attack",
+"TBoss6Type2::run_hit_reaction"
+],
+"fx": [
+1559
+]
+},
+"296": {
+"callers": [
+"TBoss6Type2::act_bsk_again",
+"TBoss6Type2::spawn_death_soul",
+"TBoss6Type2::start_flow_soul_effect"
+],
+"fx": [
+1560
+]
+},
+"297": {
+"callers": [
+"TBoss6Type2::init_timer_and_play_sound"
+],
+"fx": [
+1561
+]
+},
+"298": {
+"callers": [
+"TBoss6Type2::update_niramu"
+],
+"fx": [
+1562
+]
+},
+"299": {
+"callers": [],
+"fx": [
+1563
+]
+},
+"300": {
+"callers": [],
+"fx": [
+1564
+]
+},
+"301": {
+"callers": [],
+"fx": [
+1565
+]
+},
+"302": {
+"callers": [],
+"fx": [
+1566
+]
+},
+"303": {
+"callers": [],
+"fx": [
+1567
+]
+},
+"304": {
+"callers": [],
+"fx": [
+1568
+]
+},
+"305": {
+"callers": [],
+"fx": [
+1569
+]
+},
+"306": {
+"callers": [],
+"fx": [
+1570
+]
+},
+"586": {
+"callers": [
+"TBoss6Type2::update_attack_sequence"
+],
+"fx": [
+1538
+]
+},
+"587": {
+"callers": [],
+"fx": [
+1550
+]
+}
+},
+"c_enemy": {
+"650": {
+"callers": [
+"TObjGrass::update_chase_target"
+],
+"fx": [
+319
+]
+},
+"651": {
+"callers": [
+"TObjGrass::update_chase_target",
+"TObjGrass::update_hit_reaction",
+"TObjGrass::update_move_forward",
+"TObjGrass::update_swing_attack",
+"TObjGrass::update_web_attack"
+],
+"fx": [
+320
+]
+},
+"652": {
+"callers": [
+"TObjGrass::update_hit_reaction"
+],
+"fx": [
+322
+]
+},
+"653": {
+"callers": [
+"TObjGrass::update_dying"
+],
+"fx": [
+323
+]
+},
+"654": {
+"callers": [],
+"fx": [
+325
+]
+},
+"655": {
+"callers": [
+"TObjGrass::update_web_attack"
+],
+"fx": [
+326
+]
+},
+"656": {
+"callers": [
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+328
+]
+},
+"657": {
+"callers": [
+"TObjGrass::update_dying"
+],
+"fx": [
+329
+]
+},
+"658": {
+"callers": [
+"TObjEneShark::play_alert_sound",
+"TObjEneShark::play_hurt_sound"
+],
+"fx": [
+330
+]
+},
+"659": {
+"callers": [
+"TObjEneShark::play_death_sound"
+],
+"fx": [
+331
+]
+},
+"660": {
+"callers": [
+"TObjEneShark::play_attack_sound",
+"TObjGrass::update_swing_attack"
+],
+"fx": [
+332
+]
+},
+"661": {
+"callers": [
+"TObjEneRe2Flower::state_shoot"
+],
+"fx": [
+333
+]
+},
+"662": {
+"callers": [
+"TObjEneRe2Flower::state_curse"
+],
+"fx": [
+334
+]
+},
+"663": {
+"callers": [
+"TObjEneRe2Flower::state_self_destruct"
+],
+"fx": [
+335
+]
+},
+"664": {
+"callers": [
+"TObjEneRe2Flower::state_self_destruct"
+],
+"fx": [
+336
+]
+},
+"665": {
+"callers": [
+"TObjEneRe2Flower::state_die"
+],
+"fx": [
+337
+]
+},
+"666": {
+"callers": [
+"TObjEneRe2Flower::state_damaged"
+],
+"fx": [
+338
+]
+},
+"667": {
+"callers": [
+"TObjEneRe2Flower::state_attack"
+],
+"fx": [
+339
+]
+},
+"668": {
+"callers": [
+"TObjEneRe2Flower::state_laugh"
+],
+"fx": [
+340
+]
+},
+"669": {
+"callers": [
+"TObjGrass::update_swing_attack"
+],
+"fx": [
+341
+]
+},
+"670": {
+"callers": [
+"TObjEneSlimeOne::update_water_bomb"
+],
+"fx": [
+342
+]
+},
+"671": {
+"callers": [
+"TObjEneSlimeOne::enter_tail_attack"
+],
+"fx": [
+343
+]
+},
+"672": {
+"callers": [
+"TObjEneSlime::try_spawn_child"
+],
+"fx": [
+344
+]
+},
+"673": {
+"callers": [
+"TObjEneSlimeOne::enter_damage"
+],
+"fx": [
+345
+]
+},
+"674": {
+"callers": [
+"TObjEneSlimeOne::enter_death"
+],
+"fx": [
+346
+]
+},
+"675": {
+"callers": [
+"TObjEneSlimeOne::run_task"
+],
+"fx": [
+347
+]
+},
+"676": {
+"callers": [
+"TObjEneSlimeOne::enter_dive",
+"TObjEneSlimeOne::enter_emerge",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+348
+]
+},
+"677": {
+"callers": [
+"TObjEneNanoDrago::update_multi_beam_state",
+"TObjEneNanoDrago::update_single_beam_state",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+349
+]
+},
+"678": {
+"callers": [
+"TObjEneNanoDrago::update_flight_state"
+],
+"fx": [
+351
+]
+},
+"679": {
+"callers": [
+"TObjEneNanoDrago::update_dying_state",
+"TObjEneNanoDrago::update_knockback_state",
+"TObjGrass::update_swing_attack"
+],
+"fx": [
+353
+]
+},
+"680": {
+"callers": [
+"TObjEneNanoDrago::update_circling_state",
+"TObjEneNanoDrago::update_flight_state",
+"TObjEneNanoDrago::update_idle_state",
+"TObjEneNanoDrago::update_multi_beam_state"
+],
+"fx": [
+354
+]
+},
+"681": {
+"callers": [
+"TObjEneNanoDrago::update_growth_state"
+],
+"fx": [
+355
+]
+},
+"682": {
+"callers": [
+"TObjEneNanoDrago::update_dying_state"
+],
+"fx": [
+356
+]
+},
+"683": {
+"callers": [
+"TObjEneNanoDrago::update_single_beam_state"
+],
+"fx": [
+358
+]
+},
+"684": {
+"callers": [
+"TObjNanoDragoTargetedBeam::run_task"
+],
+"fx": [
+359
+]
+},
+"685": {
+"callers": [
+"TObjEnePanarmsAtkColli::run_task"
+],
+"fx": [
+361
+]
+},
+"686": {
+"callers": [
+"TObjEnePanarmsAtkColli",
+"play_ground_landing_sound"
+],
+"fx": [
+362
+]
+},
+"687": {
+"callers": [
+"play_ground_contact_sound"
+],
+"fx": [
+363
+]
+},
+"688": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+364
+]
+},
+"689": {
+"callers": [],
+"fx": [
+365
+]
+},
+"690": {
+"callers": [
+"TObjEnePanBARA::update_attack",
+"TObjEnePanBARA::update_move_timer"
+],
+"fx": [
+366
+]
+},
+"691": {
+"callers": [],
+"fx": [
+367
+]
+},
+"692": {
+"callers": [],
+"fx": [
+368
+]
+},
+"693": {
+"callers": [],
+"fx": [
+369
+]
+},
+"694": {
+"callers": [
+"TObjEnePanarms::run_hit_reaction",
+"play_ground_landing_sound"
+],
+"fx": [
+370
+]
+},
+"695": {
+"callers": [
+"TObjEnePanarms::run_hit_reaction",
+"play_ground_contact_sound"
+],
+"fx": [
+371
+]
+},
+"696": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+372
+]
+},
+"697": {
+"callers": [],
+"fx": [
+373
+]
+},
+"698": {
+"callers": [],
+"fx": [
+374
+]
+}
+},
+"c_env": {
+"103": {
+"callers": [
+"TOBarrierEnergy01::play_ambient_loop_sound",
+"TOKey::play_activate_sound",
+"play_container_break_sound"
+],
+"fx": [
+384
+]
+},
+"111": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TObjDoorKey::trigger_activate_sound",
+"TObjPlayer::record_kill"
+],
+"fx": [
+385
+]
+},
+"117": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+386
+]
+},
+"120": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+387
+]
+},
+"130": {
+"callers": [],
+"fx": [
+388
+]
+},
+"139": {
+"callers": [
+"TOFence::update_trigger",
+"play_container_break_sound"
+],
+"fx": [
+390
+]
+},
+"189": {
+"callers": [
+"play_container_break_sound"
+],
+"fx": [
+397
+]
+},
+"550": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TObjDoorKey::trigger_activate_sound"
+],
+"fx": [
+376
+]
+},
+"551": {
+"callers": [
+"TOBarrierEnergy01::play_ambient_loop_sound",
+"TOKey::play_activate_sound"
+],
+"fx": [
+377
+]
+},
+"552": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+378
+]
+},
+"553": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TOKey::play_activate_sound"
+],
+"fx": [
+379
+]
+},
+"555": {
+"callers": [
+"TODoor::update_open",
+"TOKey::play_deactivate_sound",
+"play_container_break_sound"
+],
+"fx": [
+380
+]
+},
+"557": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TODoor::update_open",
+"TODoorCave01::update_closed",
+"TODoorCave01::update_open",
+"TODoorCave02::update_closed",
+"TODoorCave02::update_open",
+"TODoorCave03::update_closing",
+"TODoorCave03::update_opening",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+382
+]
+},
+"725": {
+"callers": [],
+"fx": [
+389
+]
+},
+"74": {
+"callers": [],
+"fx": [
+381
+]
+},
+"798": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TORockCaveBrakable::play_break_sound"
+],
+"fx": [
+392
+]
+},
+"799": {
+"callers": [],
+"fx": [
+393
+]
+},
+"800": {
+"callers": [
+"TDuelEffectCtrl::update_duel_start_countdown",
+"TOMineIcon04::play_trigger_sound",
+"play_container_break_sound"
+],
+"fx": [
+391
+]
+},
+"801": {
+"callers": [
+"TOKey::play_deactivate_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+394
+]
+},
+"807": {
+"callers": [
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+403
+]
+},
+"808": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+404
+]
+},
+"814": {
+"callers": [],
+"fx": [
+402
+]
+},
+"815": {
+"callers": [
+"TObjContainerIdo::run_task"
+],
+"fx": [
+399
+]
+},
+"816": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+401
+]
+},
+"817": {
+"callers": [
+"TOMineIcon04::play_trigger_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+400
+]
+},
+"93": {
+"callers": [
+"TOBarrierEnergy01::play_ambient_loop_sound",
+"TODoor::update_closed",
+"TODoor::update_closing",
+"TODoor::update_open",
+"TODoor::update_opening",
+"TObjPlayer::play_heal_effect"
+],
+"fx": [
+383
+]
+}
+},
+"city": {
+"365": {
+"callers": [
+"TODoor::update_open",
+"TObjCityDoorBase::city_door_play_close_sound",
+"TObjCityDoor_Warp::city_door_play_close_sound"
+],
+"fx": [
+429
+]
+},
+"366": {
+"callers": [],
+"fx": [
+427
+]
+},
+"435": {
+"callers": [],
+"fx": [
+433
+]
+},
+"479": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TObjCityDoorBase::city_door_play_open_sound",
+"TObjCityDoor_Warp::city_door_play_open_sound",
+"TObjCityDoor_Warp::city_door_tick_opening"
+],
+"fx": [
+428
+]
+},
+"492": {
+"callers": [
+"TODoor::play_door_sound"
+],
+"fx": [
+424
+]
+},
+"500": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_closing",
+"TODoor::update_open",
+"TODoor::update_opening",
+"TObjPlayer::play_heal_effect"
+],
+"fx": [
+432
+]
+},
+"729": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TObjCityAirCar_Car::run_task"
+],
+"fx": [
+425
+]
+},
+"810": {
+"callers": [
+"TObjCityAirCar_Car::run_task"
+],
+"fx": [
+426
+]
+}
+},
+"d1_enemy": {
+"1": {
+"callers": [
+"TObjGrass::update_chase_target"
+],
+"fx": [
+682
+]
+},
+"11": {
+"callers": [
+"TObjEneMoja::update_approach_state",
+"TObjEneSaver::state_attack",
+"TObjGrass::update_chase_target",
+"TObjGrass::update_hit_reaction",
+"TObjGrass::update_move_forward",
+"TObjGrass::update_swing_attack",
+"TObjGrass::update_web_attack"
+],
+"fx": [
+683
+]
+},
+"213": {
+"callers": [
+"TObjEneDf2Bringer::update_shot_state",
+"TObjEneShark::play_alert_sound",
+"TObjEneShark::play_hurt_sound"
+],
+"fx": [
+693
+]
+},
+"217": {
+"callers": [
+"TObjEneDf2Bringer::update_slash_state",
+"TObjEneShark::play_death_sound"
+],
+"fx": [
+694
+]
+},
+"22": {
+"callers": [
+"TObjDFDemoF",
+"TObjEneMoja::update_attack_jump",
+"TObjEneSaver::state_nail"
+],
+"fx": [
+684
+]
+},
+"221": {
+"callers": [
+"TBoss4Type1::update_move_stnd_pos",
+"TObjEneShark::play_attack_sound",
+"TObjGrass::update_swing_attack"
+],
+"fx": [
+695
+]
+},
+"229": {
+"callers": [
+"TBoss4Type1::update_spawn_uro"
+],
+"fx": [
+698
+]
+},
+"233": {
+"callers": [
+"TBoss4Type1::update_attack_countdown"
+],
+"fx": [
+699
+]
+},
+"236": {
+"callers": [
+"TBoss4Type1::update_tech_charge",
+"TBoss4Type2::beam_update",
+"TObjEneMe3Shinowa::state_break_apart"
+],
+"fx": [
+700
+]
+},
+"239": {
+"callers": [
+"TBoss4Type1::update_tech_charge",
+"TBoss4Type2::beam_update",
+"TObjEneMe3Shinowa::apply_sword_hits"
+],
+"fx": [
+701
+]
+},
+"242": {
+"callers": [],
+"fx": [
+702
+]
+},
+"321": {
+"callers": [
+"TBoss4Thanks::update_fade_out",
+"TBoss4Type3::enter_go_down"
+],
+"fx": [
+732
+]
+},
+"322": {
+"callers": [],
+"fx": [
+743
+]
+},
+"33": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjEneMoja::update_appearance_drop",
+"TObjEneMoja::update_appearance_jump",
+"TObjEneMoja::update_attack_jump",
+"TObjEneMoja::update_death_state",
+"TObjEneSaver::state_jump_attack",
+"TObjGrass::update_hit_reaction"
+],
+"fx": [
+685
+]
+},
+"43": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjEneMoja::update_punch_attack",
+"TObjEneSaver::state_jump_attack",
+"TObjGrass::update_dying"
+],
+"fx": [
+686
+]
+},
+"595": {
+"callers": [
+"TBoss4Thanks::update_fade_out",
+"TBoss4Type3::enter_go_up"
+],
+"fx": [
+731
+]
+},
+"596": {
+"callers": [
+"TBoss4Type3::update_target_effect_timer",
+"play_ground_landing_sound"
+],
+"fx": [
+733
+]
+},
+"597": {
+"callers": [
+"TBoss4Type3::run_hit_reaction",
+"play_ground_contact_sound"
+],
+"fx": [
+734
+]
+},
+"598": {
+"callers": [
+"TObjDFDemo5",
+"play_ground_step_sound"
+],
+"fx": [
+735
+]
+},
+"599": {
+"callers": [],
+"fx": [
+736
+]
+},
+"601": {
+"callers": [
+"TBoss4Type3::enter_dark_magic"
+],
+"fx": [
+738
+]
+},
+"602": {
+"callers": [],
+"fx": [
+739
+]
+},
+"603": {
+"callers": [
+"TObjDFDemo3::run_task"
+],
+"fx": [
+740
+]
+},
+"604": {
+"callers": [],
+"fx": [
+741
+]
+},
+"605": {
+"callers": [],
+"fx": [
+742
+]
+},
+"606": {
+"callers": [],
+"fx": [
+745
+]
+},
+"607": {
+"callers": [
+"play_ground_landing_sound"
+],
+"fx": [
+746
+]
+},
+"608": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+748
+]
+},
+"650": {
+"callers": [
+"TObjDFDemo2::run_task",
+"TObjEneMe3ShinowaReal::state_split_mirages"
+],
+"fx": [
+703
+]
+},
+"651": {
+"callers": [
+"TBoss4Type2::jisin_update",
+"TBoss4Type2::tenchu_update",
+"TObjEneMe3Shinowa::state_break_apart",
+"TObjGrass::update_swing_attack"
+],
+"fx": [
+704
+]
+},
+"652": {
+"callers": [
+"apply_tenchu_hits"
+],
+"fx": [
+706
+]
+},
+"653": {
+"callers": [
+"TObjDFRecover::run_task"
+],
+"fx": [
+707
+]
+},
+"654": {
+"callers": [],
+"fx": [
+709
+]
+},
+"655": {
+"callers": [],
+"fx": [
+710
+]
+},
+"656": {
+"callers": [
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+712
+]
+},
+"657": {
+"callers": [],
+"fx": [
+713
+]
+},
+"658": {
+"callers": [],
+"fx": [
+714
+]
+},
+"659": {
+"callers": [
+"TBoss4Type2::md_recover_enter",
+"TObjDFDemo0",
+"TObjDFDemo0::run_task"
+],
+"fx": [
+715
+]
+},
+"660": {
+"callers": [
+"TBoss4Type1::run_hit_reaction",
+"TObjGrass::update_swing_attack"
+],
+"fx": [
+716
+]
+},
+"698": {
+"callers": [],
+"fx": [
+749
+]
+},
+"71": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjEneMoja::update_hit_reaction",
+"TObjEneSaver::update_collapse_and_destroy",
+"TObjGrass::update_web_attack"
+],
+"fx": [
+689
+]
+},
+"739": {
+"callers": [
+"TBoss4Type2::run_hit_reaction"
+],
+"fx": [
+717
+]
+},
+"740": {
+"callers": [
+"TObjDFDemo1"
+],
+"fx": [
+718
+]
+},
+"741": {
+"callers": [
+"TObjDFDemo2"
+],
+"fx": [
+719
+]
+},
+"742": {
+"callers": [
+"TObjDFDemo1::run_task"
+],
+"fx": [
+720
+]
+},
+"743": {
+"callers": [
+"TObjDFDemo4::run_task"
+],
+"fx": [
+721
+]
+},
+"744": {
+"callers": [
+"TBoss4Type3::update_cut"
+],
+"fx": [
+722
+]
+},
+"745": {
+"callers": [
+"TBoss4Type3::update_homing"
+],
+"fx": [
+723
+]
+},
+"746": {
+"callers": [
+"TBoss4Type3::update_scale_sound"
+],
+"fx": [
+724,
+730
+]
+},
+"747": {
+"callers": [
+"TBoss4Type3::enter_capture",
+"play_ground_landing_sound"
+],
+"fx": [
+725
+]
+},
+"748": {
+"callers": [
+"TBoss4Type3::advance_capture",
+"play_ground_contact_sound"
+],
+"fx": [
+726
+]
+},
+"749": {
+"callers": [
+"TBoss4Type3::enter_go_down",
+"play_ground_step_sound"
+],
+"fx": [
+727
+]
+},
+"750": {
+"callers": [
+"TBoss4Type3::update_capture"
+],
+"fx": [
+728
+]
+},
+"751": {
+"callers": [
+"TBoss4Type3::update_scale_sound"
+],
+"fx": [
+729
+]
+},
+"81": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjEneDf2Bringer::play_move_sound"
+],
+"fx": [
+690
+]
+},
+"90": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjDFDemo4::run_task",
+"TObjEneDf2Bringer::update_rush_state",
+"TObjEneMoja::update_death_state",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+691
+]
+},
+"98": {
+"callers": [
+"TObjEneDf2Bringer::update_shot_state",
+"TObjEneMoja::update_approach_state",
+"TObjEneMoja::update_punch_attack",
+"TObjGrass::update_dying"
+],
+"fx": [
+692
+]
+}
+},
+"d1_env": {
+"103": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound"
+],
+"fx": [
+751
+]
+},
+"111": {
+"callers": [
+"TOKey::play_activate_sound"
+],
+"fx": [
+752
+]
+},
+"117": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+753
+]
+},
+"120": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TOKey::play_activate_sound"
+],
+"fx": [
+754
+]
+},
+"139": {
+"callers": [
+"TODoor::update_open",
+"TOKey::play_deactivate_sound",
+"play_container_break_sound"
+],
+"fx": [
+755
+]
+},
+"699": {
+"callers": [],
+"fx": [
+764
+]
+},
+"700": {
+"callers": [
+"TOFence::update_trigger",
+"play_container_break_sound"
+],
+"fx": [
+765
+]
+},
+"722": {
+"callers": [
+"TDuelEffectCtrl::update_duel_start_countdown",
+"TOMineIcon04::play_trigger_sound",
+"play_container_break_sound"
+],
+"fx": [
+766
+]
+},
+"723": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound",
+"TObjDoaEx01::update_closed",
+"TObjDoaEx01::update_open"
+],
+"fx": [
+761
+]
+},
+"726": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+762
+]
+},
+"727": {
+"callers": [],
+"fx": [
+763
+]
+},
+"74": {
+"callers": [
+"TODoor::play_door_sound"
+],
+"fx": [
+750
+]
+},
+"798": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+757
+]
+},
+"799": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_closing",
+"TODoor::update_open",
+"TODoor::update_opening",
+"TObjPlayer::play_heal_effect"
+],
+"fx": [
+758
+]
+},
+"800": {
+"callers": [],
+"fx": [
+756
+]
+},
+"805": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TObjPlayer::record_kill"
+],
+"fx": [
+760
+]
+},
+"818": {
+"callers": [
+"TOKey::play_activate_sound",
+"play_container_break_sound"
+],
+"fx": [
+759
+]
+}
+},
+"d2_enemy": {
+"1": {
+"callers": [
+"TObjGrass::update_chase_target"
+],
+"fx": [
+784
+]
+},
+"11": {
+"callers": [
+"TObjEneMoja::update_approach_state",
+"TObjEneSaver::state_attack",
+"TObjGrass::update_chase_target",
+"TObjGrass::update_hit_reaction",
+"TObjGrass::update_move_forward",
+"TObjGrass::update_swing_attack",
+"TObjGrass::update_web_attack"
+],
+"fx": [
+785
+]
+},
+"213": {
+"callers": [
+"TObjEneDf2Bringer::update_shot_state",
+"TObjEneShark::play_alert_sound",
+"TObjEneShark::play_hurt_sound"
+],
+"fx": [
+795
+]
+},
+"217": {
+"callers": [
+"TObjEneDf2Bringer::update_slash_state",
+"TObjEneShark::play_death_sound"
+],
+"fx": [
+796
+]
+},
+"22": {
+"callers": [
+"TObjEneMoja::update_attack_jump",
+"TObjEneSaver::state_nail"
+],
+"fx": [
+786
+]
+},
+"221": {
+"callers": [
+"TObjEneShark::play_attack_sound",
+"TObjGrass::update_swing_attack"
+],
+"fx": [
+797
+]
+},
+"229": {
+"callers": [],
+"fx": [
+800
+]
+},
+"233": {
+"callers": [],
+"fx": [
+801
+]
+},
+"236": {
+"callers": [
+"TObjEneMe3Shinowa::state_break_apart"
+],
+"fx": [
+802
+]
+},
+"239": {
+"callers": [
+"TObjEneMe3Shinowa::apply_sword_hits"
+],
+"fx": [
+803
+]
+},
+"242": {
+"callers": [],
+"fx": [
+804
+]
+},
+"321": {
+"callers": [],
+"fx": [
+834
+]
+},
+"322": {
+"callers": [],
+"fx": [
+845
+]
+},
+"33": {
+"callers": [
+"TObjEneMoja::update_appearance_drop",
+"TObjEneMoja::update_appearance_jump",
+"TObjEneMoja::update_attack_jump",
+"TObjEneMoja::update_death_state",
+"TObjEneSaver::state_jump_attack",
+"TObjGrass::update_hit_reaction"
+],
+"fx": [
+787
+]
+},
+"43": {
+"callers": [
+"TObjEneMoja::update_punch_attack",
+"TObjEneSaver::state_jump_attack",
+"TObjGrass::update_dying"
+],
+"fx": [
+788
+]
+},
+"595": {
+"callers": [],
+"fx": [
+833
+]
+},
+"596": {
+"callers": [
+"play_ground_landing_sound"
+],
+"fx": [
+835
+]
+},
+"597": {
+"callers": [
+"play_ground_contact_sound"
+],
+"fx": [
+836
+]
+},
+"598": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+837
+]
+},
+"599": {
+"callers": [],
+"fx": [
+838
+]
+},
+"601": {
+"callers": [],
+"fx": [
+840
+]
+},
+"602": {
+"callers": [],
+"fx": [
+841
+]
+},
+"603": {
+"callers": [],
+"fx": [
+842
+]
+},
+"604": {
+"callers": [],
+"fx": [
+843
+]
+},
+"605": {
+"callers": [],
+"fx": [
+844
+]
+},
+"606": {
+"callers": [],
+"fx": [
+847
+]
+},
+"607": {
+"callers": [
+"play_ground_landing_sound"
+],
+"fx": [
+848
+]
+},
+"608": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+850
+]
+},
+"650": {
+"callers": [
+"TObjEneMe3ShinowaReal::state_split_mirages"
+],
+"fx": [
+805
+]
+},
+"651": {
+"callers": [
+"TObjEneMe3Shinowa::state_break_apart",
+"TObjGrass::update_swing_attack"
+],
+"fx": [
+806
+]
+},
+"652": {
+"callers": [],
+"fx": [
+808
+]
+},
+"653": {
+"callers": [],
+"fx": [
+809
+]
+},
+"654": {
+"callers": [],
+"fx": [
+811
+]
+},
+"655": {
+"callers": [],
+"fx": [
+812
+]
+},
+"656": {
+"callers": [
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+814
+]
+},
+"657": {
+"callers": [],
+"fx": [
+815
+]
+},
+"658": {
+"callers": [],
+"fx": [
+816
+]
+},
+"659": {
+"callers": [],
+"fx": [
+817
+]
+},
+"660": {
+"callers": [
+"TObjGrass::update_swing_attack"
+],
+"fx": [
+818
+]
+},
+"698": {
+"callers": [],
+"fx": [
+851
+]
+},
+"71": {
+"callers": [
+"TObjEneMoja::update_hit_reaction",
+"TObjEneSaver::update_collapse_and_destroy",
+"TObjGrass::update_web_attack"
+],
+"fx": [
+791
+]
+},
+"739": {
+"callers": [],
+"fx": [
+819
+]
+},
+"740": {
+"callers": [],
+"fx": [
+820
+]
+},
+"741": {
+"callers": [],
+"fx": [
+821
+]
+},
+"742": {
+"callers": [],
+"fx": [
+822
+]
+},
+"743": {
+"callers": [],
+"fx": [
+823
+]
+},
+"744": {
+"callers": [],
+"fx": [
+824
+]
+},
+"745": {
+"callers": [],
+"fx": [
+825
+]
+},
+"746": {
+"callers": [],
+"fx": [
+826,
+832
+]
+},
+"747": {
+"callers": [
+"play_ground_landing_sound"
+],
+"fx": [
+827
+]
+},
+"748": {
+"callers": [
+"play_ground_contact_sound"
+],
+"fx": [
+828
+]
+},
+"749": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+829
+]
+},
+"750": {
+"callers": [],
+"fx": [
+830
+]
+},
+"751": {
+"callers": [],
+"fx": [
+831
+]
+},
+"81": {
+"callers": [
+"TObjEneDf2Bringer::play_move_sound"
+],
+"fx": [
+792
+]
+},
+"90": {
+"callers": [
+"TObjEneDf2Bringer::update_rush_state",
+"TObjEneMoja::update_death_state",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+793
+]
+},
+"98": {
+"callers": [
+"TObjEneDf2Bringer::update_shot_state",
+"TObjEneMoja::update_approach_state",
+"TObjEneMoja::update_punch_attack",
+"TObjGrass::update_dying"
+],
+"fx": [
+794
+]
+}
+},
+"d2_env": {
+"103": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound"
+],
+"fx": [
+768
+]
+},
+"111": {
+"callers": [
+"TOKey::play_activate_sound"
+],
+"fx": [
+769
+]
+},
+"117": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+770
+]
+},
+"120": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TOKey::play_activate_sound"
+],
+"fx": [
+771
+]
+},
+"139": {
+"callers": [
+"TODoor::update_open",
+"TOKey::play_deactivate_sound",
+"TOVS2Wall01::break_wall",
+"play_container_break_sound"
+],
+"fx": [
+772
+]
+},
+"722": {
+"callers": [
+"TDuelEffectCtrl::update_duel_start_countdown",
+"TOMineIcon04::play_trigger_sound",
+"play_container_break_sound"
+],
+"fx": [
+783
+]
+},
+"724": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TODoorVS2Door01::update_closed",
+"TODoorVS2Door01::update_open",
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+778
+]
+},
+"74": {
+"callers": [
+"TODoor::play_door_sound"
+],
+"fx": [
+767
+]
+},
+"798": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+774
+]
+},
+"799": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_closing",
+"TODoor::update_open",
+"TODoor::update_opening",
+"TObjPlayer::play_heal_effect"
+],
+"fx": [
+775
+]
+},
+"800": {
+"callers": [],
+"fx": [
+773
+]
+},
+"804": {
+"callers": [],
+"fx": [
+780
+]
+},
+"805": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TObjPlayer::record_kill"
+],
+"fx": [
+777
+]
+},
+"812": {
+"callers": [],
+"fx": [
+781
+]
+},
+"813": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+779
+]
+},
+"818": {
+"callers": [
+"TOKey::play_activate_sound",
+"play_container_break_sound"
+],
+"fx": [
+776
+]
+}
+},
+"f_enemy": {
+"1": {
+"callers": [],
+"fx": [
+153
+]
+},
+"109": {
+"callers": [
+"TObjEneLappy::update_idle_state"
+],
+"fx": [
+164
+]
+},
+"11": {
+"callers": [
+"TObjEneMoja::update_approach_state"
+],
+"fx": [
+154
+]
+},
+"115": {
+"callers": [
+"TObjEneLappy::play_walk_sound"
+],
+"fx": [
+165
+]
+},
+"123": {
+"callers": [
+"TObjEneLappy::update_attacking"
+],
+"fx": [
+166
+]
+},
+"135": {
+"callers": [
+"TObjEneLappy::run_hit_reaction"
+],
+"fx": [
+168
+]
+},
+"143": {
+"callers": [
+"TObjEneLappy::run_death_reaction"
+],
+"fx": [
+169
+]
+},
+"150": {
+"callers": [
+"TObjEneLappy::update_moving"
+],
+"fx": [
+170
+]
+},
+"156": {
+"callers": [
+"TObjEneLappy::update_moving"
+],
+"fx": [
+171
+]
+},
+"162": {
+"callers": [
+"TObjEneLappy::run_death_reaction"
+],
+"fx": [
+172
+]
+},
+"187": {
+"callers": [],
+"fx": [
+177
+]
+},
+"191": {
+"callers": [],
+"fx": [
+178
+]
+},
+"194": {
+"callers": [],
+"fx": [
+179
+]
+},
+"196": {
+"callers": [],
+"fx": [
+180
+]
+},
+"201": {
+"callers": [
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+182
+]
+},
+"206": {
+"callers": [],
+"fx": [
+184
+]
+},
+"210": {
+"callers": [],
+"fx": [
+186
+]
+},
+"213": {
+"callers": [],
+"fx": [
+187
+]
+},
+"217": {
+"callers": [],
+"fx": [
+188
+]
+},
+"22": {
+"callers": [
+"TObjEneMoja::update_attack_jump"
+],
+"fx": [
+155
+]
+},
+"221": {
+"callers": [],
+"fx": [
+189
+]
+},
+"229": {
+"callers": [
+"TObjEneBm3FlyNest::spawn_child"
+],
+"fx": [
+192
+]
+},
+"233": {
+"callers": [],
+"fx": [
+193
+]
+},
+"236": {
+"callers": [
+"TObjEneBm3FlyNest::handle_motion_event"
+],
+"fx": [
+194
+]
+},
+"239": {
+"callers": [
+"TObjEneBm3FlyNest::handle_appear",
+"TObjEneBm3FlyNest::update_down_state"
+],
+"fx": [
+195
+]
+},
+"242": {
+"callers": [
+"TObjEneBm3FlyNest::state_dying",
+"play_ground_landing_sound"
+],
+"fx": [
+196
+]
+},
+"244": {
+"callers": [
+"TObjEneBeast::play_alert_sound",
+"play_ground_contact_sound"
+],
+"fx": [
+197
+]
+},
+"246": {
+"callers": [
+"TObjEneBeast::play_death_sound",
+"play_ground_step_sound"
+],
+"fx": [
+198
+]
+},
+"249": {
+"callers": [
+"TObjEneBeast::play_hurt_sound"
+],
+"fx": [
+199
+]
+},
+"252": {
+"callers": [
+"TObjEneBeast::play_attack_sound"
+],
+"fx": [
+200
+]
+},
+"255": {
+"callers": [],
+"fx": [
+201
+]
+},
+"259": {
+"callers": [
+"TObjEneBeast::beast_update_appear"
+],
+"fx": [
+203
+]
+},
+"263": {
+"callers": [
+"TObjEneLappy::run_task",
+"play_ground_landing_sound"
+],
+"fx": [
+204
+]
+},
+"33": {
+"callers": [
+"TObjEneMoja::update_appearance_drop",
+"TObjEneMoja::update_appearance_jump",
+"TObjEneMoja::update_attack_jump",
+"TObjEneMoja::update_death_state"
+],
+"fx": [
+156
+]
+},
+"43": {
+"callers": [
+"TObjEneMoja::update_punch_attack"
+],
+"fx": [
+157
+]
+},
+"71": {
+"callers": [
+"TObjEneMoja::update_hit_reaction"
+],
+"fx": [
+160
+]
+},
+"81": {
+"callers": [],
+"fx": [
+161
+]
+},
+"90": {
+"callers": [
+"TObjEneMoja::update_death_state",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+162
+]
+},
+"98": {
+"callers": [
+"TObjEneMoja::update_approach_state",
+"TObjEneMoja::update_punch_attack"
+],
+"fx": [
+163
+]
+}
+},
+"f_env": {
+"103": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TObjDoorKey::trigger_activate_sound",
+"TObjPlayer::record_kill"
+],
+"fx": [
+215
+]
+},
+"111": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+216
+]
+},
+"117": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+217
+]
+},
+"120": {
+"callers": [],
+"fx": [
+218
+]
+},
+"130": {
+"callers": [],
+"fx": [
+219
+]
+},
+"139": {
+"callers": [
+"TDuelEffectCtrl::update_duel_start_countdown",
+"TOMineIcon04::play_trigger_sound",
+"play_container_break_sound"
+],
+"fx": [
+221
+]
+},
+"15": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TObjDoorKey::trigger_activate_sound"
+],
+"fx": [
+206
+]
+},
+"170": {
+"callers": [],
+"fx": [
+226
+]
+},
+"178": {
+"callers": [
+"TObjContainerIdo::run_task"
+],
+"fx": [
+228
+]
+},
+"183": {
+"callers": [
+"TObjContainerIdo::run_task"
+],
+"fx": [
+229
+]
+},
+"189": {
+"callers": [
+"TOMineIcon04::play_trigger_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+230
+]
+},
+"2": {
+"callers": [
+"TODoor::play_door_sound"
+],
+"fx": [
+205
+]
+},
+"28": {
+"callers": [
+"TOBarrierEnergy01::play_ambient_loop_sound",
+"TOKey::play_activate_sound"
+],
+"fx": [
+207
+]
+},
+"49": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TOKey::play_activate_sound"
+],
+"fx": [
+209
+]
+},
+"57": {
+"callers": [
+"TODoor::update_open",
+"TOKey::play_deactivate_sound",
+"play_container_break_sound"
+],
+"fx": [
+210
+]
+},
+"67": {
+"callers": [],
+"fx": [
+211
+]
+},
+"725": {
+"callers": [
+"TOFence::update_trigger",
+"play_container_break_sound"
+],
+"fx": [
+220
+]
+},
+"74": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+212
+]
+},
+"798": {
+"callers": [],
+"fx": [
+223
+]
+},
+"799": {
+"callers": [
+"TOKey::play_deactivate_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+224
+]
+},
+"800": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+222
+]
+},
+"801": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+225
+]
+},
+"812": {
+"callers": [
+"play_container_break_sound"
+],
+"fx": [
+227
+]
+},
+"86": {
+"callers": [
+"TOBarrierEnergy01::play_ambient_loop_sound",
+"TODoor::update_closed",
+"TODoor::update_closing",
+"TODoor::update_open",
+"TODoor::update_opening",
+"TObjDoor::update_state",
+"TObjPlayer::play_heal_effect"
+],
+"fx": [
+213
+]
+},
+"93": {
+"callers": [
+"TOBarrierEnergy01::play_ambient_loop_sound",
+"TOKey::play_activate_sound",
+"play_container_break_sound"
+],
+"fx": [
+214
+]
+}
+},
+"j_enemy": {
+"101": {
+"callers": [
+"TObjEneBm9Mericarol::state_cast_technique"
+],
+"fx": [
+862
+]
+},
+"108": {
+"callers": [
+"TObjEneBm9Mericarol::state_die"
+],
+"fx": [
+863
+]
+},
+"114": {
+"callers": [
+"TObjEneBm9Mericarol::state_damaged"
+],
+"fx": [
+864
+]
+},
+"122": {
+"callers": [
+"TObjEneBm9Mericarol::state_attack"
+],
+"fx": [
+865
+]
+},
+"128": {
+"callers": [
+"TObjEneBm9Mericarol::state_chase_target",
+"TObjEneBm9Mericarol::state_rush",
+"TObjEneMe1Gee_NEEDLE::on_wall_hit"
+],
+"fx": [
+866
+]
+},
+"134": {
+"callers": [
+"TObjEneBm9Mericarol::state_laugh"
+],
+"fx": [
+867
+]
+},
+"142": {
+"callers": [
+"TObjEneBm9Mericarol::play_move_sound"
+],
+"fx": [
+868
+]
+},
+"149": {
+"callers": [
+"TObjEneBm9Mericarol::play_step_effect"
+],
+"fx": [
+869
+]
+},
+"154": {
+"callers": [
+"TObjEneMe1GiGueMissile::explode"
+],
+"fx": [
+870
+]
+},
+"160": {
+"callers": [
+"TObjEneMe1GiGueHomingShot::run_task"
+],
+"fx": [
+871
+]
+},
+"166": {
+"callers": [
+"TObjEneMe1GiGue::update_missile_state",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+872,
+881
+]
+},
+"17": {
+"callers": [
+"TObjEneMerillLia::play_hurt_sound"
+],
+"fx": [
+853
+]
+},
+"172": {
+"callers": [],
+"fx": [
+873
+]
+},
+"176": {
+"callers": [
+"TObjEneMe1GiGueBarrier::run_task"
+],
+"fx": [
+874
+]
+},
+"180": {
+"callers": [],
+"fx": [
+875
+]
+},
+"184": {
+"callers": [
+"TObjEneMe1GiGue::update_rush_attack"
+],
+"fx": [
+876
+]
+},
+"188": {
+"callers": [
+"TObjEneMe1GiGue::update_landing_state",
+"TObjEneMe1GiGue::update_rush_attack"
+],
+"fx": [
+877
+]
+},
+"197": {
+"callers": [
+"TObjEneMe1GiGue::break_apart"
+],
+"fx": [
+880
+]
+},
+"202": {
+"callers": [
+"TObjEneMe1GiGue::update_missile_state",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+882
+]
+},
+"204": {
+"callers": [
+"TObjEneMe1GiGueMissile::explode"
+],
+"fx": [
+883
+]
+},
+"209": {
+"callers": [
+"TObjEneBm5GibonU::spawn_landing_effect"
+],
+"fx": [
+885
+]
+},
+"212": {
+"callers": [],
+"fx": [
+886
+]
+},
+"215": {
+"callers": [],
+"fx": [
+887
+]
+},
+"219": {
+"callers": [],
+"fx": [
+888,
+889,
+891
+]
+},
+"225": {
+"callers": [],
+"fx": [
+890
+]
+},
+"231": {
+"callers": [],
+"fx": [
+892
+]
+},
+"235": {
+"callers": [],
+"fx": [
+893
+]
+},
+"238": {
+"callers": [],
+"fx": [
+894
+]
+},
+"241": {
+"callers": [
+"TObjEneGibbles::play_ground_contact_sound",
+"play_ground_landing_sound"
+],
+"fx": [
+895
+]
+},
+"247": {
+"callers": [
+"TObjEneGibbles::state_punch",
+"play_ground_step_sound"
+],
+"fx": [
+897
+]
+},
+"250": {
+"callers": [
+"TObjEneGibbles::state_punch"
+],
+"fx": [
+898
+]
+},
+"253": {
+"callers": [
+"TObjEneGibbles::state_jump_attack"
+],
+"fx": [
+899
+]
+},
+"256": {
+"callers": [],
+"fx": [
+900
+]
+},
+"258": {
+"callers": [],
+"fx": [
+901
+]
+},
+"260": {
+"callers": [
+"TObjEneGibbles::state_drop_in",
+"TObjEneGibbles::state_jump_attack"
+],
+"fx": [
+902
+]
+},
+"262": {
+"callers": [
+"play_ground_landing_sound"
+],
+"fx": [
+903
+]
+},
+"265": {
+"callers": [
+"TObjEneGibbles::state_attack",
+"TObjEneGibbles::state_hit_reaction",
+"play_ground_contact_sound"
+],
+"fx": [
+904
+]
+},
+"267": {
+"callers": [
+"TObjEneMe3Stelth::state_backstep",
+"TObjEneMe3Stelth::state_f_attack",
+"play_ground_step_sound"
+],
+"fx": [
+905
+]
+},
+"269": {
+"callers": [
+"TObjEneMe3Stelth::play_hit_effect",
+"TObjEneMe3Stelth::state_death"
+],
+"fx": [
+906
+]
+},
+"27": {
+"callers": [
+"TObjEneMerillLia::play_attack_sound"
+],
+"fx": [
+854
+]
+},
+"271": {
+"callers": [
+"TObjEneMe3Stelth::attack_and_unequip"
+],
+"fx": [
+907
+]
+},
+"273": {
+"callers": [
+"TObjEneMe3Stelth::state_f_attack"
+],
+"fx": [
+908
+]
+},
+"275": {
+"callers": [
+"TObjEneMe3Stelth::state_knockback"
+],
+"fx": [
+909
+]
+},
+"277": {
+"callers": [
+"TObjEneMe3Stelth::state_death"
+],
+"fx": [
+910
+]
+},
+"279": {
+"callers": [
+"TObjEneMe3Stelth::state_stealth_off",
+"TObjEneMe3Stelth::state_stealth_on",
+"TObjEneMe3Stelth::state_warp"
+],
+"fx": [
+911
+]
+},
+"282": {
+"callers": [
+"TObjEneGibbles::play_distance_sound"
+],
+"fx": [
+913
+]
+},
+"283": {
+"callers": [
+"TObjEneGibbles::play_distance_sound"
+],
+"fx": [
+914
+]
+},
+"285": {
+"callers": [
+"TObjEneGibbles::play_distance_sound"
+],
+"fx": [
+915
+]
+},
+"286": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+918
+]
+},
+"288": {
+"callers": [],
+"fx": [
+919
+]
+},
+"38": {
+"callers": [],
+"fx": [
+855
+]
+},
+"48": {
+"callers": [
+"TObjEneMerillLia::play_kafun_sound"
+],
+"fx": [
+856
+]
+},
+"536": {
+"callers": [
+"play_ground_contact_sound"
+],
+"fx": [
+917
+]
+},
+"56": {
+"callers": [
+"TObjEneMerillLia::play_group_chase_sound"
+],
+"fx": [
+857
+]
+},
+"583": {
+"callers": [
+"TObjEneMe1GiGue::update_multi_shot_state",
+"TObjEneMe1GiGueHomingShot::run_task"
+],
+"fx": [
+884
+]
+},
+"588": {
+"callers": [
+"TObjEneMe1GiGue::update_technique_state"
+],
+"fx": [
+920
+]
+},
+"589": {
+"callers": [
+"TObjEneMe1GiGue::update_appear",
+"TObjEneMe1GiGue::update_landing_state"
+],
+"fx": [
+921
+]
+},
+"590": {
+"callers": [
+"TObjEneMe1GiGueBarrier::run_task"
+],
+"fx": [
+922
+]
+},
+"591": {
+"callers": [
+"TObjEneMe1Gee_NEEDLE::on_wall_hit"
+],
+"fx": [
+923
+]
+},
+"6": {
+"callers": [
+"TObjEneMerillLia::play_death_sound"
+],
+"fx": [
+852
+]
+},
+"65": {
+"callers": [
+"TObjEneMerillLia::play_dig_sound"
+],
+"fx": [
+858
+]
+},
+"698": {
+"callers": [],
+"fx": [
+912
+]
+},
+"75": {
+"callers": [
+"TObjEneBm9Mericarol::state_shoot"
+],
+"fx": [
+859
+]
+},
+"811": {
+"callers": [
+"play_ground_landing_sound"
+],
+"fx": [
+916
+]
+},
+"84": {
+"callers": [
+"TObjEneBm9Mericarol::state_curse"
+],
+"fx": [
+860
+]
+},
+"94": {
+"callers": [
+"TObjEneBm9Mericarol::state_cast_technique",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+861
+]
+}
+},
+"j_env": {
+"103": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+300
+]
+},
+"111": {
+"callers": [],
+"fx": [
+301
+]
+},
+"117": {
+"callers": [
+"TOKey::play_deactivate_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+302
+]
+},
+"12": {
+"callers": [
+"TODoor::play_door_sound"
+],
+"fx": [
+283
+]
+},
+"120": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+303
+]
+},
+"130": {
+"callers": [],
+"fx": [
+304
+]
+},
+"139": {
+"callers": [
+"TContainerAncient01::update_blast",
+"TContainerAncient01R::update_blast",
+"play_container_break_sound"
+],
+"fx": [
+305
+]
+},
+"170": {
+"callers": [],
+"fx": [
+306
+]
+},
+"23": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound"
+],
+"fx": [
+284
+]
+},
+"28": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+290
+]
+},
+"328": {
+"callers": [],
+"fx": [
+297
+]
+},
+"34": {
+"callers": [
+"TOKey::play_activate_sound"
+],
+"fx": [
+285
+]
+},
+"341": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+286
+]
+},
+"427": {
+"callers": [],
+"fx": [
+289
+]
+},
+"46": {
+"callers": [
+"TODoor::update_open",
+"TOKey::play_deactivate_sound",
+"play_container_break_sound"
+],
+"fx": [
+288
+]
+},
+"461": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TOKey::play_activate_sound",
+"TObjJungleKamome::update"
+],
+"fx": [
+287
+]
+},
+"495": {
+"callers": [
+"TODoorJungleMain::run_task"
+],
+"fx": [
+315
+]
+},
+"525": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_closing",
+"TODoor::update_open",
+"TODoor::update_opening",
+"TObjPlayer::play_heal_effect"
+],
+"fx": [
+291
+]
+},
+"526": {
+"callers": [
+"TOKey::play_activate_sound",
+"play_container_break_sound"
+],
+"fx": [
+292
+]
+},
+"540": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TObjPlayer::record_kill"
+],
+"fx": [
+293
+]
+},
+"543": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+295
+]
+},
+"544": {
+"callers": [],
+"fx": [
+296
+]
+},
+"545": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+294
+]
+},
+"647": {
+"callers": [
+"TContainerAncient01::update_blast",
+"TContainerAncient01R::update_blast",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+311
+]
+},
+"725": {
+"callers": [],
+"fx": [
+314
+]
+},
+"74": {
+"callers": [
+"TOFence::update_trigger",
+"play_container_break_sound"
+],
+"fx": [
+298
+]
+},
+"798": {
+"callers": [
+"TOMineIcon04::play_trigger_sound",
+"TORockJungleM01::play_break_sound",
+"TORockJungleS01::play_break_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+308
+]
+},
+"799": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+309
+]
+},
+"800": {
+"callers": [],
+"fx": [
+307
+]
+},
+"801": {
+"callers": [],
+"fx": [
+310
+]
+},
+"807": {
+"callers": [],
+"fx": [
+316
+]
+},
+"808": {
+"callers": [],
+"fx": [
+317
+]
+},
+"814": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+312
+]
+},
+"817": {
+"callers": [],
+"fx": [
+313
+]
+},
+"86": {
+"callers": [
+"TODoorJungleMain::update_door_switch_state"
+],
+"fx": [
+318
+]
+},
+"93": {
+"callers": [
+"TDuelEffectCtrl::update_duel_start_countdown",
+"TOMineIcon04::play_trigger_sound",
+"play_container_break_sound"
+],
+"fx": [
+299
+]
+}
+},
+"m_enemy": {
+"698": {
+"callers": [
+"play_appear_effects"
+],
+"fx": [
+466
+]
+},
+"730": {
+"callers": [],
+"fx": [
+434
+]
+},
+"731": {
+"callers": [],
+"fx": [
+435
+]
+},
+"732": {
+"callers": [],
+"fx": [
+436
+]
+},
+"733": {
+"callers": [
+"TObjEneDubchik::update_scratch"
+],
+"fx": [
+437
+]
+},
+"734": {
+"callers": [
+"TObjEneDubchik::update_shoot"
+],
+"fx": [
+438
+]
+},
+"735": {
+"callers": [
+"TObjEneDubchik::update_chase",
+"TObjEneMe1Canadin::state_activate",
+"TObjEneMe1CanadinLeader::state_activate"
+],
+"fx": [
+439,
+460
+]
+},
+"736": {
+"callers": [
+"TObjEneDubchik::update_fall_apart",
+"TObjEneDubchik::update_knockback"
+],
+"fx": [
+440
+]
+},
+"737": {
+"callers": [
+"TObjEneDubchik::update_fall_apart"
+],
+"fx": [
+441
+]
+},
+"738": {
+"callers": [
+"TObjEneDubchik::update_fall_apart"
+],
+"fx": [
+442
+]
+},
+"739": {
+"callers": [
+"TObjGrassWeb::update_hold",
+"TObjVoloptPillar::run_task"
+],
+"fx": [
+443
+]
+},
+"740": {
+"callers": [
+"TObjEneGyaranzo::spawn_missile_volley",
+"TObjVoloptCage::update_rise"
+],
+"fx": [
+444
+]
+},
+"741": {
+"callers": [],
+"fx": [
+445
+]
+},
+"742": {
+"callers": [
+"TObjEneGyaranzoMine::explode",
+"TObjGyaranzoMissile::explode"
+],
+"fx": [
+446
+]
+},
+"743": {
+"callers": [],
+"fx": [
+447
+]
+},
+"744": {
+"callers": [],
+"fx": [
+448
+]
+},
+"745": {
+"callers": [
+"TObjEneGyaranzo::run_hit_reaction"
+],
+"fx": [
+449
+]
+},
+"746": {
+"callers": [
+"TOCtrlDubchik::kill_room_dubchiks",
+"TObjEneDubchik::update_dying",
+"TObjEneGyaranzo::update_death_breakup",
+"TObjEneMe3Shinowa::state_break_apart"
+],
+"fx": [
+450,
+456
+]
+},
+"747": {
+"callers": [],
+"fx": [
+451
+]
+},
+"748": {
+"callers": [
+"TObjEneMe3Shinowa::state_break_apart"
+],
+"fx": [
+452
+]
+},
+"749": {
+"callers": [
+"TObjEneMe3Shinowa::apply_sword_hits"
+],
+"fx": [
+453
+]
+},
+"750": {
+"callers": [
+"TBoss3VoloptMissile::run_task"
+],
+"fx": [
+454
+]
+},
+"751": {
+"callers": [
+"TBoss3VoloptMissile::explode_and_destroy",
+"TObjEneMe3ShinowaReal::state_split_mirages"
+],
+"fx": [
+455
+]
+},
+"752": {
+"callers": [],
+"fx": [
+457
+]
+},
+"753": {
+"callers": [
+"TObjEneMe1Canadin::state_melee_attack",
+"TObjEneMe1Canadin::state_vanish"
+],
+"fx": [
+458
+]
+},
+"754": {
+"callers": [
+"TObjEneMe1Canadin::state_melee_attack"
+],
+"fx": [
+459
+]
+},
+"755": {
+"callers": [
+"TObjEneMe1CanadinLeader::update_formation_state"
+],
+"fx": [
+461
+]
+},
+"756": {
+"callers": [
+"TObjEneMe1CanadinLeader::update_formation_state"
+],
+"fx": [
+462
+]
+},
+"757": {
+"callers": [
+"TBoss3VoloptCageShot::run_task",
+"TObjEneMe1Canadin::state_self_destruct",
+"TObjEneMe1CanadinLeader::state_dead",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+463
+]
+},
+"758": {
+"callers": [
+"TObjEneMe1Canadin::state_dead",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+464
+]
+},
+"759": {
+"callers": [
+"TObjEneMe1Canadin::state_self_destruct"
+],
+"fx": [
+465
+]
+}
+},
+"m_env": {
+"103": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+470
+]
+},
+"111": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TOKey::play_activate_sound"
+],
+"fx": [
+471
+]
+},
+"117": {
+"callers": [
+"TODoor::update_open",
+"TOKey::play_deactivate_sound",
+"play_container_break_sound"
+],
+"fx": [
+472
+]
+},
+"120": {
+"callers": [],
+"fx": [
+473
+]
+},
+"130": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+474
+]
+},
+"139": {
+"callers": [
+"TOBarrierEnergy01::play_ambient_loop_sound",
+"TOKey::play_activate_sound",
+"play_container_break_sound"
+],
+"fx": [
+476
+]
+},
+"189": {
+"callers": [
+"TOFence::update_trigger",
+"play_container_break_sound"
+],
+"fx": [
+482
+]
+},
+"725": {
+"callers": [
+"TOBarrierEnergy01::play_ambient_loop_sound",
+"TODoor::update_closed",
+"TODoor::update_closing",
+"TODoor::update_open",
+"TODoor::update_opening",
+"TObjPlayer::play_heal_effect"
+],
+"fx": [
+475
+]
+},
+"74": {
+"callers": [
+"TODoor::play_door_sound"
+],
+"fx": [
+467
+]
+},
+"760": {
+"callers": [],
+"fx": [
+488
+]
+},
+"761": {
+"callers": [
+"play_container_break_sound"
+],
+"fx": [
+489
+]
+},
+"762": {
+"callers": [],
+"fx": [
+490
+]
+},
+"798": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+478
+]
+},
+"799": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+479
+]
+},
+"800": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TObjPlayer::record_kill"
+],
+"fx": [
+477
+]
+},
+"801": {
+"callers": [],
+"fx": [
+480
+]
+},
+"802": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TODoorMachine01::update_closed",
+"TODoorMachine01::update_open",
+"TODoorMachine02::update_closed",
+"TODoorMachine02::update_open",
+"TOKey::play_activate_sound"
+],
+"fx": [
+468
+]
+},
+"807": {
+"callers": [
+"TOKey::play_deactivate_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+486
+]
+},
+"808": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+487
+]
+},
+"814": {
+"callers": [],
+"fx": [
+485
+]
+},
+"815": {
+"callers": [],
+"fx": [
+481
+]
+},
+"816": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+484
+]
+},
+"817": {
+"callers": [
+"TDuelEffectCtrl::update_duel_start_countdown",
+"TOMineIcon04::play_trigger_sound",
+"play_container_break_sound"
+],
+"fx": [
+483
+]
+},
+"93": {
+"callers": [
+"TOBarrierEnergy01::play_ambient_loop_sound",
+"TOKey::play_activate_sound"
+],
+"fx": [
+469
+]
+}
+},
+"nb_enemy": {
+"102": {
+"callers": [],
+"fx": [
+1461
+]
+},
+"110": {
+"callers": [],
+"fx": [
+1462
+]
+},
+"116": {
+"callers": [
+"TObjEneRecon::state_damage"
+],
+"fx": [
+1463
+]
+},
+"124": {
+"callers": [],
+"fx": [
+1464
+]
+},
+"129": {
+"callers": [],
+"fx": [
+1465
+]
+},
+"13": {
+"callers": [],
+"fx": [
+1452
+]
+},
+"136": {
+"callers": [],
+"fx": [
+1466
+]
+},
+"144": {
+"callers": [],
+"fx": [
+1467
+]
+},
+"154": {
+"callers": [
+"TObjEneRecon::spawn_trap_a"
+],
+"fx": [
+1433
+]
+},
+"160": {
+"callers": [
+"TObjEneRecon::state_attack",
+"TObjEneRecon::state_bomb_attack"
+],
+"fx": [
+1434
+]
+},
+"166": {
+"callers": [
+"TObjEneRecon::state_attack",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+1435
+]
+},
+"17": {
+"callers": [
+"TObjEneDolmOlm::play_death_sound",
+"TObjEneMerillLia::play_hurt_sound"
+],
+"fx": [
+1427
+]
+},
+"172": {
+"callers": [
+"TObjEneRecon::state_bomb_attack"
+],
+"fx": [
+1436
+]
+},
+"176": {
+"callers": [
+"TObjEneReconBomb::run_task"
+],
+"fx": [
+1437
+]
+},
+"180": {
+"callers": [
+"TObjEneRecon::state_death"
+],
+"fx": [
+1438
+]
+},
+"209": {
+"callers": [
+"TObjEneRecobox::update_child_spawn"
+],
+"fx": [
+1441
+]
+},
+"212": {
+"callers": [],
+"fx": [
+1442
+]
+},
+"215": {
+"callers": [],
+"fx": [
+1443
+]
+},
+"219": {
+"callers": [],
+"fx": [
+1444,
+1445,
+1447
+]
+},
+"225": {
+"callers": [],
+"fx": [
+1446
+]
+},
+"231": {
+"callers": [],
+"fx": [
+1448
+]
+},
+"235": {
+"callers": [],
+"fx": [
+1449
+]
+},
+"238": {
+"callers": [],
+"fx": [
+1450
+]
+},
+"24": {
+"callers": [],
+"fx": [
+1453
+]
+},
+"27": {
+"callers": [
+"TObjEneDolmOlm::play_hurt_sound",
+"TObjEneMerillLia::play_attack_sound"
+],
+"fx": [
+1428
+]
+},
+"286": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+1471
+]
+},
+"288": {
+"callers": [
+"TObjEneRecon::state_death"
+],
+"fx": [
+1439
+]
+},
+"3": {
+"callers": [],
+"fx": [
+1451
+]
+},
+"35": {
+"callers": [],
+"fx": [
+1454
+]
+},
+"38": {
+"callers": [
+"TObjEneDolmOlm::play_attack_sound"
+],
+"fx": [
+1429
+]
+},
+"44": {
+"callers": [
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+1455
+]
+},
+"48": {
+"callers": [
+"TObjEneDolmOlm::update_special_attack",
+"TObjEneMerillLia::play_kafun_sound"
+],
+"fx": [
+1430
+]
+},
+"53": {
+"callers": [
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+1456
+]
+},
+"536": {
+"callers": [
+"play_ground_contact_sound"
+],
+"fx": [
+1470
+]
+},
+"56": {
+"callers": [
+"TObjEneDolmOlm::update_retreat",
+"TObjEneMerillLia::play_group_chase_sound"
+],
+"fx": [
+1431
+]
+},
+"591": {
+"callers": [
+"TObjEneMe1Gee_NEEDLE::on_wall_hit"
+],
+"fx": [
+1440
+]
+},
+"6": {
+"callers": [
+"TObjEneDolmOlm::play_alert_sound",
+"TObjEneMerillLia::play_death_sound"
+],
+"fx": [
+1426
+]
+},
+"65": {
+"callers": [
+"TObjEneMerillLia::play_dig_sound",
+"TObjEneRecon::spawn_trap_b"
+],
+"fx": [
+1432
+]
+},
+"66": {
+"callers": [],
+"fx": [
+1457
+]
+},
+"698": {
+"callers": [],
+"fx": [
+1468
+]
+},
+"76": {
+"callers": [],
+"fx": [
+1458
+]
+},
+"811": {
+"callers": [
+"play_ground_landing_sound"
+],
+"fx": [
+1469
+]
+},
+"85": {
+"callers": [
+"TObjEneBm5GibonU::spawn_landing_effect"
+],
+"fx": [
+1459
+]
+},
+"95": {
+"callers": [],
+"fx": [
+1460
+]
+}
+},
+"nb_env": {
+"103": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+1407
+]
+},
+"111": {
+"callers": [],
+"fx": [
+1408
+]
+},
+"117": {
+"callers": [
+"TOKey::play_deactivate_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+1409
+]
+},
+"12": {
+"callers": [
+"TODoor::play_door_sound"
+],
+"fx": [
+1390
+]
+},
+"120": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+1410
+]
+},
+"130": {
+"callers": [],
+"fx": [
+1411
+]
+},
+"139": {
+"callers": [
+"TContainerAncient01R::update_blast",
+"play_container_break_sound"
+],
+"fx": [
+1412
+]
+},
+"170": {
+"callers": [],
+"fx": [
+1413
+]
+},
+"23": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TObjCityAirCar_Car::run_task"
+],
+"fx": [
+1391
+]
+},
+"28": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+1397
+]
+},
+"328": {
+"callers": [],
+"fx": [
+1404
+]
+},
+"34": {
+"callers": [
+"TOKey::play_activate_sound",
+"TObjCityAirCar_Car::run_task"
+],
+"fx": [
+1392
+]
+},
+"341": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1393
+]
+},
+"427": {
+"callers": [],
+"fx": [
+1396
+]
+},
+"46": {
+"callers": [
+"TODoor::update_open",
+"TOKey::play_deactivate_sound",
+"TObjCityDoorBase::city_door_play_close_sound",
+"play_container_break_sound"
+],
+"fx": [
+1395
+]
+},
+"461": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TOKey::play_activate_sound",
+"TObjCityDoorBase::city_door_play_open_sound"
+],
+"fx": [
+1394
+]
+},
+"495": {
+"callers": [],
+"fx": [
+1422
+]
+},
+"525": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_closing",
+"TODoor::update_open",
+"TODoor::update_opening",
+"TObjPlayer::play_heal_effect"
+],
+"fx": [
+1398
+]
+},
+"526": {
+"callers": [
+"TOKey::play_activate_sound",
+"play_container_break_sound"
+],
+"fx": [
+1399
+]
+},
+"540": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TObjPlayer::record_kill"
+],
+"fx": [
+1400
+]
+},
+"543": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1402
+]
+},
+"544": {
+"callers": [],
+"fx": [
+1403
+]
+},
+"545": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1401
+]
+},
+"647": {
+"callers": [
+"TContainerAncient01R::update_blast",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+1418
+]
+},
+"725": {
+"callers": [],
+"fx": [
+1421
+]
+},
+"74": {
+"callers": [
+"TOFence::update_trigger",
+"play_container_break_sound"
+],
+"fx": [
+1405
+]
+},
+"798": {
+"callers": [
+"TOMineIcon04::play_trigger_sound",
+"TORockJungleM01::play_break_sound",
+"TORockJungleS01::play_break_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+1415
+]
+},
+"799": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+1416
+]
+},
+"800": {
+"callers": [],
+"fx": [
+1414
+]
+},
+"801": {
+"callers": [],
+"fx": [
+1417
+]
+},
+"807": {
+"callers": [],
+"fx": [
+1423
+]
+},
+"808": {
+"callers": [],
+"fx": [
+1424
+]
+},
+"814": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+1419
+]
+},
+"817": {
+"callers": [],
+"fx": [
+1420
+]
+},
+"86": {
+"callers": [],
+"fx": [
+1425
+]
+},
+"93": {
+"callers": [
+"TDuelEffectCtrl::update_duel_start_countdown",
+"TOMineIcon04::play_trigger_sound",
+"play_container_break_sound"
+],
+"fx": [
+1406
+]
+}
+},
+"player": {
+"182": {
+"callers": [],
+"fx": [
+23
+]
+},
+"186": {
+"callers": [],
+"fx": [
+24
+]
+},
+"190": {
+"callers": [],
+"fx": [
+25
+]
+},
+"193": {
+"callers": [],
+"fx": [
+26
+]
+},
+"195": {
+"callers": [],
+"fx": [
+27
+]
+},
+"198": {
+"callers": [],
+"fx": [
+28
+]
+},
+"200": {
+"callers": [],
+"fx": [
+29
+]
+},
+"203": {
+"callers": [],
+"fx": [
+30
+]
+},
+"205": {
+"callers": [
+"TParticle::draw_particle_refraction_quad"
+],
+"fx": [
+31
+]
+},
+"349": {
+"callers": [
+"TObjNpcAHM01::play_voice",
+"TObjNpcARW00::play_voice"
+],
+"fx": [
+21
+]
+},
+"350": {
+"callers": [],
+"fx": [
+9
+]
+},
+"375": {
+"callers": [
+"TBoss6Type2::damage_possessed_player",
+"TObjPlayer::enter_fall_reaction"
+],
+"fx": [
+19
+]
+},
+"376": {
+"callers": [
+"TObjPlayer::start_hurt_reaction"
+],
+"fx": [
+18
+]
+},
+"424": {
+"callers": [
+"TObjPlayer::update_fall_reaction"
+],
+"fx": [
+20
+]
+},
+"425": {
+"callers": [
+"TItemMag::on_equip",
+"TItemMag::on_form_changed",
+"TItemProShield::on_equip",
+"TItemWeapon::on_equip",
+"TObjPlayer::spawn_appearance_effect"
+],
+"fx": [
+10
+]
+},
+"426": {
+"callers": [],
+"fx": [
+33
+]
+},
+"442": {
+"callers": [],
+"fx": [
+7
+]
+},
+"444": {
+"callers": [],
+"fx": [
+0
+]
+},
+"465": {
+"callers": [
+"TMainCursor::run_task"
+],
+"fx": [
+17
+]
+},
+"478": {
+"callers": [
+"TMainCursor::run_task",
+"TObjPlayer::select_contextual_pickup_action",
+"try_send_6x27_use_item"
+],
+"fx": [
+22
+]
+},
+"504": {
+"callers": [
+"TObjNpcARM00::play_voice"
+],
+"fx": [
+8
+]
+},
+"514": {
+"callers": [],
+"fx": [
+1
+]
+},
+"515": {
+"callers": [
+"TObjAction::spawn_confusion_feedback_effect"
+],
+"fx": [
+14
+]
+},
+"516": {
+"callers": [
+"TObjAction::spawn_freeze_shell_effect",
+"TObjAction::update_movement_status"
+],
+"fx": [
+15
+]
+},
+"517": {
+"callers": [
+"TObjAction::spawn_paralysis_feedback_effect",
+"TObjCMMainMenu::try_pay_fee"
+],
+"fx": [
+12
+]
+},
+"518": {
+"callers": [
+"TObjAction::spawn_poison_effect"
+],
+"fx": [
+11
+]
+},
+"519": {
+"callers": [
+"TObjAction::play_shock_feedback"
+],
+"fx": [
+16
+]
+},
+"520": {
+"callers": [
+"TObjAction::spawn_slow_effect"
+],
+"fx": [
+13
+]
+},
+"528": {
+"callers": [
+"TObjAreaWarp::confirm_area_transfer",
+"TObjAreaWarpEnding::confirm_area_transfer",
+"TObjCityAreaWarp::confirm_area_transfer",
+"TObjCityMainWarpChallenge::update_warp_sequence",
+"TObjPlayer::enter_warp_action",
+"TObjWarpBoss::update_warp_state"
+],
+"fx": [
+5
+]
+},
+"529": {
+"callers": [
+"TObjPlayer::enter_set_position_action",
+"TObjPlayer::update_warp_relocation"
+],
+"fx": [
+6
+]
+},
+"806": {
+"callers": [
+"TObjPlayer::update_fall_reaction"
+],
+"fx": [
+32
+]
+},
+"811": {
+"callers": [],
+"fx": [
+3
+]
+},
+"819": {
+"callers": [
+"TObjNpcCloakroomBase::play_voice"
+],
+"fx": [
+2
+]
+},
+"820": {
+"callers": [
+"TObjNpcBase::play_voice",
+"TObjNpcCloakroomBase::play_voice"
+],
+"fx": [
+4
+]
+}
+},
+"system": {
+"325": {
+"callers": [],
+"fx": [
+260
+]
+},
+"331": {
+"callers": [
+"TWindowFukidasi::set_text"
+],
+"fx": [
+236
+]
+},
+"346": {
+"callers": [
+"TAdMultiOkGC::handle_player_buttons",
+"TAdMultiPlyChrSelectGC::update_add_slot_b_positions",
+"TAdMultiPlyChrSelectGC::update_add_slot_positions",
+"TAdMultiPlyChrSelectGC::update_move_prompt",
+"TAdMultiPlyChrSelectGC::update_move_slot_b_save_failed",
+"TAdMultiPlyChrSelectGC::update_move_wait_slot_a_save",
+"TAdMultiPlyChrSelectGC::update_move_wait_slot_b_save",
+"TAdMultiPlyChrSelectGC::update_return_find_slot",
+"TAdMultiPlyChrSelectGC::update_return_slot_a_save_failed",
+"TAdMultiPlyChrSelectGC::update_return_wait_slot_a_save",
+"TAdMultiPlyChrSelectGC::update_return_wait_slot_b_save",
+"TAdMultiPlyChrSelectGC::update_save_add_slot_positions",
+"TAdMultiPlyChrSelectGC::update_save_find_character",
+"TAdMultiPlyChrSelectGC::update_save_find_slot",
+"TAdMultiPlyChrSelectGC::update_save_return_prompt",
+"TAdMultiPlyChrSelectGC::update_save_wait_slot_windows",
+"TAdMultiPlyChrSelectGC::update_select_slot",
+"TAdMultiPlyChrSelectGC::update_select_slot_b",
+"TAdMultiPlyChrSelectGC::update_slot_b_transferred_prompt",
+"TAdMultiPlyChrSelectGC::update_wait_controllers",
+"TAdMultiPlyChrSelectGC::update_wait_slot_a_window",
+"TAdMultiPlyChrSelectGC::update_wait_slot_b_window",
+"TAdSelectGameModeGC::run_task",
+"TAdSinglePlyChrSelectGC::cleanup",
+"TAdSinglePlyChrSelectGC::handle_slot_selection",
+"TAdSinglePlyChrSelectGC::run_state_1",
+"TAdSinglePlyChrSelectGC::run_state_2",
+"TAdSinglePlyChrSelectGC::run_state_3",
+"TAdSinglePlyChrSelectGC::run_state_4",
+"TAdStorySelectGC::run_task",
+"TSnapshotFileSetup::run_task",
+"TWindowDD::play_se",
+"TWindowGetComCard::run_task",
+"TWindowKeyBoardSoft::handle_backspace_button",
+"TWindowMenu::set_active_flag",
+"TWindowMenuIconLine::set_flag4",
+"TWindowMenuInfomation::request_close",
+"TWindowMenuMainMenu::handle_cancel",
+"TWindowOptionCtrl::run_task",
+"TWindowShortListCtrl::run_task",
+"TWindowSnapShot::play_open_sound",
+"TWindowSoundBalance::handle_cancel",
+"TWindowSubAreaMap::run_task",
+"TWindowSubComCard::run_task",
+"TWindowSubCustomEquip::handle_cancel",
+"TWindowSubCustomSelect::handle_cancel",
+"TWindowSubEquip::run_task",
+"TWindowSubInformationBoard::run_task",
+"TWindowSubItem::run_task",
+"TWindowSubLog::run_task",
+"TWindowSubMag::run_task",
+"TWindowSubMagPhoton::handle_cancel",
+"TWindowSubQuestBoardSelect::handle_cancel",
+"TWindowSubSymbolChatFaceType::close_when_chat_closed",
+"TWindowSubSymbolChatParts::handle_cancel",
+"TWindowSubSymbolChatPartsSet::handle_cancel",
+"TWindowSubTechnique::run_task",
+"TWindowSubTrade::run_task",
+"TWindowSubTradeMain::run_task",
+"TWindowSubTradeMessage::run_task"
+],
+"fx": [
+253
+]
+},
+"356": {
+"callers": [],
+"fx": [
+240
+]
+},
+"357": {
+"callers": [],
+"fx": [
+244
+]
+},
+"358": {
+"callers": [],
+"fx": [
+245
+]
+},
+"359": {
+"callers": [],
+"fx": [
+239
+]
+},
+"360": {
+"callers": [],
+"fx": [
+241
+]
+},
+"361": {
+"callers": [],
+"fx": [
+243
+]
+},
+"362": {
+"callers": [],
+"fx": [
+242
+]
+},
+"363": {
+"callers": [],
+"fx": [
+238
+]
+},
+"364": {
+"callers": [],
+"fx": [
+256
+]
+},
+"374": {
+"callers": [
+"PageIndicator::handle_flip_input",
+"TAdChrSelPlyPlateGC::move_cursor",
+"TAdChrSelPlyPlateGC::update_option_cursor",
+"TAdMcSelectCursorGC::run_task",
+"TAdSelectCurGC::run_task",
+"TChCrCharSelect::handle_cursor_input",
+"TChCrCharSelect::handle_menu_input",
+"TObjCMAssignMenu::run_task",
+"TObjCMHairMenu::run_task",
+"TObjCMMainMenu::handle_creation_input",
+"TTitleMenu::handle_cursor_input",
+"TWindowDD::spawn_window",
+"TWindowInputNumber::handle_decrement",
+"TWindowInputNumber::move_cursor_next",
+"TWindowInputNumber::update",
+"TWindowInputNumber::update_value",
+"TWindowKeyBoardSoft::handle_cursor_move",
+"TWindowKeyBoardSoft::handle_page_cycle_input",
+"TWindowMenu::move_cursor_prev",
+"TWindowMenu::select_next_item",
+"TWindowMenuIconLine::move_cursor",
+"TWindowMenuIconLine::move_cursor_next",
+"TWindowMenuInfomation::move_cursor_prev",
+"TWindowMenuInfomation::move_next_choice",
+"TWindowMenuMainMenu::play_cursor_sound",
+"TWindowSoundBalance::handle_lr_input",
+"TWindowSubCustomEquip::handle_cursor_input",
+"TWindowSubCustomSelect::handle_grid_navigation",
+"TWindowSubMagPhoton::update_selection_input",
+"TWindowSubQuestBoardSelect::handle_page_input",
+"TWindowSubSymbolChatFaceType::handle_input",
+"TWindowSubSymbolChatParts::update_cursor_input"
+],
+"fx": [
+231
+]
+},
+"378": {
+"callers": [
+"TAdMultiOkGC::handle_player_buttons",
+"TAdMultiPlyChrSelectGC::update_choice_menu",
+"TAdMultiPlyChrSelectGC::update_create_character_prompt",
+"TAdMultiPlyChrSelectGC::update_select_slot",
+"TAdSelectCurGC::run_task",
+"TChCrCharSelect::handle_cursor_input",
+"TChCrCharSelect::handle_menu_input",
+"TObjCMAutoMkData::run_task",
+"TObjCMMainMenu::confirm_selection",
+"TObjCMMainMenu::open_assign_menu",
+"TObjCMMainMenu::open_auto_mk_menu",
+"TObjCMMainMenu::open_hair_menu",
+"TObjCMMainMenu::open_name_menu",
+"TObjCMMainMenu::open_proportion_menu",
+"TObjCMMainMenu::update_confirmation",
+"TShopArmorListWindow::handle_selection",
+"TShopEquipmentListWindow::handle_selection",
+"TShopEquipmentSellWindow::handle_selection",
+"TShopItemListWindow::handle_tool_list_select",
+"TShopJudgmentItemWindow::handle_input",
+"TShopKeepItemWindow::handle_deposit_confirm",
+"TShopKeepItemWindow::handle_deposit_list_select",
+"TTitleMenu::update_title_prompt",
+"TWindowDD::play_sound",
+"TWindowInputNumber::confirm_input",
+"TWindowKeyBoardSoft::handle_key_press",
+"TWindowMenu::confirm_selection",
+"TWindowMenuIconLine::advance_all_entries",
+"TWindowMenuIconLine::handle_open",
+"TWindowMenuIconLine::refresh_selected_entry",
+"TWindowMenuInfomation::draw",
+"TWindowMenuMainMenu::handle_confirm",
+"TWindowSoundBalance::play_open_sound",
+"TWindowSubCustomEquip::handle_decide",
+"TWindowSubCustomSelect::handle_decide",
+"TWindowSubMagPhoton::play_open_sound",
+"TWindowSubQuestBoardSelect::handle_decide",
+"TWindowSubSymbolChatFaceType::confirm_selection",
+"TWindowSubSymbolChatParts::add_part",
+"TWindowSubSymbolChatParts::handle_add",
+"TWindowSubSymbolChatPartsSet::handle_decide"
+],
+"fx": [
+232
+]
+},
+"434": {
+"callers": [],
+"fx": [
+251
+]
+},
+"458": {
+"callers": [
+"TItem::play_pickup_effect",
+"TObjCMAutoMkData::run_task",
+"TObjPlayer::pickup_item"
+],
+"fx": [
+233
+]
+},
+"459": {
+"callers": [
+"TItemMag::feed"
+],
+"fx": [
+248
+]
+},
+"463": {
+"callers": [
+"TObjPlayer::notify_volopt_if_ready"
+],
+"fx": [
+261
+]
+},
+"464": {
+"callers": [
+"TLoadingCur::run_task"
+],
+"fx": [
+247
+]
+},
+"466": {
+"callers": [
+"TODummyKeyCave01Sound::play_cave01_key_sound",
+"TOKey::handle_switch_trigger",
+"handle_6x05_write_switch_flag"
+],
+"fx": [
+262
+]
+},
+"467": {
+"callers": [
+"store_short_mail"
+],
+"fx": [
+254
+]
+},
+"475": {
+"callers": [],
+"fx": [
+259
+]
+},
+"476": {
+"callers": [],
+"fx": [
+258
+]
+},
+"494": {
+"callers": [
+"TODummyKeyCave01Sound::play_cave01_key_sound"
+],
+"fx": [
+250
+]
+},
+"495": {
+"callers": [
+"TGoGoBallRocket::run_task"
+],
+"fx": [
+252
+]
+},
+"496": {
+"callers": [
+"TODummyKeyCave01Sound::play_cave01_key_sound",
+"TObjChallenge4PRetry::giveup_window_handle_select",
+"TObjChallengeRetry::handle_loss_sequence"
+],
+"fx": [
+249
+]
+},
+"524": {
+"callers": [],
+"fx": [
+257
+]
+},
+"527": {
+"callers": [
+"TOSwitchTimer::run_task"
+],
+"fx": [
+255
+]
+},
+"537": {
+"callers": [
+"TAdChrSelASlotGC::open_yes_no_window",
+"TAdChrSelPlyPlateGC::select_slot_at_cursor",
+"TAdEnterPPPPassGC::update_password_input",
+"TAdEnterPasswordGC::update_password_input",
+"TAdEnterSerialAccessGC::update_text_input",
+"TAdWarningBaseGC::update_state",
+"TODummyKeyCave01Sound::play_cave01_key_sound",
+"TObjCMMainMenu::confirm_selection",
+"TObjPlayer::request_item_drop",
+"TShopKeepItemWindow::handle_deposit_confirm",
+"TWindowInputNumber::confirm_input",
+"TWindowKeyBoardSoft::handle_key_press",
+"TWindowMenu::confirm_selection",
+"TWindowMenuIconLine::handle_open",
+"TWindowMenuMainMenu::handle_confirm",
+"TWindowSubSymbolChatParts::add_part",
+"TWindowSubSymbolChatParts::handle_add"
+],
+"fx": [
+237
+]
+},
+"541": {
+"callers": [
+"TChCrCharSelect::handle_menu_input",
+"TObjCMAssignMenu::run_task",
+"TObjCMAutoMkData::run_task",
+"TObjCMHairMenu::run_task",
+"TObjCMMainMenu::handle_creation_input",
+"TObjCMProportion::run_task",
+"TObjLuker::close_windows",
+"TWindowBase::request_close",
+"TWindowBase::update_open_close"
+],
+"fx": [
+235
+]
+},
+"542": {
+"callers": [
+"TObjLuker::show_part",
+"TWindowBase::init_window",
+"TWindowBase::request_show",
+"TWindowBase::update_open_close"
+],
+"fx": [
+234
+]
+},
+"809": {
+"callers": [],
+"fx": [
+263
+]
+}
+},
+"t_enemy": {
+"101": {
+"callers": [],
+"fx": [
+1280
+]
+},
+"102": {
+"callers": [
+"TObjEneGibbles::state_drop_in",
+"TObjEneGibbles::state_jump_attack"
+],
+"fx": [
+1327
+]
+},
+"104": {
+"callers": [
+"TObjIllGillKage::tick_persistent_sound"
+],
+"fx": [
+1364
+]
+},
+"108": {
+"callers": [],
+"fx": [
+1281
+]
+},
+"110": {
+"callers": [
+"play_ground_landing_sound"
+],
+"fx": [
+1328
+]
+},
+"114": {
+"callers": [],
+"fx": [
+1282
+]
+},
+"116": {
+"callers": [
+"TObjEneGibbles::state_attack",
+"TObjEneGibbles::state_hit_reaction",
+"play_ground_contact_sound"
+],
+"fx": [
+1329
+]
+},
+"122": {
+"callers": [
+"TObjEneRecon::spawn_trap_b"
+],
+"fx": [
+1283
+]
+},
+"124": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+1330
+]
+},
+"128": {
+"callers": [
+"TObjEneBm9Mericarol::state_shoot",
+"TObjEneRecon::spawn_trap_a"
+],
+"fx": [
+1284
+]
+},
+"129": {
+"callers": [],
+"fx": [
+1331
+]
+},
+"134": {
+"callers": [
+"TObjEneBm9Mericarol::state_curse",
+"TObjEneRecon::state_attack",
+"TObjEneRecon::state_bomb_attack"
+],
+"fx": [
+1285
+]
+},
+"136": {
+"callers": [],
+"fx": [
+1332
+]
+},
+"138": {
+"callers": [],
+"fx": [
+1335
+]
+},
+"142": {
+"callers": [
+"TObjEneBm9Mericarol::state_cast_technique",
+"TObjEneRecon::state_attack",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+1286
+]
+},
+"144": {
+"callers": [],
+"fx": [
+1333
+]
+},
+"146": {
+"callers": [],
+"fx": [
+1313
+]
+},
+"149": {
+"callers": [
+"TObjEneBm9Mericarol::state_cast_technique",
+"TObjEneRecon::state_bomb_attack"
+],
+"fx": [
+1287
+]
+},
+"152": {
+"callers": [
+"TObjEneRecon::state_damage"
+],
+"fx": [
+1314
+]
+},
+"157": {
+"callers": [
+"TObjEneGibbles::play_distance_sound"
+],
+"fx": [
+1338
+]
+},
+"159": {
+"callers": [],
+"fx": [
+1315
+]
+},
+"164": {
+"callers": [
+"TObjEneGibbles::play_distance_sound"
+],
+"fx": [
+1339
+]
+},
+"165": {
+"callers": [],
+"fx": [
+1316
+]
+},
+"166": {
+"callers": [
+"TObjEneBm9Mericarol::play_move_sound",
+"TObjEneRe2Flower::state_self_destruct"
+],
+"fx": [
+1293
+]
+},
+"168": {
+"callers": [
+"TObjEneGibbles::play_distance_sound"
+],
+"fx": [
+1340
+]
+},
+"171": {
+"callers": [],
+"fx": [
+1317
+]
+},
+"174": {
+"callers": [
+"play_ground_contact_sound"
+],
+"fx": [
+1342
+]
+},
+"175": {
+"callers": [],
+"fx": [
+1318
+]
+},
+"179": {
+"callers": [],
+"fx": [
+1319
+]
+},
+"18": {
+"callers": [
+"TObjEneIllGill::update_charge_attack"
+],
+"fx": [
+1355
+]
+},
+"184": {
+"callers": [
+"TObjEneBm9Mericarol::state_die",
+"TObjEneReconBomb::run_task"
+],
+"fx": [
+1288
+]
+},
+"188": {
+"callers": [
+"TObjEneBm9Mericarol::state_damaged",
+"TObjEneRecon::state_death"
+],
+"fx": [
+1289
+]
+},
+"19": {
+"callers": [
+"TObjEneEpsilonBody::handle_pre_warp_state",
+"TObjEneMe1GiGue::update_technique_state"
+],
+"fx": [
+1345
+]
+},
+"192": {
+"callers": [
+"TObjEneGibbles::state_punch",
+"play_ground_step_sound"
+],
+"fx": [
+1322
+]
+},
+"197": {
+"callers": [
+"TObjEneBm9Mericarol::state_laugh",
+"TObjEneRe2Flower::state_curse",
+"TObjEneRecobox::update_child_spawn"
+],
+"fx": [
+1292
+]
+},
+"202": {
+"callers": [
+"TObjEneBm9Mericarol::play_step_effect",
+"TObjEneRe2Flower::state_self_destruct"
+],
+"fx": [
+1294
+]
+},
+"204": {
+"callers": [
+"TObjEneMe1GiGueMissile::explode",
+"TObjEneRe2Flower::state_die"
+],
+"fx": [
+1295
+]
+},
+"241": {
+"callers": [],
+"fx": [
+1300
+]
+},
+"247": {
+"callers": [
+"TObjEneMe1GiGue::update_landing_state",
+"TObjEneMe1GiGue::update_rush_attack"
+],
+"fx": [
+1302
+]
+},
+"250": {
+"callers": [],
+"fx": [
+1303
+]
+},
+"253": {
+"callers": [],
+"fx": [
+1304
+]
+},
+"256": {
+"callers": [
+"TObjEneMe1GiGue::break_apart"
+],
+"fx": [
+1305
+]
+},
+"258": {
+"callers": [
+"TObjEneMe1GiGue::update_missile_state",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+1306
+]
+},
+"260": {
+"callers": [
+"TObjEneMe1GiGue::update_missile_state",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+1307
+]
+},
+"262": {
+"callers": [
+"TObjEneMe1GiGueMissile::explode"
+],
+"fx": [
+1308
+]
+},
+"265": {
+"callers": [
+"TObjEneMe1GiGue::update_multi_shot_state",
+"TObjEneMe1GiGueHomingShot::run_task"
+],
+"fx": [
+1309
+]
+},
+"282": {
+"callers": [],
+"fx": [
+1310
+]
+},
+"283": {
+"callers": [],
+"fx": [
+1311
+]
+},
+"285": {
+"callers": [],
+"fx": [
+1312
+]
+},
+"30": {
+"callers": [
+"TObjEneIllGill::update_charge_attack"
+],
+"fx": [
+1356
+]
+},
+"31": {
+"callers": [
+"TObjEneEpsilonBody::handle_guard_action_state",
+"TObjEneMe1GiGue::update_appear",
+"TObjEneMe1GiGue::update_landing_state"
+],
+"fx": [
+1346
+]
+},
+"39": {
+"callers": [
+"TObjEneIllGill::update_damage_recovery"
+],
+"fx": [
+1357
+]
+},
+"40": {
+"callers": [
+"TObjEneEpsilonGuard::update_guard_state",
+"TObjEneMe1GiGueBarrier::run_task"
+],
+"fx": [
+1347
+]
+},
+"48": {
+"callers": [
+"TObjEneRe2Flower::state_chase_target",
+"play_ground_landing_sound"
+],
+"fx": [
+1341
+]
+},
+"50": {
+"callers": [
+"TObjEneIllGill::update_death_fall"
+],
+"fx": [
+1358
+]
+},
+"58": {
+"callers": [
+"TObjEneIllGill::update_weapon_attack"
+],
+"fx": [
+1359
+]
+},
+"583": {
+"callers": [
+"TObjEneMe1GiGueHomingShot::run_task",
+"TObjEneRe2Flower::state_damaged"
+],
+"fx": [
+1296
+]
+},
+"588": {
+"callers": [
+"TObjEneRe2Flower::state_attack"
+],
+"fx": [
+1297
+]
+},
+"589": {
+"callers": [
+"TObjEneRe2Flower::state_laugh"
+],
+"fx": [
+1298
+]
+},
+"59": {
+"callers": [
+"TObjEneEpsilonBody::handle_fire_state"
+],
+"fx": [
+1349
+]
+},
+"590": {
+"callers": [
+"TObjEneDellBiter::update_attack_state",
+"TObjEneMe1GiGueBarrier::run_task"
+],
+"fx": [
+1299
+]
+},
+"600": {
+"callers": [],
+"fx": [
+1367
+]
+},
+"614": {
+"callers": [
+"TObjEneDellBiter::update_death_state",
+"TObjEneIllGill::update_death_fall"
+],
+"fx": [
+1365
+]
+},
+"66": {
+"callers": [
+"TObjEneGibbles::state_punch"
+],
+"fx": [
+1323
+]
+},
+"661": {
+"callers": [],
+"fx": [
+1334
+]
+},
+"663": {
+"callers": [],
+"fx": [
+1336
+]
+},
+"664": {
+"callers": [],
+"fx": [
+1337
+]
+},
+"669": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+1343
+]
+},
+"68": {
+"callers": [
+"TObjEneIllGill::update_weapon_attack"
+],
+"fx": [
+1360
+]
+},
+"69": {
+"callers": [
+"TObjEneEpsilonBody::handle_warp_state"
+],
+"fx": [
+1350
+]
+},
+"698": {
+"callers": [],
+"fx": [
+1366
+]
+},
+"7": {
+"callers": [
+"TObjEneIllGill::update_chase_target"
+],
+"fx": [
+1354
+]
+},
+"746": {
+"callers": [
+"TObjEneEpsilonBody::action_destroy",
+"TObjEneEpsilonGuard::handle_break_state"
+],
+"fx": [
+1353
+]
+},
+"75": {
+"callers": [],
+"fx": [
+1277
+]
+},
+"76": {
+"callers": [
+"TObjEneGibbles::state_jump_attack"
+],
+"fx": [
+1324
+]
+},
+"77": {
+"callers": [
+"TObjEneIllGill::update_weapon_attack"
+],
+"fx": [
+1361
+]
+},
+"78": {
+"callers": [
+"TObjEneEpsilonBody::handle_warp_state"
+],
+"fx": [
+1351
+]
+},
+"785": {
+"callers": [
+"TObjEneEpsilonBody::handle_fire_state"
+],
+"fx": [
+1348
+]
+},
+"8": {
+"callers": [
+"TObjEneEpsilonBody::run_task",
+"TObjEneEpsilonGuard::update_guard_state"
+],
+"fx": [
+1344
+]
+},
+"84": {
+"callers": [],
+"fx": [
+1278
+]
+},
+"85": {
+"callers": [
+"TObjEneDellBiter::update_death_state"
+],
+"fx": [
+1325
+]
+},
+"87": {
+"callers": [
+"TObjEneIllGill::update_weapon_attack"
+],
+"fx": [
+1362
+]
+},
+"88": {
+"callers": [
+"TObjEneEpsilonBody::handle_guard_action_state",
+"TObjEneEpsilonBody::handle_pre_warp_state"
+],
+"fx": [
+1352
+]
+},
+"94": {
+"callers": [],
+"fx": [
+1279
+]
+},
+"95": {
+"callers": [],
+"fx": [
+1326
+]
+},
+"96": {
+"callers": [
+"TObjEneIllGill::update_shadow_attack"
+],
+"fx": [
+1363
+]
+}
+},
+"t_env": {
+"103": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TORockCaveBrakable::play_break_sound"
+],
+"fx": [
+1258
+]
+},
+"111": {
+"callers": [],
+"fx": [
+1259
+]
+},
+"117": {
+"callers": [
+"TOKey::play_deactivate_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+1260
+]
+},
+"12": {
+"callers": [
+"TODoor::play_door_sound"
+],
+"fx": [
+1241
+]
+},
+"120": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+1261
+]
+},
+"130": {
+"callers": [],
+"fx": [
+1262
+]
+},
+"139": {
+"callers": [
+"TContainerAncient01R::update_blast",
+"play_container_break_sound"
+],
+"fx": [
+1263
+]
+},
+"170": {
+"callers": [],
+"fx": [
+1264
+]
+},
+"23": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound"
+],
+"fx": [
+1242
+]
+},
+"28": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+1248
+]
+},
+"328": {
+"callers": [],
+"fx": [
+1255
+]
+},
+"34": {
+"callers": [
+"TOKey::play_activate_sound"
+],
+"fx": [
+1243
+]
+},
+"341": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1244
+]
+},
+"427": {
+"callers": [],
+"fx": [
+1247
+]
+},
+"46": {
+"callers": [
+"TODoor::update_open",
+"TOKey::play_deactivate_sound",
+"play_container_break_sound"
+],
+"fx": [
+1246
+]
+},
+"461": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TOKey::play_activate_sound",
+"TObjJungleKamome::update"
+],
+"fx": [
+1245
+]
+},
+"495": {
+"callers": [],
+"fx": [
+1273
+]
+},
+"525": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_closing",
+"TODoor::update_open",
+"TODoor::update_opening",
+"TObjPlayer::play_heal_effect"
+],
+"fx": [
+1249
+]
+},
+"526": {
+"callers": [
+"TOKey::play_activate_sound",
+"play_container_break_sound"
+],
+"fx": [
+1250
+]
+},
+"540": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TObjPlayer::record_kill"
+],
+"fx": [
+1251
+]
+},
+"543": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1253
+]
+},
+"544": {
+"callers": [],
+"fx": [
+1254
+]
+},
+"545": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1252
+]
+},
+"647": {
+"callers": [
+"TContainerAncient01R::update_blast",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+1269
+]
+},
+"725": {
+"callers": [],
+"fx": [
+1272
+]
+},
+"74": {
+"callers": [
+"TOFence::update_trigger",
+"play_container_break_sound"
+],
+"fx": [
+1256
+]
+},
+"798": {
+"callers": [
+"TOMineIcon04::play_trigger_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+1266
+]
+},
+"799": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+1267
+]
+},
+"800": {
+"callers": [],
+"fx": [
+1265
+]
+},
+"801": {
+"callers": [],
+"fx": [
+1268
+]
+},
+"807": {
+"callers": [],
+"fx": [
+1274
+]
+},
+"808": {
+"callers": [],
+"fx": [
+1275
+]
+},
+"814": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+1270
+]
+},
+"817": {
+"callers": [],
+"fx": [
+1271
+]
+},
+"86": {
+"callers": [],
+"fx": [
+1276
+]
+},
+"93": {
+"callers": [
+"TDuelEffectCtrl::update_duel_start_countdown",
+"TOMineIcon04::play_trigger_sound",
+"play_container_break_sound"
+],
+"fx": [
+1257
+]
+}
+},
+"technic": {
+"329": {
+"callers": [
+"TPhotonBlastSequence::deliver_photon_blast_results_animated",
+"TPhotonBlastSequence::deliver_photon_blast_results_delayed",
+"TTecAnti::play_anti_cast_sound"
+],
+"fx": [
+119
+]
+},
+"330": {
+"callers": [
+"TBattleProximitySound::run_task",
+"TObjWarnChime::update_chime_countdown"
+],
+"fx": [
+120,
+151
+]
+},
+"333": {
+"callers": [
+"TTecBarta::update_technique_by_state"
+],
+"fx": [
+107
+]
+},
+"334": {
+"callers": [
+"TTecIceCharge"
+],
+"fx": [
+132
+]
+},
+"335": {
+"callers": [],
+"fx": [
+110
+]
+},
+"377": {
+"callers": [
+"TObjAction::update_defense_stat_status",
+"TPhotonBlastSequence::deliver_photon_blast_results_animated",
+"TPhotonBlastSequence::deliver_photon_blast_results_delayed",
+"TTecDeband::play_state_sound"
+],
+"fx": [
+125,
+147
+]
+},
+"431": {
+"callers": [
+"TObjEneMe1GiGueMissile",
+"TTecFoie::play_foie_cast_sound",
+"throw_gogo_ball"
+],
+"fx": [
+103
+]
+},
+"432": {
+"callers": [
+"TTecFireCharge"
+],
+"fx": [
+131
+]
+},
+"433": {
+"callers": [
+"TObjEneEpsilonBody::handle_fire_state",
+"TTecFoie::apply_to_target"
+],
+"fx": [
+143
+]
+},
+"436": {
+"callers": [
+"TGoGoBallRocket::run_task",
+"TTecGiBarta::update_technique_by_phase"
+],
+"fx": [
+108
+]
+},
+"437": {
+"callers": [
+"TTecGiFoie"
+],
+"fx": [
+104
+]
+},
+"438": {
+"callers": [
+"TBoss3VoloptP01::fire_zonde_at_players",
+"TTecGiZonde",
+"TTecKafun",
+"TTecRaZonde"
+],
+"fx": [
+112,
+113
+]
+},
+"439": {
+"callers": [
+"TTecGrantsEffect"
+],
+"fx": [
+115
+]
+},
+"440": {
+"callers": [],
+"fx": [
+116
+]
+},
+"441": {
+"callers": [
+"TTecLightCharge"
+],
+"fx": [
+135
+]
+},
+"460": {
+"callers": [
+"TObjAction::update_attack_stat_status",
+"TTecJelin"
+],
+"fx": [
+124,
+146
+]
+},
+"470": {
+"callers": [
+"TODummyKeyCave01Sound::play_cave01_key_sound",
+"TObjEneBm5GibonU::state_cast_technique",
+"TObjEneMoja::update_technique_state",
+"TTecMegid::update_by_state"
+],
+"fx": [
+114
+]
+},
+"471": {
+"callers": [
+"TTecMegidCharge"
+],
+"fx": [
+134
+]
+},
+"472": {
+"callers": [
+"TTecMegid::apply_to_target"
+],
+"fx": [
+144
+]
+},
+"483": {
+"callers": [
+"TObjPlayer::enter_photon_blast_action"
+],
+"fx": [
+139
+]
+},
+"484": {
+"callers": [
+"TPhotonBlastSequence",
+"TPhotonBlastSequence::step_photon_blast_sequence"
+],
+"fx": [
+142
+]
+},
+"485": {
+"callers": [
+"TObjPlayer::play_photon_blast_feedback"
+],
+"fx": [
+136
+]
+},
+"486": {
+"callers": [
+"TWindowStatusGaugeFeedback::update"
+],
+"fx": [
+140
+]
+},
+"487": {
+"callers": [
+"TPhotonEstlla::run_task",
+"TPhotonFarlla::run_task",
+"TPhotonGolla::run_task",
+"TPhotonLeilla::run_task",
+"TPhotonMylla::run_task",
+"TPhotonPilla::run_task"
+],
+"fx": [
+150
+]
+},
+"488": {
+"callers": [
+"TPhotonMagicSquare"
+],
+"fx": [
+149
+]
+},
+"489": {
+"callers": [
+"TObjPlayer::enter_photon_blast_action"
+],
+"fx": [
+137
+]
+},
+"490": {
+"callers": [],
+"fx": [
+141
+]
+},
+"491": {
+"callers": [
+"TObjPlayer::update_photon_blast_action"
+],
+"fx": [
+138
+]
+},
+"497": {
+"callers": [
+"TTecRaBarta::play_cast_sound"
+],
+"fx": [
+109
+]
+},
+"498": {
+"callers": [
+"TTecRaFoie::play_cast_sound"
+],
+"fx": [
+105
+]
+},
+"499": {
+"callers": [
+"TTecRaFoie::update_detonation"
+],
+"fx": [
+106
+]
+},
+"500": {
+"callers": [
+"TBoss3VoloptP02::update_pillar_heal_state",
+"TOHealGeneral::find_heal_target",
+"TPhotonBlastSequence::deliver_photon_blast_results_animated",
+"TPhotonBlastSequence::deliver_photon_blast_results_delayed",
+"TTecResta::play_launch_sound",
+"TTecReverser"
+],
+"fx": [
+117,
+121
+]
+},
+"501": {
+"callers": [
+"TWindowSubMag::run_task"
+],
+"fx": [
+118
+]
+},
+"502": {
+"callers": [],
+"fx": [
+122
+]
+},
+"505": {
+"callers": [
+"TTecLuker"
+],
+"fx": [
+127
+]
+},
+"506": {
+"callers": [
+"TObjLuker::run_task",
+"TTecLuker::run_task"
+],
+"fx": [
+128
+]
+},
+"507": {
+"callers": [
+"TObjLuker::run_task",
+"TTecLuker::run_task"
+],
+"fx": [
+129
+]
+},
+"511": {
+"callers": [
+"TObjAction::update_attack_stat_status",
+"TPhotonBlastSequence::deliver_photon_blast_results_animated",
+"TPhotonBlastSequence::deliver_photon_blast_results_delayed",
+"TTecSifta::play_sifta_cast_sound"
+],
+"fx": [
+123,
+145
+]
+},
+"522": {
+"callers": [
+"TObjEneMe1Canadin::state_ranged_attack",
+"TTecSupportCharge"
+],
+"fx": [
+130
+]
+},
+"533": {
+"callers": [],
+"fx": [
+152
+]
+},
+"547": {
+"callers": [
+"TObjAction::update_defense_stat_status",
+"TTecZarua"
+],
+"fx": [
+126,
+148
+]
+},
+"548": {
+"callers": [
+"TItemEffHeaven::run_task",
+"TOTrapAncient02R::update_springing",
+"TObjEneBm5GibonU::state_cast_technique",
+"TObjEneMe1Canadin::state_ranged_attack",
+"TObjEneMoja::update_technique_state",
+"TTecZonde::run_task"
+],
+"fx": [
+111
+]
+},
+"549": {
+"callers": [
+"TBoss3VoloptP01::update_attack",
+"TObjEneMe1Canadin::state_ranged_attack",
+"TTecThunderCharge"
+],
+"fx": [
+133
+]
+}
+},
+"v1_enemy": {
+"1": {
+"callers": [
+"TObjEneMoja::update_death_state",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+959
+]
+},
+"109": {
+"callers": [
+"TObjGrass::update_chase_target"
+],
+"fx": [
+950
+]
+},
+"11": {
+"callers": [
+"TObjEneMoja::update_approach_state",
+"TObjEneMoja::update_punch_attack",
+"TObjGrass::update_dying"
+],
+"fx": [
+960
+]
+},
+"115": {
+"callers": [
+"TObjEneMoja::update_approach_state",
+"TObjGrass::update_chase_target",
+"TObjGrass::update_hit_reaction",
+"TObjGrass::update_move_forward",
+"TObjGrass::update_swing_attack",
+"TObjGrass::update_web_attack"
+],
+"fx": [
+951
+]
+},
+"123": {
+"callers": [
+"TObjEneMoja::update_attack_jump"
+],
+"fx": [
+952
+]
+},
+"135": {
+"callers": [
+"TObjEneMoja::update_punch_attack",
+"TObjGrass::update_dying"
+],
+"fx": [
+954
+]
+},
+"143": {
+"callers": [
+"TObjEneMoja::update_technique_state"
+],
+"fx": [
+955
+]
+},
+"150": {
+"callers": [],
+"fx": [
+956
+]
+},
+"156": {
+"callers": [
+"TObjEneMoja::update_hit_reaction",
+"TObjGrass::update_web_attack"
+],
+"fx": [
+957
+]
+},
+"162": {
+"callers": [],
+"fx": [
+958
+]
+},
+"213": {
+"callers": [],
+"fx": [
+990
+]
+},
+"217": {
+"callers": [
+"TObjEneBm3FlyNest::handle_motion_event"
+],
+"fx": [
+991
+]
+},
+"22": {
+"callers": [
+"TObjEneLappy::update_idle_state"
+],
+"fx": [
+961
+]
+},
+"221": {
+"callers": [
+"TObjEneBm3FlyNest::handle_appear",
+"TObjEneBm3FlyNest::update_down_state"
+],
+"fx": [
+992
+]
+},
+"229": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+995
+]
+},
+"233": {
+"callers": [],
+"fx": [
+996
+]
+},
+"236": {
+"callers": [],
+"fx": [
+997
+]
+},
+"239": {
+"callers": [],
+"fx": [
+998
+]
+},
+"242": {
+"callers": [],
+"fx": [
+999
+]
+},
+"263": {
+"callers": [
+"TObjEneLappy::run_task"
+],
+"fx": [
+1018
+]
+},
+"321": {
+"callers": [],
+"fx": [
+1004
+]
+},
+"33": {
+"callers": [
+"TObjEneLappy::play_walk_sound"
+],
+"fx": [
+962
+]
+},
+"43": {
+"callers": [
+"TObjEneLappy::update_attacking",
+"TObjGrass::update_swing_attack"
+],
+"fx": [
+963
+]
+},
+"600": {
+"callers": [],
+"fx": [
+1017
+]
+},
+"614": {
+"callers": [
+"TObjEneDimedian::play_attack_sound",
+"TObjEneDimedian::spawn_death_effect"
+],
+"fx": [
+1013
+]
+},
+"616": {
+"callers": [
+"TObjEneDimedian::play_death_sound"
+],
+"fx": [
+1006,
+1011
+]
+},
+"617": {
+"callers": [],
+"fx": [
+1007
+]
+},
+"618": {
+"callers": [],
+"fx": [
+1008
+]
+},
+"619": {
+"callers": [],
+"fx": [
+1009
+]
+},
+"620": {
+"callers": [],
+"fx": [
+1010
+]
+},
+"621": {
+"callers": [
+"TObjEneDimedian::play_group_chase_sound",
+"TObjEneRe2Flower::state_chase_target",
+"play_ground_landing_sound"
+],
+"fx": [
+1014
+]
+},
+"634": {
+"callers": [],
+"fx": [
+1000
+]
+},
+"635": {
+"callers": [
+"TObjEneLappy::run_task",
+"play_ground_landing_sound"
+],
+"fx": [
+1001
+]
+},
+"636": {
+"callers": [
+"play_ground_contact_sound"
+],
+"fx": [
+1002
+]
+},
+"637": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+1003
+]
+},
+"638": {
+"callers": [],
+"fx": [
+1005
+]
+},
+"650": {
+"callers": [
+"TObjEneRe2Flower::state_attack"
+],
+"fx": [
+970
+]
+},
+"651": {
+"callers": [
+"TObjEneRe2Flower::state_laugh"
+],
+"fx": [
+971
+]
+},
+"652": {
+"callers": [],
+"fx": [
+973
+]
+},
+"653": {
+"callers": [],
+"fx": [
+974
+]
+},
+"654": {
+"callers": [],
+"fx": [
+976
+]
+},
+"655": {
+"callers": [],
+"fx": [
+977
+]
+},
+"656": {
+"callers": [
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+979
+]
+},
+"657": {
+"callers": [
+"TObjEneRe7Berura::update_dizzy_state",
+"TObjEneRe7Berura::update_emerge_state",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+980
+]
+},
+"660": {
+"callers": [
+"TObjGrass::update_swing_attack"
+],
+"fx": [
+972
+]
+},
+"661": {
+"callers": [
+"TObjEneRe7Berura::play_band_sound"
+],
+"fx": [
+981
+]
+},
+"662": {
+"callers": [
+"TObjEneRe7Berura::update_punch_state"
+],
+"fx": [
+982
+]
+},
+"663": {
+"callers": [
+"TObjEneRe7Berura::update_punch_state"
+],
+"fx": [
+983
+]
+},
+"664": {
+"callers": [
+"TObjEneRe7Berura::update_melee_state",
+"TObjGrass::update_swing_attack"
+],
+"fx": [
+984
+]
+},
+"665": {
+"callers": [],
+"fx": [
+985
+]
+},
+"666": {
+"callers": [],
+"fx": [
+986
+]
+},
+"667": {
+"callers": [
+"TObjEneDimedian::spawn_death_effect",
+"TObjEneRe7Berura::update_death_state"
+],
+"fx": [
+987
+]
+},
+"668": {
+"callers": [
+"TObjEneRe7Berura::update_damage_state"
+],
+"fx": [
+988
+]
+},
+"669": {
+"callers": [
+"TObjEneBm3FlyNest::spawn_child"
+],
+"fx": [
+989
+]
+},
+"698": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+1016
+]
+},
+"71": {
+"callers": [
+"TObjEneLappy::run_death_reaction",
+"TObjEneRe2Flower::state_self_destruct"
+],
+"fx": [
+966
+]
+},
+"81": {
+"callers": [
+"TObjEneLappy::update_moving",
+"TObjEneRe2Flower::state_self_destruct"
+],
+"fx": [
+967
+]
+},
+"90": {
+"callers": [
+"TObjEneLappy::update_moving",
+"TObjEneRe2Flower::state_die"
+],
+"fx": [
+968
+]
+},
+"98": {
+"callers": [
+"TObjEneLappy::run_death_reaction",
+"TObjEneRe2Flower::state_damaged"
+],
+"fx": [
+969
+]
+}
+},
+"v1_env": {
+"103": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TObjDoorKey::trigger_activate_sound"
+],
+"fx": [
+1020
+]
+},
+"111": {
+"callers": [
+"TOKey::play_activate_sound"
+],
+"fx": [
+1021
+]
+},
+"117": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1022
+]
+},
+"120": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TOKey::play_activate_sound"
+],
+"fx": [
+1023
+]
+},
+"130": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TObjDoorKey::trigger_activate_sound",
+"TObjPlayer::record_kill"
+],
+"fx": [
+1029
+]
+},
+"139": {
+"callers": [
+"TODoor::update_open",
+"TOKey::play_deactivate_sound",
+"TOVS2Wall01::break_wall",
+"play_container_break_sound"
+],
+"fx": [
+1024
+]
+},
+"170": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+1039
+]
+},
+"648": {
+"callers": [],
+"fx": [
+1040
+]
+},
+"649": {
+"callers": [
+"play_container_break_sound"
+],
+"fx": [
+1041
+]
+},
+"724": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TODoorVS2Door01::update_closed",
+"TODoorVS2Door01::update_open",
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1030
+]
+},
+"725": {
+"callers": [
+"TOKey::play_deactivate_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+1038
+]
+},
+"74": {
+"callers": [
+"TODoor::play_door_sound"
+],
+"fx": [
+1019
+]
+},
+"798": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOMineIcon04::play_trigger_sound",
+"TOTrapAncient01::play_sounds"
+],
+"fx": [
+1026
+]
+},
+"799": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_closing",
+"TODoor::update_open",
+"TODoor::update_opening",
+"TObjPlayer::play_heal_effect"
+],
+"fx": [
+1027
+]
+},
+"800": {
+"callers": [],
+"fx": [
+1025
+]
+},
+"801": {
+"callers": [
+"TOKey::play_activate_sound",
+"play_container_break_sound"
+],
+"fx": [
+1028
+]
+},
+"804": {
+"callers": [],
+"fx": [
+1032
+]
+},
+"812": {
+"callers": [],
+"fx": [
+1033
+]
+},
+"813": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1031
+]
+},
+"814": {
+"callers": [
+"TDuelEffectCtrl::update_duel_start_countdown",
+"TOMineIcon04::play_trigger_sound",
+"TOTrapAncient01::update_holding",
+"play_container_break_sound"
+],
+"fx": [
+1035
+]
+},
+"815": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TORockCaveBrakable::play_break_sound",
+"TOTrapAncient01::update_springing"
+],
+"fx": [
+1036
+]
+},
+"816": {
+"callers": [
+"TOTrapAncient01::play_sounds",
+"TOTrapAncient01::update_springing"
+],
+"fx": [
+1037
+]
+}
+},
+"v2_enemy": {
+"187": {
+"callers": [
+"TBoss4Type1::update_attack_countdown"
+],
+"fx": [
+1059
+]
+},
+"191": {
+"callers": [
+"TBoss4Type1::update_tech_charge",
+"TBoss4Type2::beam_update",
+"TObjEneRe4Sorcerer::create_effect"
+],
+"fx": [
+1060
+]
+},
+"194": {
+"callers": [
+"TBoss4Type1::update_tech_charge",
+"TBoss4Type2::beam_update",
+"TObjEneRe4Sorcerer::create_effect"
+],
+"fx": [
+1061
+]
+},
+"196": {
+"callers": [
+"TBoss3VoloptMissile::run_task"
+],
+"fx": [
+1062
+]
+},
+"201": {
+"callers": [
+"TBoss4Type2::jisin_update",
+"TBoss4Type2::tenchu_update",
+"TOCtrlDubchik::kill_room_dubchiks",
+"TObjEneDubchik::update_dying"
+],
+"fx": [
+1064
+]
+},
+"206": {
+"callers": [
+"apply_tenchu_hits"
+],
+"fx": [
+1066
+]
+},
+"210": {
+"callers": [
+"TBoss4Type2::md_recover_update"
+],
+"fx": [
+1068
+]
+},
+"321": {
+"callers": [
+"TObjEnePanarmsAtkColli::run_task",
+"play_appear_effects",
+"play_area_se_with_particle",
+"play_area_sound_effect",
+"play_area_variant_sound"
+],
+"fx": [
+1084
+]
+},
+"595": {
+"callers": [
+"TBoss4Type3::update_homing"
+],
+"fx": [
+1083
+]
+},
+"596": {
+"callers": [
+"TBoss4Type3::enter_capture",
+"TObjEnePanarmsAtkColli",
+"play_ground_landing_sound"
+],
+"fx": [
+1085
+]
+},
+"597": {
+"callers": [
+"TBoss4Type3::advance_capture",
+"play_ground_contact_sound"
+],
+"fx": [
+1086
+]
+},
+"598": {
+"callers": [
+"TBoss4Type3::enter_go_down",
+"play_ground_step_sound"
+],
+"fx": [
+1087
+]
+},
+"599": {
+"callers": [
+"TBoss4Type3::update_capture"
+],
+"fx": [
+1088
+]
+},
+"600": {
+"callers": [
+"play_area_se_with_particle",
+"play_area_variant_sound"
+],
+"fx": [
+1105
+]
+},
+"601": {
+"callers": [
+"TBoss4Type3::update_scale_sound"
+],
+"fx": [
+1090
+]
+},
+"605": {
+"callers": [],
+"fx": [
+1104
+]
+},
+"609": {
+"callers": [
+"TBoss4Thanks::update_fade_out",
+"TBoss4Type3::enter_go_up",
+"play_appear_effects",
+"play_area_sound_effect"
+],
+"fx": [
+1091
+]
+},
+"610": {
+"callers": [
+"TBoss4Thanks::update_fade_out",
+"TBoss4Type3::enter_go_down",
+"play_area_se_with_particle",
+"play_area_variant_sound"
+],
+"fx": [
+1092
+]
+},
+"611": {
+"callers": [
+"TBoss4Type3::update_target_effect_timer",
+"TObjEnePanarms::run_hit_reaction",
+"play_ground_landing_sound"
+],
+"fx": [
+1093
+]
+},
+"612": {
+"callers": [
+"TBoss4Type3::run_hit_reaction",
+"TObjEnePanarms::run_hit_reaction",
+"play_ground_contact_sound"
+],
+"fx": [
+1094
+]
+},
+"613": {
+"callers": [
+"TObjDFDemo5",
+"play_ground_step_sound"
+],
+"fx": [
+1095
+]
+},
+"614": {
+"callers": [
+"TBoss4Type3::enter_dark_magic"
+],
+"fx": [
+1098
+]
+},
+"615": {
+"callers": [
+"play_appear_effects",
+"play_area_se_with_particle",
+"play_area_sound_effect",
+"play_area_variant_sound"
+],
+"fx": [
+1102
+]
+},
+"685": {
+"callers": [],
+"fx": [
+1070
+]
+},
+"686": {
+"callers": [
+"TBoss3VoloptCageShot::run_task",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+1071
+]
+},
+"687": {
+"callers": [
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+1072
+]
+},
+"688": {
+"callers": [],
+"fx": [
+1073
+]
+},
+"689": {
+"callers": [
+"play_appear_effects"
+],
+"fx": [
+1074
+]
+},
+"690": {
+"callers": [
+"TBoss4Type2::md_recover_enter",
+"TObjDFDemo0",
+"TObjDFDemo0::run_task"
+],
+"fx": [
+1075
+]
+},
+"691": {
+"callers": [
+"TBoss4Type1::run_hit_reaction"
+],
+"fx": [
+1076
+]
+},
+"692": {
+"callers": [
+"TBoss4Type2::run_hit_reaction"
+],
+"fx": [
+1077
+]
+},
+"693": {
+"callers": [
+"TObjDFDemo1"
+],
+"fx": [
+1078
+]
+},
+"694": {
+"callers": [
+"TObjDFDemo2"
+],
+"fx": [
+1079
+]
+},
+"695": {
+"callers": [
+"TObjDFDemo1::run_task"
+],
+"fx": [
+1080
+]
+},
+"696": {
+"callers": [
+"TObjDFDemo4::run_task"
+],
+"fx": [
+1081
+]
+},
+"697": {
+"callers": [
+"TBoss4Type3::update_cut"
+],
+"fx": [
+1082
+]
+},
+"698": {
+"callers": [],
+"fx": [
+1103
+]
+},
+"730": {
+"callers": [],
+"fx": [
+1042
+]
+},
+"731": {
+"callers": [
+"TObjEneSaver::state_attack"
+],
+"fx": [
+1043
+]
+},
+"732": {
+"callers": [
+"TObjDFDemoF",
+"TObjEneSaver::state_nail"
+],
+"fx": [
+1044
+]
+},
+"733": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjEneDubchik::update_scratch",
+"TObjEneSaver::state_jump_attack"
+],
+"fx": [
+1045
+]
+},
+"734": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjEneDubchik::update_shoot",
+"TObjEneSaver::state_jump_attack"
+],
+"fx": [
+1046
+]
+},
+"735": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjEneDubchik::update_chase",
+"TObjEneSaver::state_defence"
+],
+"fx": [
+1047
+]
+},
+"736": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjEneDubchik::update_fall_apart",
+"TObjEneDubchik::update_knockback"
+],
+"fx": [
+1048
+]
+},
+"737": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjEneDubchik::update_fall_apart",
+"TObjEneSaver::update_collapse_and_destroy"
+],
+"fx": [
+1049
+]
+},
+"738": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjEneDubchik::update_fall_apart"
+],
+"fx": [
+1050
+]
+},
+"739": {
+"callers": [
+"TObjDFDemo0::run_task",
+"TObjDFDemo4::run_task",
+"TObjGrassWeb::update_hold",
+"TObjVoloptPillar::run_task"
+],
+"fx": [
+1051
+]
+},
+"740": {
+"callers": [
+"TObjEneGyaranzo::spawn_missile_volley",
+"TObjVoloptCage::update_rise"
+],
+"fx": [
+1052
+]
+},
+"741": {
+"callers": [],
+"fx": [
+1053
+]
+},
+"742": {
+"callers": [
+"TObjEneGyaranzoMine::explode",
+"TObjGyaranzoMissile::explode"
+],
+"fx": [
+1054
+]
+},
+"743": {
+"callers": [
+"TBoss4Type1::update_move_stnd_pos"
+],
+"fx": [
+1055
+]
+},
+"744": {
+"callers": [
+"TBoss4Type1::update_effect_positions"
+],
+"fx": [
+1056
+]
+},
+"745": {
+"callers": [
+"TBoss4Type1::update_spawn_uro",
+"TObjEneGyaranzo::run_hit_reaction"
+],
+"fx": [
+1057
+]
+},
+"746": {
+"callers": [
+"TBoss4Type1::update_spawn_uro",
+"TObjEneDubchik::update_dying",
+"TObjEneGyaranzo::update_death_breakup"
+],
+"fx": [
+1058
+]
+}
+},
+"v2_env": {
+"103": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TObjDoorKey::trigger_activate_sound"
+],
+"fx": [
+1107
+]
+},
+"111": {
+"callers": [
+"TOKey::play_activate_sound"
+],
+"fx": [
+1108
+]
+},
+"117": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1109
+]
+},
+"120": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TOKey::play_activate_sound"
+],
+"fx": [
+1110
+]
+},
+"130": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TObjDoorKey::trigger_activate_sound",
+"TObjPlayer::record_kill"
+],
+"fx": [
+1116
+]
+},
+"139": {
+"callers": [
+"TODoor::update_open",
+"TOKey::play_deactivate_sound",
+"play_container_break_sound"
+],
+"fx": [
+1111
+]
+},
+"170": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+1126
+]
+},
+"648": {
+"callers": [
+"TObjFogCollisionPoison::play_poison_sound"
+],
+"fx": [
+1127
+]
+},
+"649": {
+"callers": [
+"TObjFogCollisionPoison::play_poison_persistent_sound",
+"play_container_break_sound"
+],
+"fx": [
+1128
+]
+},
+"699": {
+"callers": [],
+"fx": [
+1120
+]
+},
+"700": {
+"callers": [
+"TOFence::update_trigger",
+"play_container_break_sound"
+],
+"fx": [
+1121
+]
+},
+"723": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound",
+"TObjDoaEx01::update_closed",
+"TObjDoaEx01::update_open"
+],
+"fx": [
+1117
+]
+},
+"725": {
+"callers": [
+"TOKey::play_deactivate_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+1125
+]
+},
+"726": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1118
+]
+},
+"727": {
+"callers": [],
+"fx": [
+1119
+]
+},
+"74": {
+"callers": [
+"TODoor::play_door_sound"
+],
+"fx": [
+1106
+]
+},
+"798": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOMineIcon04::play_trigger_sound",
+"TOTrapAncient01::play_sounds"
+],
+"fx": [
+1113
+]
+},
+"799": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_closing",
+"TODoor::update_open",
+"TODoor::update_opening",
+"TObjPlayer::play_heal_effect"
+],
+"fx": [
+1114
+]
+},
+"800": {
+"callers": [],
+"fx": [
+1112
+]
+},
+"801": {
+"callers": [
+"TOKey::play_activate_sound",
+"play_container_break_sound"
+],
+"fx": [
+1115
+]
+},
+"814": {
+"callers": [
+"TDuelEffectCtrl::update_duel_start_countdown",
+"TOMineIcon04::play_trigger_sound",
+"TOTrapAncient01::update_holding",
+"play_container_break_sound"
+],
+"fx": [
+1122
+]
+},
+"815": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TORockCaveBrakable::play_break_sound",
+"TOTrapAncient01::update_springing"
+],
+"fx": [
+1123
+]
+},
+"816": {
+"callers": [
+"TOTrapAncient01::play_sounds",
+"TOTrapAncient01::update_springing"
+],
+"fx": [
+1124
+]
+}
+},
+"w_enemy": {
+"102": {
+"callers": [
+"TObjEneRecon::state_bomb_attack"
+],
+"fx": [
+1139
+]
+},
+"110": {
+"callers": [
+"TObjEneReconBomb::run_task"
+],
+"fx": [
+1140
+]
+},
+"116": {
+"callers": [
+"TObjEneRecon::state_death"
+],
+"fx": [
+1141
+]
+},
+"124": {
+"callers": [
+"TObjEneRecon::state_death"
+],
+"fx": [
+1142
+]
+},
+"129": {
+"callers": [],
+"fx": [
+1143
+]
+},
+"13": {
+"callers": [
+"TObjEneDolmOlm::play_death_sound"
+],
+"fx": [
+1130
+]
+},
+"136": {
+"callers": [
+"TObjEneRecobox::update_child_spawn"
+],
+"fx": [
+1144
+]
+},
+"144": {
+"callers": [],
+"fx": [
+1145
+]
+},
+"146": {
+"callers": [],
+"fx": [
+1146
+]
+},
+"152": {
+"callers": [],
+"fx": [
+1147
+]
+},
+"159": {
+"callers": [],
+"fx": [
+1148
+]
+},
+"165": {
+"callers": [],
+"fx": [
+1149
+]
+},
+"171": {
+"callers": [],
+"fx": [
+1150
+]
+},
+"175": {
+"callers": [
+"TObjEneDellBiter::update_attack_state"
+],
+"fx": [
+1151
+]
+},
+"179": {
+"callers": [],
+"fx": [
+1152
+]
+},
+"192": {
+"callers": [],
+"fx": [
+1155
+]
+},
+"199": {
+"callers": [
+"TObjEneDelDepth::update_bomb_drop",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+1158
+]
+},
+"207": {
+"callers": [
+"TObjEneDelDepth::enter_dive",
+"TObjEneDelDepth::enter_emerge"
+],
+"fx": [
+1161
+]
+},
+"208": {
+"callers": [
+"TObjEneDelDepth::enter_damage",
+"TObjEneDelDepth::update_death_fade"
+],
+"fx": [
+1162
+]
+},
+"211": {
+"callers": [
+"TObjEneDelDepth::update_damage",
+"TObjEneDelDepth::update_dive",
+"TObjEneDelDepth::update_slide",
+"TObjEneDelDepth::update_surface"
+],
+"fx": [
+1163
+]
+},
+"216": {
+"callers": [
+"TObjEneMorfos::play_sound_in_band"
+],
+"fx": [
+1164
+]
+},
+"220": {
+"callers": [
+"TObjEneMorfos::state_beam",
+"TObjEneMorfos::state_rotating_projectile_burst"
+],
+"fx": [
+1165
+]
+},
+"223": {
+"callers": [
+"TObjEneMorfos::state_attack",
+"TObjEneRecon::state_damage"
+],
+"fx": [
+1166
+]
+},
+"226": {
+"callers": [
+"TObjEneMorfos::state_death"
+],
+"fx": [
+1167
+]
+},
+"228": {
+"callers": [],
+"fx": [
+1168
+]
+},
+"232": {
+"callers": [
+"TObjEneMorfos::state_beam"
+],
+"fx": [
+1169
+]
+},
+"24": {
+"callers": [
+"TObjEneDolmOlm::play_hurt_sound"
+],
+"fx": [
+1131
+]
+},
+"267": {
+"callers": [
+"TObjEneMe3SinowZoa::state_backstep"
+],
+"fx": [
+1170
+]
+},
+"269": {
+"callers": [
+"TObjEneMe3SinowZoa::state_appear",
+"TObjEneMe3SinowZoa::state_backstep",
+"TObjEneMe3SinowZoa::state_death",
+"TObjEneMe3SinowZoa::state_f_attack"
+],
+"fx": [
+1171
+]
+},
+"271": {
+"callers": [
+"TObjEneMe3SinowZoa::attack_and_unequip",
+"play_ground_landing_sound"
+],
+"fx": [
+1172
+]
+},
+"273": {
+"callers": [
+"TObjEneMe3SinowZoa::state_f_attack",
+"play_ground_contact_sound"
+],
+"fx": [
+1173
+]
+},
+"275": {
+"callers": [
+"TObjEneMe3SinowZoa::state_knockback",
+"play_ground_step_sound"
+],
+"fx": [
+1174
+]
+},
+"277": {
+"callers": [
+"TObjEneMe3SinowZoa::state_death"
+],
+"fx": [
+1175
+]
+},
+"279": {
+"callers": [
+"TObjEneMe3SinowZoa::state_stealth_on",
+"TObjEneMe3SinowZoa::state_warp"
+],
+"fx": [
+1176
+]
+},
+"3": {
+"callers": [
+"TObjEneDolmOlm::play_alert_sound"
+],
+"fx": [
+1129
+]
+},
+"35": {
+"callers": [
+"TObjEneDolmOlm::play_attack_sound"
+],
+"fx": [
+1132
+]
+},
+"379": {
+"callers": [
+"play_ground_step_sound"
+],
+"fx": [
+1182
+]
+},
+"44": {
+"callers": [
+"TObjEneDolmOlm::update_special_attack"
+],
+"fx": [
+1133
+]
+},
+"53": {
+"callers": [
+"TObjEneDolmOlm::update_retreat"
+],
+"fx": [
+1134
+]
+},
+"536": {
+"callers": [
+"play_ground_contact_sound"
+],
+"fx": [
+1181
+]
+},
+"600": {
+"callers": [],
+"fx": [
+1179
+]
+},
+"614": {
+"callers": [
+"TObjEneDellBiter::update_death_state",
+"TObjEneMorfos::state_death"
+],
+"fx": [
+1177
+]
+},
+"66": {
+"callers": [
+"TObjEneRecon::spawn_trap_b"
+],
+"fx": [
+1135
+]
+},
+"698": {
+"callers": [],
+"fx": [
+1178
+]
+},
+"76": {
+"callers": [
+"TObjEneRecon::spawn_trap_a"
+],
+"fx": [
+1136
+]
+},
+"811": {
+"callers": [
+"play_ground_landing_sound"
+],
+"fx": [
+1180
+]
+},
+"85": {
+"callers": [
+"TObjEneRecon::state_attack",
+"TObjEneRecon::state_bomb_attack"
+],
+"fx": [
+1137
+]
+},
+"95": {
+"callers": [
+"TObjEneRecon::state_attack",
+"TObjGrassWeb::update_hold"
+],
+"fx": [
+1138
+]
+}
+},
+"w_env": {
+"103": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+1200
+]
+},
+"111": {
+"callers": [],
+"fx": [
+1201
+]
+},
+"117": {
+"callers": [
+"TOKey::play_deactivate_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+1202
+]
+},
+"120": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+1203
+]
+},
+"130": {
+"callers": [
+"TObjFogCollisionPoison::play_poison_sound"
+],
+"fx": [
+1204
+]
+},
+"139": {
+"callers": [
+"TObjFogCollisionPoison::play_poison_persistent_sound",
+"play_container_break_sound"
+],
+"fx": [
+1205
+]
+},
+"170": {
+"callers": [],
+"fx": [
+1206
+]
+},
+"326": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOMineIcon04::play_trigger_sound",
+"TObjPlayer::record_kill"
+],
+"fx": [
+1193
+]
+},
+"327": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1194
+]
+},
+"345": {
+"callers": [
+"TOKey::play_activate_sound"
+],
+"fx": [
+1185
+]
+},
+"367": {
+"callers": [],
+"fx": [
+1196
+]
+},
+"368": {
+"callers": [
+"TODoor::update_open",
+"TOKey::play_deactivate_sound",
+"play_container_break_sound"
+],
+"fx": [
+1188
+]
+},
+"369": {
+"callers": [],
+"fx": [
+1189
+]
+},
+"370": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOMineIcon04::play_trigger_sound"
+],
+"fx": [
+1190
+]
+},
+"371": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_closing",
+"TODoor::update_open",
+"TODoor::update_opening",
+"TObjPlayer::play_heal_effect"
+],
+"fx": [
+1191
+]
+},
+"372": {
+"callers": [
+"TOKey::play_activate_sound",
+"play_container_break_sound"
+],
+"fx": [
+1192
+]
+},
+"423": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1195
+]
+},
+"427": {
+"callers": [
+"TODoor::play_door_sound",
+"TODoor::update_closed",
+"TOKey::play_activate_sound"
+],
+"fx": [
+1187
+]
+},
+"46": {
+"callers": [
+"TOKey::play_activate_sound",
+"TOKey::play_deactivate_sound"
+],
+"fx": [
+1186
+]
+},
+"495": {
+"callers": [],
+"fx": [
+1215
+]
+},
+"538": {
+"callers": [
+"TODoor::update_closed",
+"TODoor::update_open",
+"TOKey::play_activate_sound"
+],
+"fx": [
+1184
+]
+},
+"539": {
+"callers": [
+"TODoor::play_door_sound"
+],
+"fx": [
+1183
+]
+},
+"647": {
+"callers": [
+"TOSensor::play_off_loop_sound",
+"TObjFogCollisionPoison::play_poison_persistent_sound"
+],
+"fx": [
+1211
+]
+},
+"648": {
+"callers": [
+"TObjFogCollisionPoison::play_poison_sound"
+],
+"fx": [
+1218
+]
+},
+"649": {
+"callers": [
+"TObjFogCollisionPoison::play_poison_persistent_sound"
+],
+"fx": [
+1219
+]
+},
+"725": {
+"callers": [],
+"fx": [
+1214
+]
+},
+"74": {
+"callers": [
+"TOFence::update_trigger",
+"play_container_break_sound"
+],
+"fx": [
+1198
+]
+},
+"798": {
+"callers": [
+"TOMineIcon04::play_trigger_sound",
+"TOSensor::play_off_loop_sound"
+],
+"fx": [
+1208
+]
+},
+"799": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+1209
+]
+},
+"800": {
+"callers": [],
+"fx": [
+1207
+]
+},
+"801": {
+"callers": [
+"TObjFogCollisionPoison::play_poison_sound"
+],
+"fx": [
+1210
+]
+},
+"807": {
+"callers": [],
+"fx": [
+1216
+]
+},
+"808": {
+"callers": [],
+"fx": [
+1217
+]
+},
+"814": {
+"callers": [
+"TOSensor::play_on_loop_sound"
+],
+"fx": [
+1212
+]
+},
+"817": {
+"callers": [],
+"fx": [
+1213
+]
+},
+"93": {
+"callers": [
+"TDuelEffectCtrl::update_duel_start_countdown",
+"TOMineIcon04::play_trigger_sound",
+"play_container_break_sound"
+],
+"fx": [
+1199
+]
+}
+},
+"weapon": {
+"202": {
+"callers": [],
+"fx": [
+86
+]
+},
+"271": {
+"callers": [],
+"fx": [
+85
+]
+},
+"323": {
+"callers": [],
+"fx": [
+58
+]
+},
+"324": {
+"callers": [
+"TItemWeaponAgito::emit_marker_effects"
+],
+"fx": [
+99
+]
+},
+"332": {
+"callers": [],
+"fx": [
+76
+]
+},
+"336": {
+"callers": [],
+"fx": [
+71
+]
+},
+"337": {
+"callers": [
+"throw_gogo_ball"
+],
+"fx": [
+51
+]
+},
+"338": {
+"callers": [
+"TBoss3VoloptHiraisin::start_attack",
+"TBoss3VoloptMissile::explode_and_destroy",
+"TGoGoBallGoal::update_effects",
+"TODummyKeyCave01Sound::play_cave01_key_sound",
+"TOSwitchAttack::run_task",
+"TObjVoloptCage::update_breakup",
+"notify_hit_target",
+"rocket_punch_wall_impact",
+"spawn_flame_wall_impact"
+],
+"fx": [
+52
+]
+},
+"339": {
+"callers": [],
+"fx": [
+77
+]
+},
+"340": {
+"callers": [],
+"fx": [
+73
+]
+},
+"342": {
+"callers": [],
+"fx": [
+38
+]
+},
+"343": {
+"callers": [],
+"fx": [
+88
+]
+},
+"344": {
+"callers": [],
+"fx": [
+78
+]
+},
+"347": {
+"callers": [],
+"fx": [
+45
+]
+},
+"348": {
+"callers": [],
+"fx": [
+82
+]
+},
+"351": {
+"callers": [],
+"fx": [
+56
+]
+},
+"352": {
+"callers": [],
+"fx": [
+57
+]
+},
+"353": {
+"callers": [
+"TGoGoBallGoal::update_effects"
+],
+"fx": [
+80
+]
+},
+"354": {
+"callers": [
+"TObjPlayer::start_attack_preparation"
+],
+"fx": [
+62
+]
+},
+"355": {
+"callers": [
+"TObjPlayer::start_attack_preparation"
+],
+"fx": [
+63
+]
+},
+"373": {
+"callers": [
+"TObjAction::receive_physical_attack"
+],
+"fx": [
+65
+]
+},
+"428": {
+"callers": [
+"TItemWeaponDarkFlow::emit_marker_effects"
+],
+"fx": [
+100
+]
+},
+"429": {
+"callers": [],
+"fx": [
+53
+]
+},
+"445": {
+"callers": [
+"TItemEffShield::run_task"
+],
+"fx": [
+64
+]
+},
+"446": {
+"callers": [],
+"fx": [
+68
+]
+},
+"447": {
+"callers": [],
+"fx": [
+41
+]
+},
+"448": {
+"callers": [],
+"fx": [
+96
+]
+},
+"449": {
+"callers": [],
+"fx": [
+95
+]
+},
+"450": {
+"callers": [],
+"fx": [
+67
+]
+},
+"451": {
+"callers": [
+"handle_6x46_attack_finished"
+],
+"fx": [
+46
+]
+},
+"452": {
+"callers": [],
+"fx": [
+66
+]
+},
+"453": {
+"callers": [
+"TEffGuard::create"
+],
+"fx": [
+34,
+49
+]
+},
+"454": {
+"callers": [],
+"fx": [
+61
+]
+},
+"455": {
+"callers": [],
+"fx": [
+40
+]
+},
+"456": {
+"callers": [
+"TObjCMMainMenu::try_pay_fee"
+],
+"fx": [
+59
+]
+},
+"457": {
+"callers": [],
+"fx": [
+60
+]
+},
+"462": {
+"callers": [],
+"fx": [
+54
+]
+},
+"468": {
+"callers": [],
+"fx": [
+74
+]
+},
+"469": {
+"callers": [],
+"fx": [
+42
+]
+},
+"473": {
+"callers": [],
+"fx": [
+47
+]
+},
+"474": {
+"callers": [],
+"fx": [
+48
+]
+},
+"480": {
+"callers": [],
+"fx": [
+79
+]
+},
+"481": {
+"callers": [],
+"fx": [
+75
+]
+},
+"482": {
+"callers": [],
+"fx": [
+37
+]
+},
+"493": {
+"callers": [],
+"fx": [
+89
+]
+},
+"503": {
+"callers": [],
+"fx": [
+43
+]
+},
+"508": {
+"callers": [],
+"fx": [
+35
+]
+},
+"509": {
+"callers": [],
+"fx": [
+94
+]
+},
+"510": {
+"callers": [],
+"fx": [
+93
+]
+},
+"512": {
+"callers": [],
+"fx": [
+44
+]
+},
+"513": {
+"callers": [
+"TItemWeaponWindmill::activate_effect"
+],
+"fx": [
+39
+]
+},
+"521": {
+"callers": [],
+"fx": [
+98
+]
+},
+"523": {
+"callers": [],
+"fx": [
+36
+]
+},
+"530": {
+"callers": [],
+"fx": [
+69
+]
+},
+"531": {
+"callers": [
+"TItemEffPGModel::run_task"
+],
+"fx": [
+101
+]
+},
+"532": {
+"callers": [],
+"fx": [
+81
+]
+},
+"534": {
+"callers": [
+"TItemWeaponMadamsParasol::update_idle",
+"TItemWeaponMadamsUmbrella::update_idle"
+],
+"fx": [
+70
+]
+},
+"546": {
+"callers": [],
+"fx": [
+72
+]
+},
+"562": {
+"callers": [],
+"fx": [
+90
+]
+},
+"599": {
+"callers": [],
+"fx": [
+102
+]
+},
+"660": {
+"callers": [],
+"fx": [
+87
+]
+},
+"701": {
+"callers": [],
+"fx": [
+83
+]
+},
+"702": {
+"callers": [],
+"fx": [
+84
+]
+},
+"803": {
+"callers": [],
+"fx": [
+92
+]
+},
+"821": {
+"callers": [],
+"fx": [
+91
+]
+},
+"822": {
+"callers": [],
+"fx": [
+97
+]
+}
+}
+},
+"note": "Episode I&II: fx from the bank tables; callers are pso-decomp functions that request the effect (tools/build_modkit_sound_names_ep12.py)"
+}

@@ -1149,7 +1149,8 @@ class Project:
         sdir, samp = self.sound_bytes(asset_id)
         stock = self.sound_bytes(asset_id, stock=True)
         rows, originals = musyx.samples(sdir), musyx.samples(stock[0])
-        hints = musyx.names(musyx.kind(self.report["assets"][asset_id])[1])
+        from . import game_profiles
+        hints = musyx.names(musyx.kind(self.report["assets"][asset_id])[1], ep12=game_profiles.is_ep12(self.report))
         for row, original in zip(rows, originals):
             hint = hints.get(str(row["id"]), {})
             row["fx"], row["callers"] = hint.get("fx", []), hint.get("callers", [])

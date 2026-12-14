@@ -6413,8 +6413,9 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         sel = self.tree.selection()
         if sel and sel[0].startswith("anc") and getattr(self, "announcer_lines", None):
             line = self.announcer_lines[int(sel[0][3:])]["index"]
+        search = getattr(self, "sound_search", "") if self.category() == "Audio" else ""   # an Episode I&II hint search
         self.project_action(lambda: SoundEditor(self.root, self.project, asset_id, lambda: (self.project_changed(), self.refresh()),
-                                                select=line), refresh=False)
+                                                select=line, search=search), refresh=False)
 
     def show_loop(self):
         asset = self.report["assets"][self.selected] if self.selected is not None else None

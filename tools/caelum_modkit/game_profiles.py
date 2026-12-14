@@ -37,7 +37,7 @@ EP12_ONLY_MENU = frozenset()
 # phase 4).
 EP3_ONLY_ACTIONS = frozenset({
     "Preview Spawn Area", "View Chapter…",
-    "Choose Track…", "Restore Track Choice", "Add Track…", "Fill Slot…", "Edit Sound Effects…",
+    "Choose Track…", "Restore Track Choice", "Add Track…", "Fill Slot…",
     "Edit Card Stats…", "Edit Card Text…", "Edit This Card's Text…", "Import Card Art PNG…", "Restore Card Art",
     "Export Card Art PNG…", "Edit UI Text…", "Edit Dice/Status Text…", "Edit Shop Text…", "Edit AI…",
     "Edit Particles…", "Edit Map…", "Export Pictures…", "Import Pictures…", "Edit Download Quest…", "Export Download Quest…", "Edit Episode Text…"})

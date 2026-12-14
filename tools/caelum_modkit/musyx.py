@@ -5,19 +5,38 @@ import struct
 import tempfile
 
 from . import adx
-from .formats import FormatError
+from .formats import EP12_SOUND_BANKS, FormatError
 
 ENTRY = 32
 ALIGN = 32
-_names = None
+_names = {}
+EP12_BANKS = EP12_SOUND_BANKS
+# What each Episode I&II bank holds: the fixed groups, or the floors whose sound route loads it (pso-decomp
+# SoundPlayback.cpp floor_sound_bank_table and the route arrays of SoundControlState.cpp).
+EP12_BANK_LABELS = {
+    "player": "player characters", "weapon": "weapons", "technic": "techniques", "system": "menus and system",
+    "city": "Pioneer 2 and the Lab", "f_enemy": "Forest enemies", "f_env": "Forest surroundings",
+    "c_enemy": "Cave enemies", "c_env": "Cave surroundings", "m_enemy": "Mine enemies", "m_env": "Mine surroundings",
+    "a_enemy": "Ruins enemies", "a_env": "Ruins surroundings", "b1_enemy": "Dragon", "b2_enemy": "De Rol Le",
+    "b3_enemy": "Vol Opt", "b4_enemy": "Dark Falz", "d1_enemy": "Spaceship (battle) enemies",
+    "d1_env": "Spaceship (battle) surroundings", "d2_enemy": "Palace (battle) enemies",
+    "d2_env": "Palace (battle) surroundings", "j_enemy": "Central Control Area, Jungle, Mountain and Seaside enemies",
+    "j_env": "Central Control Area, Jungle, Mountain and Seaside surroundings", "b7_enemy": "Gal Gryphon",
+    "v1_enemy": "VR Temple enemies", "v1_env": "VR Temple surroundings", "v2_enemy": "VR Spaceship enemies",
+    "v2_env": "VR Spaceship surroundings", "w_enemy": "Seabed enemies", "w_env": "Seabed surroundings",
+    "b81_enemy": "Olga Flow", "b82_enemy": "Olga Flow (second form)", "b5_enemy": "Barba Ray",
+    "nb_enemy": "Seaside at night enemies", "nb_env": "Seaside at night surroundings", "t_enemy": "Control Tower enemies",
+    "t_env": "Control Tower surroundings", "b6_enemy": "Gol Dragon"}
 
 
-def names(group):
-    """{sample id: {"fx": [...], "callers": [...]}} from sound_names.json (tools/build_modkit_sound_names.py)."""
-    global _names
-    if _names is None:
-        _names = json.loads((Path(__file__).parent/"sound_names.json").read_text(encoding="utf-8"))["groups"]
-    return _names.get(group, {})
+def names(group, ep12=False):
+    """{sample id: {"fx": [...], "callers": [...]}}: Episode III from sound_names.json (tools/build_modkit_sound_names.py,
+    DOL call sites), Episode I&II from sound_names_ep12.json (tools/build_modkit_sound_names_ep12.py, pso-decomp)."""
+    file = "sound_names_ep12.json" if ep12 else "sound_names.json"
+    if file not in _names:
+        path = Path(__file__).parent/file
+        _names[file] = json.loads(path.read_text(encoding="utf-8"))["groups"] if path.is_file() else {}
+    return _names[file].get(group, {})
 
 
 def kind(asset):

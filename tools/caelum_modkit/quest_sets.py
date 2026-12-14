@@ -823,7 +823,15 @@ def placement_kind(asset):
 
 
 def refresh_catalog(report):
-    """Recognize placement files in saved indexes without requiring another disc scan."""
+    """Recognize placement files in saved indexes without requiring another disc scan; name the Episode I&II
+    sound.bin banks in catalogs saved before formats.children named them (projects keep the catalog of their scan)."""
+    from .formats import EP12_SOUND_FILES, classify
+    sound = [a for a in report['assets'] if a['depth'] == 1 and a.get('parent') is not None
+             and a['locator'][0].get('path', '').lower() == 'sound.bin' and a['locator'][1].get('op') == 'slice']
+    if len(sound) == len(EP12_SOUND_FILES) and all(a['name'] == f'member_{a["locator"][1]["ordinal"]:04d}.bin' for a in sound):
+        for asset in sound:
+            name = EP12_SOUND_FILES[asset['locator'][1]['ordinal']]
+            asset.update(name=name, **classify(name, b'', asset['size'], 'sound.bin'))
     for asset in report['assets']:
         kind = placement_kind(asset)
         if kind:

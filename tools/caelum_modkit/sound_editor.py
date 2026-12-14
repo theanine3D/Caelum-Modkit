@@ -11,7 +11,8 @@ from . import adx, audio_backend, musyx, uistate
 
 
 class SoundEditor:
-    def __init__(self, root, project, asset_id, changed, select=None):
+    def __init__(self, root, project, asset_id, changed, select=None, search=""):
+        initial_search = search or ""   # the Audio tab's hint search (Episode I&II); `search` is the frame below
         self.project, self.asset_id, self.changed = project, asset_id, changed
         self.playing = None
         self.window = window = tk.Toplevel(root)
@@ -30,7 +31,7 @@ class SoundEditor:
         search = ttk.Frame(window)
         search.grid(row=0, column=0, columnspan=2, sticky="ew", padx=8, pady=(8, 0))
         ttk.Label(search, text="Search").pack(side="left")
-        self.search = tk.StringVar()
+        self.search = tk.StringVar(value=initial_search)
         self.search.trace_add("write", lambda *_: self.refresh())
         ttk.Entry(search, textvariable=self.search, width=40).pack(side="left", padx=6)
         self.tree.configure(yscrollcommand=scroll.set)

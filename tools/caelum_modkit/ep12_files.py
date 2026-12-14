@@ -150,6 +150,23 @@ def plan(project, *, native_textures=False, progress=None):
         result = gsl_rebuild(raw, changes)
         gsl_verify(raw, result, changes)
         files[archive["locator"][0]["path"]] = (gsl_id, result)
+    # An edited sound.bin needs PsoV3.dol's bank size and CRC tables to match it, or the game skips the banks (ep12_sound).
+    sound = next(((path, entry) for path, entry in files.items() if PurePosixPath(path).name.lower() == "sound.bin"), None)
+    if sound is not None and _sha(sound[1][1]) != assets[sound[1][0]]["sha256"]:
+        from . import ep12_sound
+        stock_sound = resolve(report, sound[1][0])
+        dol_asset = next((a for a in assets if a["depth"] == 0 and a["name"].lower() == "psov3.dol"), None)
+        if dol_asset is None:
+            raise FormatError("The disc has no PsoV3.dol, so an edited sound.bin cannot be matched to the executable")
+        dol_path = dol_asset["locator"][0]["path"]
+        dol = files[dol_path][1] if dol_path in files else bytes(resolve(report, dol_asset["id"]))
+        files[dol_path] = (dol_asset["id"], ep12_sound.patch(dol, stock_sound, sound[1][1]))
+        notes.append("PsoV3.dol carries the edited sound banks' sizes and CRCs (the game loads a bank only when both "
+                     "match)")
+        bigger = ep12_sound.grown(stock_sound, sound[1][1])
+        if bigger:
+            notes.append("Sound bank files larger than stock: " + ", ".join(bigger) + "; the game reads each into "
+                         "memory, so much larger banks may not fit (not checked in the game)")
     for path, (asset_id, data) in sorted(files.items()):
         asset = assets[asset_id]
         if len(data) > 256 << 20:
