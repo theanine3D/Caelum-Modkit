@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from .scroll_frame import add_scrollbars
+from . import console_log
 
 import concurrent.futures
 import hashlib
@@ -317,6 +318,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         # from any Modkit window (bind_all), Caps Lock or not.
         file_menu.add_separator()
         file_menu.add_command(label="About the Modkit…", command=self.about_window)
+        file_menu.add_command(label="Console Log…", command=self.console_window)
         file_menu.add_command(label="Quit", command=lambda: self.close(), accelerator="Ctrl+Q")
         for sequence in ("<Control-q>", "<Control-Q>"):
             root.bind_all(sequence, lambda event: (self.close(), "break")[1])
@@ -1346,6 +1348,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             return False
 
     def start_scan(self, path, *, force=False):
+        console_log.info("Disc scan: %s%s", path, " (rescan)" if force else "")
         if not self.same_source(path) and not self.leave_project():
             return
         if self.scanning:
@@ -1368,6 +1371,9 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         try:
             while True:
                 kind, generation, value = self.events.get_nowait()
+                if console_log.verbose():
+                    console_log.debug("Event %s (generation %s): %s", kind, generation,
+                                      console_log._short(value if not isinstance(value, dict) else sorted(value)[:12], 200))
                 if kind == "status":
                     self.status.set(value)
                     continue
@@ -1587,6 +1593,9 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             self.root.after_cancel(self.poll_after);self.poll_after = None
 
     def accept_report(self, report):
+        ident = report.get("identity") or {}
+        console_log.info("Disc loaded: %s · %s rev %s · %s · %s files", report.get("source"), ident.get("disc_id"),
+                         ident.get("revision"), ident.get("region"), report.get("files_count"))
         if report.get("schema") != 1 or not report.get("complete") or not isinstance(report.get("assets"), list):
             raise ValueError("Unsupported or incomplete audit report")
         from .props import reclassify_player_props
@@ -3294,6 +3303,16 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         self.refresh()
         if self.tree.exists(f"fld{index}"):
             self.tree.selection_set(f"fld{index}");self.tree.see(f"fld{index}");self.selection()
+
+    def console_window(self):
+        """File > Console Log… (console_log.ConsoleWindow): the Modkit's log; verbose while the window is open."""
+        existing = getattr(self, "console", None)
+        if existing is not None and existing.window.winfo_exists():
+            existing.window.lift()
+            return existing
+        from .console_log import ConsoleWindow
+        self.console = ConsoleWindow(self.root)
+        return self.console
 
     def about_window(self):
         """File > About the Modkit (about_window): logo, description, version, creator, View on GitHub."""
@@ -5474,6 +5493,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                 self.preview_character()   # the preview follows the project's edits (import, Undo, Redo)
             return result
         except Exception as error:
+            console_log.error("Project operation failed: %s", error, exc_info=True)
             self.project_changed()
             messagebox.showerror("Project operation failed", str(error))
 
@@ -5590,6 +5610,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             self.open_project_folder(Path(path).parent)
 
     def open_project_folder(self, folder):
+        console_log.info("Open project: %s", folder)
         """Open a project. Its catalog is brought up to date from the current scan of the same disc, or from the
         disc's saved index (a quick cached load, or one rescan after a Modkit update); a scan already running
         is adopted when it finishes."""
@@ -5708,7 +5729,10 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         if not self.project:
             return
         # An existing ZIP may be chosen (the dialog asks before replacing it): an older build of the pack is replaced
+        console_log.info("Build Modpack: project %s (unsaved changes: %s)", self.project.root, self.project.dirty)
         path = filedialog.asksaveasfilename(title="Build the modpack ZIP", defaultextension=".zip", filetypes=[("Modpack", "*.zip")])
+        if not path:
+            console_log.info("Build Modpack: no ZIP chosen; nothing built")
         if path:
             if self.scanning:
                 messagebox.showerror("Build Modpack", "Wait until indexing finishes.");return
@@ -5717,9 +5741,11 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             # straight into the game with this modpack (testing.launch).
             from .build_window import BuildWindow
             def done(ok, summary):
+                console_log.info("Build Modpack finished (%s): %s", {True: "built", None: "cancelled"}.get(ok, "failed"), summary)
                 if ok:
                     self.status.set(summary)
                 self.project_changed()
+            console_log.info("Build Modpack: opening the build window for %s", path)
             BuildWindow(self.root, self.project, path, done)
 
     def has_2d_preview(self, asset):
@@ -6538,11 +6564,13 @@ class Modkit(PropsTab, CardsTab, AudioTab):
 
 
 def launch(disc=None, report=None, project=None):
+    console_log.install()   # File > Console Log…: warnings, errors and tracebacks are kept from the start
     from . import i18n
     i18n.install()   # text reaching Tk is shown in the interface language (Language menu)
     i18n.set_language(i18n.startup_language())
     root = tk.Tk()
     app = Modkit(root, disc, report)
+    app.status.trace_add("write", lambda *_: console_log.info("Status: %s", app.status.get()))
     app.remember_disc = True
     from . import game_dir
     app.status.set(game_dir.describe())

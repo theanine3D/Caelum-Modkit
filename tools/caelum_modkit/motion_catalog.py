@@ -27,6 +27,11 @@ MAGIC = b'RelChunkVer0.20\0'
 MAX_CHUNKS = 600            # PlyMotionData_CopyDir refuses >= 600
 SLOT_BYTES = 0x4000         # LoadOneMotion's decode capacity
 SETS = (('lobby', 0x80469630, 56, 2), ('field', 0x80466270, 16, 6), ('battle', 0x80485E28, 6, 2))
+# The same three tables in the USA and Japan builds (disc-id region letter): found by following the pointers back from
+# PAL's motion lists (temp/region_parity_1214/locate_motion.py); every list holds the same chunk numbers as PAL.
+REGION_TABLES = {'P': {'lobby': 0x80469630, 'field': 0x80466270, 'battle': 0x80485E28},
+                 'E': {'lobby': 0x80467278, 'field': 0x80463EB8, 'battle': 0x80483A50},
+                 'J': {'lobby': 0x804666C0, 'field': 0x80463300, 'battle': 0x80482D18}}
 VARIANTS = 19               # CheckAtLeast19: weapon motion kinds
 CLASS_GROUP = {0: 0, 2: 0, 3: 0, 4: 0, 7: 0, 1: 1, 5: 1, 8: 1, 6: 2, 10: 3, 9: 4, 11: 5}
 TYPES = {1: 'position', 2: 'euler', 4: 'scale', 0x2000: 'quaternion'}
@@ -93,9 +98,10 @@ def sets_for(report):
             return None
         by_name = {name: (count, rows) for name, _, count, rows in SETS}
         return tuple((name, int(found[name], 16), *by_name[name]) for name in ('lobby', 'field'))
-    if report['identity'].get('region') != 'pal':
+    found = REGION_TABLES.get(str(report['identity'].get('disc_id', ''))[3:4])
+    if found is None:
         return None
-    return SETS
+    return tuple((name, found[name], count, rows) for name, _, count, rows in SETS)
 
 
 def tables(dol_memory, sets=SETS):
@@ -119,7 +125,7 @@ def build(report):
     from .character_catalog import GameDol, find_root
     sets = sets_for(report)
     if sets is None:
-        raise FormatError('Player motion tables are read at PAL addresses; this disc is another region')
+        raise FormatError('No player motion tables are known for this disc\'s build')
     library = next((a for a in report['assets'] if is_library(a)), None)
     if library is None:raise FormatError(f'{LIBRARY} is not on this disc')
     data = resolve(report, library['id'])

@@ -12,7 +12,7 @@ stereo; Caelum mixes it with the sound effects). It finds the figure from SE_Pla
 calls that pass the figure's position are changed - the ones listed here.
 """
 from functools import lru_cache
-import io, re, struct, wave
+import io, json, re, struct, wave
 from pathlib import Path
 
 from .formats import FormatError
@@ -21,6 +21,22 @@ SOUND_FILE = 'caelum_card_sound.txt'
 SE_PLAY = 0x80130608
 WAV_LIMIT = 8 * 1024 * 1024      # runtime/figure_skin.h FIGURE_SOUND_WAV_LIMIT
 ROOT = Path(__file__).resolve().parents[2]
+
+
+@lru_cache(None)
+def region_table(code):
+    """The USA ('E') / Japan ('J') addresses of the code and data read here (region_tables.json, written by
+    tools/make_modkit_region_tables.py from the port's PAL/NTSC/JPN maps), else None (PAL reads its own addresses)."""
+    if code == 'P':
+        return None
+    table = json.loads(Path(__file__).with_name('region_tables.json').read_text(encoding='utf-8'))['regions'].get(code)
+    if table is None:
+        raise FormatError(f'No addresses known for disc region {code}')
+    return table['card_sounds']
+
+
+def _region(report):
+    return region_table(str(report['identity'].get('disc_id', ''))[3:4])
 
 
 @lru_cache(None)
@@ -83,17 +99,24 @@ _CACHE = {}
 
 def _class_sounds(cls, report):
     dol = _dol(report);sections = _text(dol)
-    symbols = _symbols();prefix = f'PSO3_{cls}_'
+    prefix = f'PSO3_{cls}_';region = _region(report)
+    if region is None:   # PAL: the symbol file's addresses, each function up to the next symbol
+        symbols = _symbols()
+        spans = [(start, symbols[k + 1][0] if k + 1 < len(symbols) else start + 0x1000, name)
+                 for k, (start, name) in enumerate(symbols) if name.startswith(prefix)]
+        se_play = SE_PLAY
+    else:   # USA / Japan: the same functions at their own addresses
+        spans = sorted((int(start, 16), int(end, 16), name) for name, (start, end) in region['functions'].items()
+                       if name.startswith(prefix))
+        se_play = int(region['se_play'], 16)
     rows, seen = [], set()
-    for k, (start, name) in enumerate(symbols):
-        if not name.startswith(prefix): continue
-        end = symbols[k + 1][0] if k + 1 < len(symbols) else start + 0x1000
+    for start, end, name in spans:
         for at in range(start, min(end, start + 0x4000), 4):
             w = _word(dol, sections, at)
             if w is None or w >> 26 != 18 or w & 3 != 1: continue
             disp = w & 0x03FFFFFC
             if disp & 0x02000000: disp -= 0x04000000
-            if (at + disp) & 0xFFFFFFFF != SE_PLAY: continue
+            if (at + disp) & 0xFFFFFFFF != se_play: continue
             value = _r3_before(dol, sections, at)
             if value is None or (name, value) in seen: continue
             seen.add((name, value))
@@ -192,17 +215,19 @@ def effect_ranges(report):
     (category 3, the creature sounds: every battle stage but one shares it)."""
     key = (id(report), 'ranges')
     if key not in _CACHE:
-        dol = _dol(report);sections = _all_sections(dol)
+        dol = _dol(report);sections = _all_sections(dol);region = _region(report)
+        tables = RANGE_TABLES if region is None else \
+            {('fixed' if k == 'fixed' else int(k)): int(v, 16) for k, v in region['range_tables'].items()}
         def pair(pointer):
             if not pointer:return None
             first, last = _word(dol, sections, pointer), _word(dol, sections, pointer + 4)
             return (first, last) if first is not None and last is not None else None
         out = {}
         for category in (0, 1, 2, 5):
-            found = pair(_word(dol, sections, RANGE_TABLES['fixed'] + 4 * category))
+            found = pair(_word(dol, sections, tables['fixed'] + 4 * category))
             if found:out[category] = found
         for category in (3, 4, 6):
-            seen = [pair(_word(dol, sections, RANGE_TABLES[category] + 4 * stage)) for stage in range(STAGES)]
+            seen = [pair(_word(dol, sections, tables[category] + 4 * stage)) for stage in range(STAGES)]
             seen = [s for s in seen if s]
             if seen:out[category] = max(set(seen), key=seen.count)
         _CACHE[key] = out

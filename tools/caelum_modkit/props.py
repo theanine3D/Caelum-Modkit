@@ -94,8 +94,24 @@ PATH_OBJECTS = {
 }
 
 
-def _path_rows(dol, spec):
-    """[(motion index, record address)] of a path object (PATH_OBJECTS), the table rows read from the game DOL."""
+def _path_spec(report, file_name):
+    """PATH_OBJECTS[file_name] at this disc's addresses: PAL's own, USA / Japan from region_tables.json."""
+    spec = PATH_OBJECTS.get(file_name.lower())
+
+    code = str(report['identity'].get('disc_id', ''))[3:4]
+    if spec is None or code == 'P':
+        return spec
+    table = json.loads(Path(__file__).with_name('region_tables.json').read_text(encoding='utf-8'))['regions'].get(code)
+    if table is None:
+        raise FormatError(f'No prop path addresses known for disc region {code}')
+    found = table['props']['path_objects'][file_name.lower()]
+    if 'paths' in found:
+        return {**spec, 'paths': tuple((index, int(address, 16)) for index, address in found['paths'])}
+    return {**spec, 'table': (int(found['table'][0], 16), found['table'][1])}
+
+
+def _path_rows(report, dol, spec):
+    """[(motion index, record address)] of a path object (_path_spec), the table rows read from the game DOL."""
     if 'paths' in spec:return list(spec['paths'])
     base, count = spec['table']
     from .character_catalog import GameDol
@@ -232,7 +248,7 @@ def catalog(report, project=None):
         if group not in groups:groups.append(group)
         members = _members(report, asset['id'])
         motions = sorted((m for m in members if m['kind'] == 'Ninja motion'), key=lambda m: m['locator'][-1].get('ordinal', 0))
-        path_spec = PATH_OBJECTS.get(file_name.lower())
+        path_spec = _path_spec(report, file_name)
         models = [m for m in members if m['kind'] == 'Ninja model'] if asset['kind'] == 'BML archive' else \
             ([asset] if asset['kind'] == 'Ninja model' else [])
         for index, m in enumerate(models):
@@ -248,7 +264,7 @@ def catalog(report, project=None):
             if path_spec is not None:   # a path object: its node motion and its path motions by index (PATH_OBJECTS)
                 index_motion = path_spec['node_motion']
                 motion = motions[index_motion]['id'] if index_motion is not None and index_motion < len(motions) else None
-                for k, record in _path_rows(dol, path_spec):
+                for k, record in _path_rows(report, dol, path_spec):
                     if k < len(motions):
                         paths.append({'motion': motions[k]['id'], 'index': k, 'record': record})
             row = {'model': m['id'], 'file': asset['id'], 'group': group, 'classes': list(classes), 'bank': bank,

@@ -10,6 +10,22 @@ from types import SimpleNamespace
 import tkinter as tk
 
 
+def gpu_readback():
+    """True where the native view's frames are read back and drawn on the Tk canvas instead of shown in their own
+    X child window: WSLg (Xwayland under Windows), where a GL child window's frames never reach the screen although
+    it draws and receives input (temp/wsl_preview_1214/gpu_log.txt). CAELUM_MODKIT_GPU_READBACK=1 / 0 forces it."""
+    forced = os.environ.get("CAELUM_MODKIT_GPU_READBACK")
+    if forced in ("0", "1"):
+        return forced == "1"
+    if not sys.platform.startswith("linux") or not os.environ.get("WAYLAND_DISPLAY"):
+        return False
+    try:
+        with open("/proc/sys/kernel/osrelease", encoding="utf-8") as release:
+            return "microsoft" in release.read().lower()
+    except OSError:
+        return False
+
+
 class OrbitView(tk.Canvas):
     """GPU geometry stays uploaded during orbit, pan and zoom. The software fallback
     draws textured faces back to front and uses flat polygons while dragging."""
@@ -402,6 +418,10 @@ class OrbitView(tk.Canvas):
                     window = self.winfo_id()
                     self.winfo_pointerxy()
                     self.gpu = GpuView(window)
+                    # read-back mode: the child window stays unmapped, so the canvas gets the mouse (Tk bindings)
+                    self.gpu_readback = gpu_readback()
+                    if self.gpu_readback:
+                        self.gpu.show(False)
                     self.gpu_poll = self.after(8,self.poll_gpu)
                 if mesh.get('_preview_cache_key') is not None and self.gpu_mesh is mesh:
                     self.vertices = self.gpu_vertices
@@ -660,7 +680,12 @@ class OrbitView(tk.Canvas):
             try:
                 if w > 1 and h > 52:
                     self.gpu.draw(w,h-52,self.yaw,self.pitch,self.zoom,self.pan_x,self.pan_y,self.target,self.clip,self.fov,self.distance)
-                    self.gpu.show(True)
+                    if getattr(self, "gpu_readback", False):
+                        from PIL import ImageTk
+                        self.photo = ImageTk.PhotoImage(self.gpu.image())
+                        self.create_image(0, 26, image=self.photo, anchor="nw")
+                    else:
+                        self.gpu.show(True)
                 backend = 'GPU' if self.gpu.accelerated else 'Native OpenGL (software)'
                 if not self.hide_title:
                     self.create_text(15,13,text=self.title_text() if self.fly_mode else self.TITLE+' · '+backend,anchor='w',fill='#9fc0dc')

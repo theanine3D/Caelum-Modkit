@@ -4805,7 +4805,16 @@
     "sound banks outside sound.bin": "sound.bin 以外のサウンドバンク",
     "PsoV3.dol carries the edited sound banks' sizes and CRCs (the game loads a bank only when both match)": "PsoV3.dol に編集したサウンドバンクのサイズと CRC を書き込みました（ゲームは両方が一致するバンクだけを読み込みます）",
     "sound.bin's sound banks: select a .samp or .sdir and use Edit Sound Effects…. On an Episode I&II disc each bank is labelled by the floors or use it serves, and the search also finds the game functions that play its sounds (hints from pso-decomp).": "sound.binのサウンドバンク: .sampまたは.sdirを選択して、効果音を編集…を使用します。Episode I&II のディスクでは、各バンクに使われるフロアや用途が表示され、検索ではその音を鳴らすゲームの関数も見つかります（pso-decomp によるヒント）。",
-    "Audio (Episode I&II disc): Music lists every background stream, Area music the tracks of the area music banks (slbgm_<area>.afs, by track number); Sound effects the 38 banks of sound.bin by floor or use (search a game function name to find the bank that plays it); Jingles and Movies and unused hold the other audio files. Export WAV… and Import WAV… work on each stream; Edit Sound Effects… plays, exports and replaces the samples of a bank. Which scene plays which track is not known yet for Episode I&II (it is a table in the game's executable).": "オーディオ（Episode I&II のディスク）：「音楽」にはすべての BGM ストリームが、「エリア音楽」にはエリア音楽バンク（slbgm_<area>.afs、曲番号順）の曲が、「効果音」には sound.bin の 38 バンクがフロアや用途ごとに表示されます（ゲームの関数名で検索すると、その音を鳴らすバンクが見つかります）。「ジングル」「ムービーと未使用」にはその他のオーディオファイルがあります。各ストリームで WAV の書き出しと読み込みが使えます。「効果音を編集…」でバンクのサンプルを再生・書き出し・置き換えできます。どのシーンがどの曲を流すかは、Episode I&II ではまだわかっていません（ゲームの実行ファイル内のテーブルです）。"
+    "Audio (Episode I&II disc): Music lists every background stream, Area music the tracks of the area music banks (slbgm_<area>.afs, by track number); Sound effects the 38 banks of sound.bin by floor or use (search a game function name to find the bank that plays it); Jingles and Movies and unused hold the other audio files. Export WAV… and Import WAV… work on each stream; Edit Sound Effects… plays, exports and replaces the samples of a bank. Which scene plays which track is not known yet for Episode I&II (it is a table in the game's executable).": "オーディオ（Episode I&II のディスク）：「音楽」にはすべての BGM ストリームが、「エリア音楽」にはエリア音楽バンク（slbgm_<area>.afs、曲番号順）の曲が、「効果音」には sound.bin の 38 バンクがフロアや用途ごとに表示されます（ゲームの関数名で検索すると、その音を鳴らすバンクが見つかります）。「ジングル」「ムービーと未使用」にはその他のオーディオファイルがあります。各ストリームで WAV の書き出しと読み込みが使えます。「効果音を編集…」でバンクのサンプルを再生・書き出し・置き換えできます。どのシーンがどの曲を流すかは、Episode I&II ではまだわかっていません（ゲームの実行ファイル内のテーブルです）。",
+    "Clear": "クリア",
+    "Copy All": "すべてコピー",
+    "Save Log…": "ログを保存…",
+    "Console Log…": "コンソールログ…",
+    "Console Log": "コンソールログ",
+    "Verbose (every operation)": "詳細（すべての操作）",
+    "Save the console log": "コンソールログを保存",
+    "Save Log": "ログを保存",
+    "Everything the Modkit does is logged here while this window is open (also in the background). Warnings and errors are kept from the start.": "このウィンドウが開いている間（バックグラウンドでも）、Modkit のすべての操作がここに記録されます。警告とエラーは起動時から記録されています。"
   },
   "templates": {
     "\"{0}\" is missing placement settings ({1}). Copy an arrow with all its Custom Properties in Blender, then export again.": "「{0}」に配置設定（{1}）がありません。Blenderですべてのカスタムプロパティを含む矢印をコピーし、もう一度エクスポートしてください。",

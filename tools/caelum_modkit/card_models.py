@@ -23,12 +23,24 @@ from pathlib import Path
 
 from .formats import FormatError
 
-FIGURE_TABLE = 0x80473130
+FIGURE_TABLE = 0x80473130   # PAL; every region's addresses in ADDRESSES
 # Texture banks a figure class loads by name rather than through its model's BML (TCFigureRBoss_ClassInit 802E6618:
 # LoadPvmFileTls("r_boss_unite.gvm") for the R boss's body).
 EXTRA_TEXTURES = {'TCFigureRBoss': 'r_boss_unite.gvm'}
 ITEM_TABLES = ((0x8041688C, 0xD9, 'weapon'), (0x80416F54, 0x11, 'shield'), (0x80416FDC, 0x1E, 'mag'))
 MODEL_BASE, TEXTURE_BASE = 0x803EA540, 0x803EA548
+# The same tables in each Episode III build, by disc-id region letter (as character_catalog.ADDRESSES). The USA and
+# Japan rows were found by content in their own DOLs (temp/region_parity_1214/locate.py): the item tables and the two
+# s16 bases are byte-identical to PAL, the figure table has the same 187 card ids (its routine pointers differ);
+# each found exactly once. creatures() and items() check the figure table's card ids against card_models.json.
+ADDRESSES = {
+    'P': {'figure': 0x80473130, 'weapon': 0x8041688C, 'shield': 0x80416F54, 'mag': 0x80416FDC,
+          'model_base': 0x803EA540, 'texture_base': 0x803EA548},
+    'E': {'figure': 0x80470D60, 'weapon': 0x80414D9C, 'shield': 0x80415464, 'mag': 0x804154EC,
+          'model_base': 0x803E8CC0, 'texture_base': 0x803E8CC8},
+    'J': {'figure': 0x80470050, 'weapon': 0x80413C2C, 'shield': 0x804142F4, 'mag': 0x8041437C,
+          'model_base': 0x803E7B28, 'texture_base': 0x803E7B30},
+}
 ITEM_KIND = {'weapon': 'Weapon', 'shield': 'Shield', 'mag': 'Mag'}
 
 
@@ -43,9 +55,13 @@ def _dol(report):
     return GameDol(resolve(report, find_root(report, 'PsoV3.dol')['id']))
 
 
+def addresses(report):
+    """This Episode III build's table addresses (ADDRESSES), else None."""
+    return ADDRESSES.get(str((report.get('identity') or {}).get('disc_id', ''))[3:4])
+
+
 def supported(report):
-    return (report.get('identity') or {}).get('region', '').lower() in ('pal', 'europe', 'pal (europe)') or \
-        'P' == str((report.get('identity') or {}).get('disc_id', ''))[3:4]
+    return addresses(report) is not None
 
 
 def _roots(report):
@@ -58,10 +74,10 @@ def _children(report, asset_id):
 
 def creatures(report):
     """{card id: {'card', 'class', 'files': [BML asset], 'model': model member id, 'motions': BML asset or None}}."""
-    if not supported(report):raise FormatError('Card models are worked out for the PAL disc only')
+    if not supported(report):raise FormatError('Card models are worked out for the Episode III discs only')
     dol = _dol(report);roots = _roots(report);out = {}
     table = {}
-    a = FIGURE_TABLE
+    a = addresses(report)['figure']
     while True:   # the disc's own figure table: every listed card must be there with the same row
         create, card, zero = dol.u32(a + 12), dol.u32(a + 16), dol.u32(a + 20)
         if zero != 0 or not 0x80000000 <= create < 0x80400000:break
@@ -95,7 +111,8 @@ def _decoded(report, member_id, kind):
 
 def items(report, pmt=None):
     """{card id: {'card', 'kind', 'item', 'model', 'texture', 'model_index', 'texture_index'}} (asset ids or None)."""
-    if not supported(report):raise FormatError('Card models are worked out for the PAL disc only')
+    if not supported(report):raise FormatError('Card models are worked out for the Episode III discs only')
+    places = addresses(report)
     from .catalog import resolve
     from .character_catalog import find_root
     dol = _dol(report);roots = _roots(report)
@@ -133,7 +150,8 @@ def items(report, pmt=None):
     models = sorted((a for a in _children(report, roots['itemmodel.afs']['id'])), key=lambda a: a['locator'][-1].get('ordinal', 0))
     textures = sorted((a for a in _children(report, roots['itemtexture.afs']['id'])), key=lambda a: a['locator'][-1].get('ordinal', 0))
     out = {}
-    for base, count, kind in ITEM_TABLES:
+    for _, count, kind in ITEM_TABLES:
+        base = places[kind]
         for k in range(count):
             card, code = dol.u32(base + 8 * k), dol.u32(base + 8 * k + 4)
             item = {'weapon': (0, code & 0xFF, (code >> 16) & 0xFF), 'shield': (1, 2, code & 0xFF),
@@ -142,8 +160,8 @@ def items(report, pmt=None):
             row = {'card': card, 'kind': kind, 'item': list(item), 'model': None, 'texture': None,
                    'model_index': None, 'texture_index': None}
             if entry is not None and s16(entry + 4) != -1 and s16(entry + 6) != -1:
-                mi = s16(entry + 4) + half(MODEL_BASE + 2 * item[0])
-                ti = s16(entry + 6) + half(TEXTURE_BASE + 2 * item[0])
+                mi = s16(entry + 4) + half(places['model_base'] + 2 * item[0])
+                ti = s16(entry + 6) + half(places['texture_base'] + 2 * item[0])
                 if ti == 0x6D and item[2]:ti = item[2] + 0x10D51   # ItemPMT_ReadEntryCopy: a card's own texture
                 row['model_index'], row['texture_index'] = mi, ti
                 if 0 <= mi < len(models):row['model'] = _decoded(report, models[mi]['id'], 'Ninja model')
