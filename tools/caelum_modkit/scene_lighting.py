@@ -24,6 +24,13 @@ position (0-19 the stock lobby scenes, 20 and up the new lobbies map_cardlobby<p
 lightentry.bin's layout and a fog record in fogentry.dat's. Caelum puts them in place of records 15 / 34 / 37 while
 that lobby's scene applies its light and fog; without an entry the shared records apply as before. Only Caelum
 players see a lobby's own lighting (stock clients keep the shared records).
+
+Episode I&II (ep12_binding; pso-decomp, USA Plus): the same record layouts, chosen by the area id of the floor
+(asset_info.EP12_SCENE_FLOORS). init_area_lights: lightentry.bin[area], + 48 when is_ult_map (Ultimate, Episode I).
+create_area_fog_ctrl: fogentry.dat[area_fog_row_table[area]]; fogentry_a.dat, same row, when is_ult_map. The row table
+is the same in the USA and USA Plus PsoV3.dol (0x80497BD0 / 0x8049C670). The Dragon and Gal Gryphon arenas pass a
+light written in their own code to init_map_lights (init_dragon_area_scene, init_gryphon_area): exported, not editable.
+Every layout variant of a map, and every lobby, shares its area's records; there are no lobbies of their own there.
 """
 import json,math,re,struct
 
@@ -55,6 +62,57 @@ LOBBY_ENTRY=4+LIGHT_SIZE+FOG_SIZE
 LOBBY_LIGHT=15                 # the record every lobby's light comes from (area 15)
 
 
+# Episode I&II: area id -> fog record (area_fog_row_table), and the suns the game code sets itself
+# {(area, Ultimate): (direction, colour, ambient colour, +0x18, intensity, ambient)}.
+EP12_FOG=(33,1,2,3,4,5,14,15,30,31,32,23,16,34,35,34,19,47,96,97,98,64,65,24,25,26,27,28,40,41,66,99,100,16,73,75)
+EP12_LOBBY_AREA=15
+CODE_LIGHT_NOTE="The game code sets this arena's light: the changed sun is not imported (the fog is)"
+EP12_CODE_LIGHT={(0x0B,False):((-1.45,2.8,-.4),(1.,.51,.4),(.1,.24,.4),1.,.96,.3),
+                 (0x0B,True):((-1.45,2.8,-.4),(.85,1.,1.),(.1,.24,.4),1.,.96,.75),
+                 (0x1E,False):((-.46,.88,-.13),(.64,.7,.74),(.1,.24,.4),1.,1.,.15)}
+EP12_ULTIMATE_SAME_MAP=(0x0E,0x10,0x11)   # Episode I areas whose one map is also the Ultimate one
+
+
+def _ep12_record(area,ultimate):
+    """(light record or None when the game code sets the light, (fog file, record)) of an Episode I&II area."""
+    light_index=None if (area,ultimate) in EP12_CODE_LIGHT else area+(ALT_LIGHT_OFFSET if ultimate else 0)
+    return light_index,(FOG_ALT if ultimate else FOG_FIELD,EP12_FOG[area])
+
+
+def ep12_binding(scene_name):
+    """binding() for a scene of an Episode I&II disc. 'light' is None where the game code sets the light ('code_light'
+    then holds it as a light record)."""
+    from .asset_info import EP12_FLOOR_BY_MAP
+    base=scene_name.rsplit('/',1)[-1].lower()
+    if not base.endswith('n.rel'):return None
+    if re.match(r'map_(lobby|soccer)',base):area,ultimate,label=EP12_LOBBY_AREA,False,'lobby'
+    else:
+        m=re.match(r'(map_[a-z]+\d\d)',base);floor=EP12_FLOOR_BY_MAP.get(m.group(1)) if m else None
+        if floor is None:return None
+        area,ultimate,label=floor[1],m.group(1)==floor[4],floor[2]
+    light_index,fog_record=_ep12_record(area,ultimate)
+    info={'light':light_index,'fog':fog_record,'context':'%s%s (area %d)'%(label,', Ultimate' if ultimate else '',area),'ep12':True}
+    if light_index is None:
+        direction,colour,ambient,pad,intensity,level=EP12_CODE_LIGHT[area,ultimate]
+        info['code_light']=struct.pack('<17f',*direction,0,0,0,pad,intensity,level,1,*colour,1,*ambient)
+    if area in EP12_ULTIMATE_SAME_MAP:
+        info['note']='on Ultimate this map takes light record %d and %s instead'%(area+ALT_LIGHT_OFFSET,FOG_ALT)
+    return info
+
+
+def _ep12_users(light=None,fog=None):
+    from .asset_info import EP12_SCENE_FLOORS
+    out=[]
+    for floor in EP12_SCENE_FLOORS:
+        for name,ultimate in ((floor[3],False),(floor[4],True)):
+            if name:
+                b=_ep12_record(floor[1],ultimate)
+                if (light is not None and b[0]==light) or (fog is not None and b[1]==fog):out.append(name)
+    b=_ep12_record(EP12_LOBBY_AREA,False)
+    if (light is not None and b[0]==light) or (fog is not None and b[1]==fog):out.append('map_lobby / map_soccer')
+    return out
+
+
 def binding(scene_name):
     """{'light': record, 'fog': (file, record), 'context': text} for a scene render REL, or None."""
     base=scene_name.rsplit('/',1)[-1]
@@ -76,23 +134,29 @@ def binding(scene_name):
 
 
 def binding_for(report,scene_name):
-    """binding() for a scene of this disc: None on Episode I&II discs, whose lightentry.bin / fogentry*.dat differ
-    from Episode III's and whose scene -> record tables (in their own executable) are not traced yet; the Episode III
-    record numbers would point at the wrong records there."""
+    """The records of a scene of this disc: Episode I&II chooses them by its own areas (ep12_binding)."""
     from . import game_profiles
-    if game_profiles.is_ep12(report):return None
-    return binding(scene_name)
+    return ep12_binding(scene_name) if game_profiles.is_ep12(report) else binding(scene_name)
 
 
 def users(light=None,fog=None,info=None):
     """Scene RELs that share a light record / fog record (edits apply to all of them). A lobby (info with 'lobby')
-    shares nothing: its light and fog are its own (caelum_lobby_lights.bin)."""
+    shares nothing: its light and fog are its own (caelum_lobby_lights.bin). Episode I&II (info with 'ep12'): the map
+    names, each standing for all its layout variants."""
+    if info is not None and info.get('ep12'):return _ep12_users(light,fog)
     if info is not None and info.get('lobby') is not None:
         return []
     out=[]
     for name in CITY+ALT_CITY+LOBBY+BATTLE[1:]:
         b=binding(name+'n.rel')
         if b and ((light is not None and b['light']==light) or (fog is not None and b['fog']==fog)):out.append(name+'n.rel')
+    return out
+
+
+def shared_names(info):
+    """Every scene an import into this one's records changes, for the import review."""
+    out=users(light=info['light'],info=info)
+    if info.get('ep12'):out+=[n for n in users(fog=info['fog'],info=info) if n not in out]
     return out
 
 
@@ -195,7 +259,8 @@ def scene_records(report,reader,info):
         a=files[name.lower()]
         return reader.object(reader.edits[str(a['id'])]) if str(a['id']) in getattr(reader,'edits',{}) else reader.read(a['id'],False)
     table=current(LIGHT_FILE);fog_file,fog_index=info['fog'];fog_table=current(fog_file)
-    light_bytes=table[info['light']*LIGHT_SIZE:(info['light']+1)*LIGHT_SIZE];fog_bytes=fog_table[fog_index*FOG_SIZE:(fog_index+1)*FOG_SIZE]
+    light_bytes=info['code_light'] if info['light'] is None else table[info['light']*LIGHT_SIZE:(info['light']+1)*LIGHT_SIZE]
+    fog_bytes=fog_table[fog_index*FOG_SIZE:(fog_index+1)*FOG_SIZE]
     own=lobby_entries(report,reader).get(info['lobby']) if info.get('lobby') is not None else None
     own=own or {}
     return own.get('light') or light_bytes,own.get('fog') or fog_bytes,bool(own.get('light')),bool(own.get('fog'))
@@ -234,17 +299,19 @@ def rotate(q,v):
 
 def gltf_light(record,fog_record,info):
     """(light definition, light node, fog node) for a scene GLB."""
-    c=record['colour'];peak=max(c)
+    c=record['colour'];peak=max(c);extra='; '+info['note'] if info.get('note') else ''
+    if info['light'] is None:light_source='set by the game code of this arena: shown for reference, changes are not imported'
+    elif info.get('lobby') is not None:light_source="this lobby's own (caelum_lobby_lights.bin, Caelum players)"
+    else:light_source='shared by '+', '.join(users(light=info['light'],info=info))+extra
+    fog_source="this lobby's own (caelum_lobby_lights.bin, Caelum players)" if info.get('lobby') is not None else 'shared by '+', '.join(users(fog=info['fog'],info=info))+extra
     definition={'type':'directional','name':'Caelum scene light','color':[x/peak for x in c] if peak>0 else [1,1,1],'intensity':peak*BLENDER_LUX}
     node={'name':'Caelum scene light','rotation':quaternion_to(record['direction']),'extensions':{'KHR_lights_punctual':{'light':0}},
-          'extras':{'caelum_ambient':[round(x,6) for x in record['ambient']],'caelum_light_record':info['light'],
-                    'caelum_light_note':'Colour = light colour x strength; ambient is a custom property; '+(
-                        "this lobby's own (caelum_lobby_lights.bin, Caelum players)" if info.get('lobby') is not None else 'shared by '+', '.join(users(light=info['light'])))}}
+          'extras':{'caelum_ambient':[round(x,6) for x in record['ambient']],'caelum_light_record':'game code' if info['light'] is None else info['light'],
+                    'caelum_light_note':'Colour = light colour x strength; ambient is a custom property; '+light_source}}
     fog_node={'name':'Caelum fog','translation':[0,0,0],
               'extras':{'caelum_fog_color':[round(x,6) for x in fog_record['colour']],'caelum_fog_near':round(fog_record['near']/units.GAME_UNITS_PER_METRE,6),
                         'caelum_fog_far':round(fog_record['far']/units.GAME_UNITS_PER_METRE,6),'caelum_fog_density':fog_record['density'],units.KEY:units.GAME_UNITS_PER_METRE,
-                        'caelum_fog_record':'%s#%d'%info['fog'],'caelum_fog_note':'Distances in metres; '+(
-                            "this lobby's own (caelum_lobby_lights.bin, Caelum players)" if info.get('lobby') is not None else 'shared by '+', '.join(users(fog=info['fog'])))}}
+                        'caelum_fog_record':'%s#%d'%info['fog'],'caelum_fog_note':'Distances in metres; '+fog_source}}
     return definition,node,fog_node
 
 
@@ -305,8 +372,8 @@ def plan(report,asset_id,glb,reader):
     """Validated lighting/fog change for the scene's records; mutates nothing."""
     asset=report['assets'][asset_id]
     if asset['kind']!='Scene render/set REL':raise FormatError('Select a scene render REL')
-    info=binding(asset['name'])
-    if info is None:raise FormatError('No known light/fog records for this scene (area lists cover the city, lobbies and card battle stages)')
+    info=binding_for(report,asset['name'])
+    if info is None:raise FormatError('No known light/fog records for this scene')
     files={a['name'].lower():a for a in report['assets'] if a['depth']==0 and a['name'].lower() in FILES}
     def current(name):
         a=files[name.lower()]
@@ -316,7 +383,12 @@ def plan(report,asset_id,glb,reader):
     if info.get('lobby') is not None:
         return _plan_lobby(report,asset,info,found,fog_in,notes,reader)
     changes={}
-    if found is not None:
+    if found is not None and info['light'] is None:
+        old=record_light(info['code_light'])
+        if not (same_direction(found['direction'],old['direction']) and same(found['colour'],old['colour'])
+                and (found['ambient'] is None or same(found['ambient'],old['ambient']))):
+            notes.append(CODE_LIGHT_NOTE)
+    elif found is not None:
         a,data=current(LIGHT_FILE);old=light(data,info['light'])
         ambient=found['ambient'] if found['ambient'] is not None else old['ambient']
         if found['ambient'] is None:notes.append('No caelum_ambient custom property on the light: ambient kept')
@@ -327,7 +399,7 @@ def plan(report,asset_id,glb,reader):
         changes[a['id']]=(file,set_fog(data,index,colour,near*UNITS_PER_METRE,far*UNITS_PER_METRE,fog_in.get('density')),data)
     changes={k:v for k,v in changes.items() if v[1]!=v[2]}
     return {'asset':asset_id,'target':asset['name'],'binding':info,'changes':changes,'notes':notes,
-            'light_users':users(light=info['light']),'fog_users':users(fog=info['fog']),'snapshots':dict(reader.roots)}
+            'light_users':users(light=info['light'],info=info),'fog_users':users(fog=info['fog'],info=info),'snapshots':dict(reader.roots)}
 
 
 def _plan_lobby(report,asset,info,found,fog_in,notes,reader):

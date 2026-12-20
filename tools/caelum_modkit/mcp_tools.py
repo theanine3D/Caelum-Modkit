@@ -2810,11 +2810,11 @@ def import_scene(ctx, a):
     if plan['shared_users']:
         out['shared_geometry_also_changes'] = plan['shared_users']
     if plan['lighting']:
-        binding = scene_lighting.binding(plan['target'])
+        binding = scene_lighting.binding_for(ctx.report, plan['target'])
         if binding and binding.get('lobby') is not None:
             out['light_and_fog'] = ("this lobby's own (caelum_lobby_lights.bin, lobby list position %d): no other lobby "
                                     "changes; only Caelum players see it" % binding['lobby'])
-        elif binding:out['light_and_fog_records_shared_with'] = scene_lighting.users(light=binding['light'])
+        elif binding:out['light_and_fog_records_shared_with'] = scene_lighting.shared_names(binding)
     if plan['notes']:out['notes'] = plan['notes']
     return _apply(ctx, a, out, lambda: scene_roundtrip.apply(ctx.project, plan), f'scene {plan["target"]} imported')
 

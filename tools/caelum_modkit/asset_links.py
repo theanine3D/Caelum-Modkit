@@ -70,7 +70,7 @@ def related(report, asset):
             from . import scene_lighting
             b = scene_lighting.binding_for(report, render['name'])
             if b:
-                add(f'Light record {b["light"]} ({b["context"]})', ix.top(scene_lighting.LIGHT_FILE))
+                if b['light'] is not None:add(f'Light record {b["light"]} ({b["context"]})', ix.top(scene_lighting.LIGHT_FILE))
                 add(f'Fog record {b["fog"][1]}', ix.top(b['fog'][0]))
             story = {'map_city00_00': ('Hunters', 'snr_hero'), 'map_city01_00': ('Arkz', 'snr_dark')}.get(stage.group(1))
             if story:add(f'{story[0]} story chapters (scripts, NPC and object sets)', ('search', 'Quests', story[1]))
@@ -87,7 +87,7 @@ def related(report, asset):
         for a in A:
             if a['kind'] == 'Scene render/set REL' and a['depth'] == 0:
                 b = scene_lighting.binding_for(report, a['name'])
-                if b and (base == scene_lighting.LIGHT_FILE or b['fog'][0] == base):
+                if b and (b['light'] is not None if base == scene_lighting.LIGHT_FILE else b['fog'][0] == base):
                     add(f'Used by (record {b["light"] if base == scene_lighting.LIGHT_FILE else b["fog"][1]})', a)
     # ---- story chapters ----
     chapter = re.search(r'snr_(hero|dark)_(\d+)/', low)

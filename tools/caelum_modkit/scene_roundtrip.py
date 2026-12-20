@@ -335,7 +335,9 @@ def plan(report,asset_id,data,reader):
     # Lighting and fog.
     lighting={}
     if scene_lighting.binding_for(report,asset['name']):
-        try:lighting=scene_lighting.plan(report,asset_id,data,reader)['changes']
+        try:
+            lit=scene_lighting.plan(report,asset_id,data,reader);lighting=lit['changes']
+            notes+=[n for n in lit['notes'] if n==scene_lighting.CODE_LIGHT_NOTE]
         except FormatError as error:
             if 'no directional light' not in str(error):raise
     # Collision.

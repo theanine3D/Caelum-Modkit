@@ -5036,11 +5036,11 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         if plan['shared_users']:lines+=['','Shared geometry: edits also change '+', '.join(plan['shared_users'][:8])+(f' (+{len(plan["shared_users"])-8} more)' if len(plan['shared_users'])>8 else '')]
         if plan['lighting']:
             from . import scene_lighting
-            b=scene_lighting.binding(plan['target'])
+            b=scene_lighting.binding_for(self.report,plan['target'])
             if b.get('lobby') is not None:
                 lines+=['',"The light and fog become this lobby's own (caelum_lobby_lights.bin): no other lobby changes. Only Caelum players see them."]
             else:
-                lines+=['','The light and fog records are shared with: '+', '.join(scene_lighting.users(light=b['light'])[:8])]
+                lines+=['','The light and fog records are shared with: '+', '.join(scene_lighting.shared_names(b)[:8])]
         if plan['notes']:lines+=['','Notes:']+['• '+n for n in plan['notes'][:10]]
         lines+=['','All of this is one Undo step. Apply?']
         if not messagebox.askyesno('Import Scene GLB',chr(10).join(lines)):return
