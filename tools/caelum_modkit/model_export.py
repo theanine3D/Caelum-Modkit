@@ -91,6 +91,48 @@ def material_wrap(wraps, reach):
     return tuple(out)
 
 
+WRAP_NAMES = {0: "clamp", 1: "repeat", 2: "mirror"}
+WRAP_SUFFIX = re.compile(r"_(?:clamp|repeat|mirror)_(?:clamp|repeat|mirror)$")
+
+
+def uv_reach(corners):
+    """(leaves 0..1 on S, on T) for a face's corners (position, normal, uv, ...): only there do the wraps differ."""
+    uvs = [c[2] for c in corners if c[2] is not None]
+    return tuple(any(uv[axis] < -0.01 or uv[axis] > 1.01 for uv in uvs) for axis in (0, 1))
+
+
+def wrap_index(wraps, wrap, reach):
+    """Index of the first of `wraps` that draws a face as `wrap` does, or None. Axes the face stays inside match all."""
+    for i, have in enumerate(wraps):
+        if all(not r or GLTF_WRAP.get(a, 10497) == GLTF_WRAP.get(b, 10497) for a, b, r in zip(wrap, have, reach)):
+            return i
+    return None
+
+
+def split_wraps(first, faces):
+    """The wraps the materials of one texture need, so that every face is drawn with the wrap the game gives it (the game
+    sets it with each texture command, a glTF material has one). `first` is the wrap of the material that keeps the plain
+    name; faces: (wrap, reach) each. A face joins any wrap that looks the same on it, so most textures need only one."""
+    wraps, first_needed = [tuple(first)], False
+    for wrap, reach in faces:
+        index = wrap_index(wraps, wrap, reach)
+        if index is None:
+            wraps.append(tuple(wrap))
+        elif index == 0 and any(reach):
+            first_needed = True
+    return wraps if first_needed or len(wraps) == 1 else wraps[1:]
+
+
+def split_name(name, wraps, index):
+    """Material name of wraps[index]: the first keeps the plain name, others add their S and T wrap ("_mirror_clamp")."""
+    return name if index == 0 else name + "_" + "_".join(WRAP_NAMES.get(w, "repeat") for w in wraps[index])
+
+
+def unsplit_name(name):
+    """The plain name of a split_name (files exported before the split have only those)."""
+    return WRAP_SUFFIX.sub("", name) if isinstance(name, str) else name
+
+
 def agrees_with_normals(corners):
     """True when the triangle's winding faces the way its corners' vertex normals point (or it has no normals)."""
     if any(c[1] is None for c in corners):
@@ -183,8 +225,7 @@ class Groups:
         # per face: (GX source, destination factor) when the game blends it (render: format, lit, vertex colours,
         # blend on, source, destination, ...), else None
         group.setdefault("blend", []).append((render[4], render[5]) if render is not None and render[3] else None)
-        uvs = [c[2] for c in corners if c[2] is not None]
-        group.setdefault("reach", []).append(tuple(any(uv[axis] < -0.01 or uv[axis] > 1.01 for uv in uvs) for axis in (0, 1)))
+        group.setdefault("reach", []).append(uv_reach(corners))
         for corner in corners:
             index = group["keys"].get(corner)
             if index is None:
@@ -350,20 +391,50 @@ def write_glb(groups, textures, name, assembly=None, provenance=None, material_e
         accessors.append(entry)
         return len(accessors)-1
 
-    material_of = {}
+    material_of, wraps_of, image_of = {}, {}, {}   # (texture, wrap index) -> material; texture -> its wraps; -> its image
     samplers = []
     every = groups   # a scene's whole set (scene_parts passes all_groups): materials are shared by its parts
     def primitives(groups):
         meshes_primitives = []
         for texture in sorted(groups.by_texture, key=lambda t: (t is None, t if t is not None else 0)):
-            if texture not in material_of:
-                material = {"name": f"texture_{texture}" if texture is not None else "untextured", "doubleSided": True,
+            local = groups.by_texture[texture]
+            if texture not in wraps_of:
+                whole = every.by_texture.get(texture, local)
+                faces = list(zip(whole.get("wraps") or [wrap_of(texture)], whole.get("reach") or []))
+                wraps_of[texture] = [(1, 1)] if texture is None else \
+                    split_wraps(material_wrap(whole.get("wraps") or [wrap_of(texture)], whole.get("reach") or []), faces)
+            # The material of each face (a texture drawn with several wraps has one per wrap: split_wraps)
+            choice = []
+            for wrap, reach in zip(local.get("wraps") or [], local.get("reach") or []) if texture is not None else ():
+                index = wrap_index(wraps_of[texture], wrap, reach)
+                if index is None:   # a face the whole set dropped as another object's double
+                    index = len(wraps_of[texture]);wraps_of[texture].append(wrap)
+                choice.append(index)
+            for index in sorted(set(choice)) or [0]:
+                add_primitive(meshes_primitives, groups, texture, index, material_for(groups, texture, index),
+                              wrapped_part(local, choice, index))
+        return meshes_primitives
+
+    def wrapped_part(group, choice, index):
+        """(vertices, indices) of the group's faces whose material is `index`."""
+        if len(set(choice)) < 2:
+            return group["vertices"], group["indices"]
+        order, out = {}, []
+        for face, at in enumerate(choice):
+            if at == index:
+                out += [order.setdefault(v, len(order)) for v in group["indices"][face * 3:face * 3 + 3]]
+        return [group["vertices"][v] for v in order], out
+
+    def material_for(groups, texture, index):
+            key = (texture, index)
+            if key not in material_of:
+                wrap = wraps_of[texture][index]
+                plain = f"texture_{texture}" if texture is not None else "untextured"
+                material = {"name": split_name(plain, wraps_of[texture], index), "doubleSided": True,
                             "pbrMetallicRoughness": {"metallicFactor": 0.0, "roughnessFactor": 1.0}}
                 if assembly is not None:
                     material['extras']={'caelum_texture_index':texture if texture is not None else -1}
                     material['extras'].update((material_extras or {}).get(texture,{}))
-                whole = every.by_texture.get(texture) if texture in getattr(every, "by_texture", {}) else groups.by_texture[texture]
-                wrap = material_wrap(whole.get("wraps") or [wrap_of(texture)], whole.get("reach") or [])
                 if texture is not None:
                     material.setdefault('extras', {})['caelum_wrap'] = list(wrap)
                     render = render_extras(getattr(every, "renders", {}).get(texture) or getattr(groups, "renders", {}).get(texture))
@@ -371,8 +442,10 @@ def write_glb(groups, textures, name, assembly=None, provenance=None, material_e
                         material['extras']['caelum_render'] = render
                 image = textures.get(texture)
                 if image is not None:
-                    images.append({"bufferView": view(png(image)), "mimeType": "image/png", "name": f"texture_{texture}"})
-                    gltf_textures.append({"source": len(images)-1, "sampler": sampler_for(samplers, wrap)})
+                    if texture not in image_of:
+                        images.append({"bufferView": view(png(image)), "mimeType": "image/png", "name": f"texture_{texture}"})
+                        image_of[texture] = len(images)-1
+                    gltf_textures.append({"source": image_of[texture], "sampler": sampler_for(samplers, wrap)})
                     material["pbrMetallicRoughness"]["baseColorTexture"] = {"index": len(gltf_textures)-1}
                     if image.mode == "RGBA" and image.getextrema()[3][0] < 255:
                         material["alphaMode"] = "MASK"
@@ -380,12 +453,13 @@ def write_glb(groups, textures, name, assembly=None, provenance=None, material_e
                 if blend in ("alpha", "additive", "multiply", "custom"):
                     material["alphaMode"] = "BLEND"   # drawn blended in game (caelum_render says how)
                 materials.append(material)
-                material_of[texture] = len(materials)-1
-            group = groups.by_texture[texture]
-            if not group["indices"]:
-                continue
-            vertices = group['vertices']
-            index_values = group['indices']
+                material_of[key] = len(materials)-1
+            return material_of[key]
+
+    def add_primitive(meshes_primitives, groups, texture, index, material, part):
+            vertices, index_values = part
+            if not index_values:
+                return
             attributes = {"POSITION": accessor([tuple(float(c)*unit for c in v[0]) for v in vertices], "VEC3", 5126, "<3f", bounds=True)}
             if assembly is not None and all(len(v)==5 for v in vertices):
                 attributes["_CAELUM_VERTEX"] = accessor([v[4] for v in vertices], "SCALAR", 5126, "<f")
@@ -410,8 +484,8 @@ def write_glb(groups, textures, name, assembly=None, provenance=None, material_e
                 attributes["JOINTS_0"] = accessor([(j, 0, 0, 0) for j in joint], "VEC4", 5123, "<4H")
                 attributes["WEIGHTS_0"] = accessor([(1.0, 0.0, 0.0, 0.0)] * len(vertices), "VEC4", 5126, "<4f")
             indices = accessor(index_values, "SCALAR", 5125, "<I", target=34963)
-            meshes_primitives.append({"attributes": attributes, "indices": indices, "material": material_of[texture]})
-        return meshes_primitives
+            meshes_primitives.append({"attributes": attributes, "indices": indices, "material": material})
+
     if assembly is None:
         meshes = [{"name": name, "primitives": primitives(groups)}]
         nodes = [{"mesh": 0, "name": name}]

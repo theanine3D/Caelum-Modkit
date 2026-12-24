@@ -100,14 +100,22 @@ POSITION_TOLERANCE = 1e-4   # of the model's size: float noise from an editor's 
 UV_TOLERANCE = 1e-3
 
 
+def plain_material(gltf, prim):
+    """The texture slot's material name of a primitive. A slot drawn with several wraps has several materials
+    (character_gltf.material_wraps), compared as one: older exports have a single one, and the native strips keep the
+    wrap either way."""
+    from .model_export import unsplit_name
+    return unsplit_name(gltf["materials"][prim["material"]]["name"]) if "material" in prim else None
+
+
 def geometry(gltf, accessor, scale):
-    """Triangles per material name: three (position / scale, uv) corners each."""
+    """Triangles per material name (plain_material): three (position / scale, uv) corners each."""
     shapes = {}
     for mesh in gltf.get("meshes", []):
         for prim in mesh["primitives"]:
             if prim.get("mode", 4) != 4:
                 raise FormatError("Only triangle meshes can be imported")
-            name = gltf["materials"][prim["material"]]["name"] if "material" in prim else None
+            name = plain_material(gltf, prim)
             pos = accessor(prim["attributes"]["POSITION"])
             uv = accessor(prim["attributes"]["TEXCOORD_0"]) if "TEXCOORD_0" in prim["attributes"] else None
             idx = [i[0] for i in accessor(prim["indices"])] if "indices" in prim else list(range(len(pos)))
@@ -487,7 +495,8 @@ def _plan(report, characters, glb, selected=None, project=None, animations=True)
                         "to write it back (in Blender's glTF export, tick Include > Attributes)")
 
     materials = {m["name"]: m for m in gltf.get("materials", [])}
-    changes, unchanged = [], 0
+    from .model_export import unsplit_name
+    changes, untouched = [], set()   # a slot's materials (one per wrap) show one texture: reported once
     for m in base.get("materials", []):
         name = m["name"]
         mine = materials.get(name)
@@ -509,12 +518,15 @@ def _plan(report, characters, glb, selected=None, project=None, animations=True)
             refusals.append(f"{name}: texture size changed from {old.width}x{old.height} to {new.width}x{new.height}")
             continue
         if new.tobytes() == old.tobytes():
-            unchanged += 1
+            untouched.add(unsplit_name(name))
+            continue
+        if any(unsplit_name(c["material"]) == unsplit_name(name) and c["image"].tobytes() == new.tobytes() for c in changes):
             continue
         asset = texture_asset(report, resource)
         changes.append({"material": name, "asset": asset["id"], "asset_name": asset["name"], "ordinal": resource["ordinal"],
                         "texture": resource.get("requested_name") or f"{resource.get('bank')} #{resource['ordinal']}",
                         "users": texture_users(characters, resource), "image": new})
+    unchanged = len(untouched - {unsplit_name(c["material"]) for c in changes})
     # Several materials can bind one texture: their edits must agree.
     by_asset = {}
     for c in changes:
@@ -630,7 +642,7 @@ def slot_triangles(gltf, accessor):
             attrs = prim["attributes"]
             if "_CAELUM_SLOT" not in attrs:
                 return None
-            name = gltf["materials"][prim["material"]]["name"] if "material" in prim else None
+            name = plain_material(gltf, prim)
             slots = [int(round(v[0])) for v in accessor(attrs["_CAELUM_SLOT"])]
             pos = accessor(attrs["POSITION"])
             uv = accessor(attrs["TEXCOORD_0"]) if "TEXCOORD_0" in attrs else [None] * len(pos)
@@ -927,11 +939,14 @@ def rebuild_edits(report, characters, assembly, gltf, accessor, table, scale, en
     refusals = []
     mine = gltf_corners(gltf, accessor)
     states, origins, draw_nodes = [], {}, []
-    _, stock_tris, _ = character_gltf.collect(assembly, origins, states, draw_nodes)
+    _, stock_tris, stock_materials = character_gltf.collect(assembly, origins, states, draw_nodes)
     stock_state, common, stock_shapes, stock_node, material_nodes = {}, {}, {}, {}, {}
     stock_order, material_last = {}, {}
-    for position, (((role, slot), corners), state, drawer) in enumerate(zip(stock_tris, states, draw_nodes)):
+    split = character_gltf.triangle_names(stock_tris, stock_materials)
+    for position, (((role, slot), corners), state, drawer, own) in enumerate(zip(stock_tris, states, draw_nodes, split)):
         name = f"{role}_slot{slot}"
+        if own != name:   # one wrap of a slot drawn with several: new faces of that material take its draw state
+            common.setdefault(own, collections.Counter())[state] += 1
         stock_order.setdefault((role, tuple(sorted(c[5][0] for c in corners))), position)
         material_last[name] = position
         stock_state[(role, tuple(sorted(c[5][0] for c in corners)))] = state
@@ -939,7 +954,10 @@ def rebuild_edits(report, characters, assembly, gltf, accessor, table, scale, en
         material_nodes.setdefault(name, collections.Counter())[drawer] += 1
         common.setdefault(name, collections.Counter())[state] += 1
         stock_shapes.setdefault(name, []).append(tuple((c[0], c[2]) for c in corners))
-    shapes = {name: [tuple((c["position"], c["uv"]) for c in t) for t in tris] for name, tris in mine.items()}
+    from .model_export import unsplit_name
+    shapes = {}
+    for name, tris in mine.items():
+        shapes.setdefault(unsplit_name(name), []).extend(tuple((c["position"], c["uv"]) for c in t) for t in tris)
     if entry is not None:
         # Shape-key files carry native shape 0 as the mesh: compare with shape 0, not the morphed character, so
         # untouched parts (hair, cap) are not written again.
@@ -972,7 +990,7 @@ def rebuild_edits(report, characters, assembly, gltf, accessor, table, scale, en
         for name, triangles in mine.items():
             if material_role(name) != role or failed:
                 continue
-            default = common.get(name, collections.Counter()).most_common(1)
+            default = (common.get(name) or common.get(unsplit_name(name)) or collections.Counter()).most_common(1)
             for t in triangles:
                 try:
                     influences = [[(nodes[j], w) for j, w in c["influences"]] for c in t]
@@ -987,11 +1005,11 @@ def rebuild_edits(report, characters, assembly, gltf, accessor, table, scale, en
                 # The node whose polygon list drew it in stock (else the nodes that draw its material, most used
                 # first): player bodies are drawn node by node, as stock spreads them (character_shapes).
                 drawer = stock_node.get((role, tuple(sorted(gens)))) if None not in gens else None
-                preferred = [drawer] if drawer is not None else [n for n, _ in material_nodes.get(name, collections.Counter()).most_common()]
+                preferred = [drawer] if drawer is not None else [n for n, _ in material_nodes.get(unsplit_name(name), collections.Counter()).most_common()]
                 # Draw order as stock: coplanar layers (a shoe's sole over its upper) rely on it. New triangles
                 # come after their material's stock ones.
                 order_key = stock_order.get((role, tuple(sorted(gens)))) if None not in gens else None
-                order_key = order_key if order_key is not None else material_last.get(name, 1 << 30) + 0.5
+                order_key = order_key if order_key is not None else material_last.get(unsplit_name(name), 1 << 30) + 0.5
                 if state is None:
                     if not default:
                         refusals.append(f"{name}: no stock triangles to take the draw state from")

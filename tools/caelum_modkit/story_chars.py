@@ -287,9 +287,10 @@ def plan(report, characters, entry, glb, new_card=None):
     tchunks, _ = cw.chunks(template_model)
     names = nr.texture_list(template_model[tchunks[0][1]:tchunks[0][1] + tchunks[0][2]])
     if len(names) != count:raise FormatError(f'{TEMPLATE}: texture list and bank disagree')
+    from .model_export import unsplit_name
     new_textures, numbers, notes, tris, tinted = [], {}, [], [], set()
     for name, triangles in mine.items():
-        material = by_name.get(name) or {}
+        material = by_name.get(name) or {};plain = unsplit_name(name)
         ref = (material.get('pbrMetallicRoughness') or {}).get('baseColorTexture')
         if ref is None:
             raise FormatError(f'Material "{name}" has no texture; give it an image (Base Color)')
@@ -307,7 +308,7 @@ def plan(report, characters, entry, glb, new_card=None):
             texture, note = nr._texture(image, f'sc{card:03x}_{len(new_textures):02d}')
             numbers[key] = count + len(new_textures);new_textures.append(texture)
             if note:notes.append(note)
-        base = (by_material.get(name) or body_textured).most_common(1)[0][0] if by_material.get(name) else default
+        base = by_material[plain].most_common(1)[0][0] if by_material.get(plain) else default
         state = nr._with_texture(base, numbers[key], nr.sampler_wrap(gltf, ref))
         for t in triangles:
             corners = []

@@ -184,11 +184,13 @@ def plan(report, characters, npc, glb, reader, check_source=True):
             if k is None:raise FormatError(f'Bone {bone_names.display(part["nodes"], index) or f"model_{index:03d}"} has no drawn ancestor to carry its weights')
             moved_to[index] = k
         return moved_to[index]
+    from .model_export import unsplit_name
     new_textures, numbers, notes, tris = [], {}, [], []
     for name, triangles in mine.items():
         material = by_name.get(name) or {}
         ref = (material.get('pbrMetallicRoughness') or {}).get('baseColorTexture')
-        stock_slot = int(name.rsplit('slot', 1)[1]) if isinstance(name, str) and name.startswith('model_slot') and name.rsplit('slot', 1)[1].isdigit() else None
+        slot_name = unsplit_name(name) or ''   # a slot drawn with several wraps has several materials; each brings its wrap
+        stock_slot = int(slot_name[len('model_slot'):]) if slot_name.startswith('model_slot') and slot_name[len('model_slot'):].isdigit() else None
         base = (by_slot.get(stock_slot) or textured).most_common(1)[0][0]
         if base[0] is None:base = textured.most_common(1)[0][0]
         wrap = sampler_wrap(gltf, ref) if ref is not None else None   # Blender's Image Texture extension → wrap bits

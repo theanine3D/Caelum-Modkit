@@ -156,6 +156,29 @@ def collect(assembly, origins=None, states=None, draw_nodes=None, renders=None):
     return joints, triangles, materials
 
 
+def material_wraps(triangles, materials):
+    """({material key: its wraps}, [index into them per triangle]). The game sets the wrap with each texture command, so
+    faces of one texture slot can need several: those become materials of their own (model_export.split_wraps). collect's
+    triangles carry their own texture command's wrap in their key; the slot's first one names the plain material."""
+    from .model_export import split_wraps, uv_reach, wrap_index, wrap_of
+    first = {key: wrap_of(key[1]) for key in materials}
+    faces, rows = {key: [] for key in materials}, []
+    for key, corners in triangles:
+        face = (wrap_of(key[1]), uv_reach(corners) if key[1] is not None else (False, False))
+        rows.append((key, face))
+        if len({c[0] for c in corners}) == 3:
+            faces[key].append(face)
+    wraps = {key: split_wraps(first[key], faces[key]) for key in materials}
+    return wraps, [wrap_index(wraps[key], *face) or 0 for key, face in rows]
+
+
+def triangle_names(triangles, materials):
+    """The exported material name of each of collect's triangles."""
+    from .model_export import split_name
+    wraps, picked = material_wraps(triangles, materials)
+    return [split_name(f"{key[0]}_slot{key[1]}", wraps[key], index) for (key, _), index in zip(triangles, picked)]
+
+
 def texture_image(report, entry, banks):
     from .catalog import resolve
     from .textures import image
@@ -256,8 +279,9 @@ def export(assembly, report, table=None, origins=None, shapes=None, shape_weight
     groups = {}
     weight_errors, max_influences, two_sided, seen = 0, 0, 0, set()
     slot_ids, origin_of = {}, {}
-    for key, corners in triangles:
-        group = groups.setdefault(key, {"keys": {}, "vertices": [], "indices": []})
+    wraps, picked = material_wraps(triangles, materials)
+    for (key, corners), at in zip(triangles, picked):
+        group = groups.setdefault((key, at), {"keys": {}, "vertices": [], "indices": []})
         positions = tuple(c[0] for c in corners)
         if len(set(positions)) < 3:
             continue   # strip joins: zero-area, as model_export.Groups drops them
@@ -297,11 +321,14 @@ def export(assembly, report, table=None, origins=None, shapes=None, shape_weight
                 table[slot_ids[origin]]["uvs"].setdefault(corner[2], set()).add((uv_at, uv_scale))
     sets = max(1, (max_influences + 3) // 4)
 
-    from .model_export import png
+    from .model_export import png, split_name
     banks, images, textures_out, gltf_materials, primitives = {}, [], [], [], []
     samplers = []
-    material_key = sorted(materials, key=materials.get)
-    for key in material_key:
+    # A split slot's extra materials follow its plain one; one whose faces were all dropped as doubles is left out.
+    material_key = [(key, at) for key in sorted(materials, key=materials.get) for at in range(len(wraps[key]))
+                    if at == 0 or groups.get((key, at), {}).get("indices")]
+    image_of = {}
+    for key, at in material_key:
         role, slot = key
         part = assembly["parts"][role]
         resource = part["textures"][slot] if slot is not None and 0 <= slot < len(part["textures"]) else None
@@ -311,7 +338,7 @@ def export(assembly, report, table=None, origins=None, shapes=None, shape_weight
         factor = [struct.unpack(">f", struct.pack(">f", v * k))[0] for v in rgb] + [1.0]
         # Characters are drawn with culling off (Frame_End 800FC81C turns it off; cull-on draws switch it back).
         # A story model's parts (bm_cardplayer_*_parts.bml) mix windings, so viewers must show both sides of them.
-        material = {"name": f"{role}_slot{slot}", "doubleSided": bool(orient or part.get("story_model")),
+        material = {"name": split_name(f"{role}_slot{slot}", wraps[key], at), "doubleSided": bool(orient or part.get("story_model")),
                     "pbrMetallicRoughness": {"baseColorFactor": factor, "metallicFactor": 0.0, "roughnessFactor": 1.0},
                     "extras": {"part": role, "native_slot": slot, "texture": resource}}
         if slot in part.get("texture_images", {}):
@@ -322,23 +349,25 @@ def export(assembly, report, table=None, origins=None, shapes=None, shape_weight
             picture = texture_image(report, resource, banks)
         else:
             picture = None
-        wrap = tuple(getattr(slot, "wrap", (1, 1)))   # the texture command's wrap (ninja_reader.Tex)
+        wrap = wraps[key][at]   # the texture commands' wrap (ninja_reader.Tex)
         material["extras"]["caelum_wrap"] = list(wrap)
         from .model_export import render_extras
         render = render_extras(renders.get(key))
         if render is not None:
             material["extras"]["caelum_render"] = render
         if picture is not None:
-            images.append({"bufferView": view(png(picture)), "mimeType": "image/png", "name": resource.get("requested_name") or f"{resource['bank']}#{resource['ordinal']}"})
+            if key not in image_of:
+                images.append({"bufferView": view(png(picture)), "mimeType": "image/png", "name": resource.get("requested_name") or f"{resource['bank']}#{resource['ordinal']}"})
+                image_of[key] = len(images) - 1
             from .model_export import sampler_for
-            textures_out.append({"source": len(images) - 1, "sampler": sampler_for(samplers, wrap)})
+            textures_out.append({"source": image_of[key], "sampler": sampler_for(samplers, wrap)})
             material["pbrMetallicRoughness"]["baseColorTexture"] = {"index": len(textures_out) - 1}
             if picture.mode == "RGBA" and picture.getextrema()[3][0] < 255:
                 material["alphaMode"] = "MASK"
         if (material["extras"].get("caelum_render") or {}).get("blend") in ("alpha", "additive", "multiply", "custom"):
             material["alphaMode"] = "BLEND"   # drawn blended in game (caelum_render says how)
         gltf_materials.append(material)
-        group = groups.get(key)
+        group = groups.get((key, at))
         if not group or not group["indices"]:
             continue
         vertices = group["vertices"]
@@ -370,7 +399,7 @@ def export(assembly, report, table=None, origins=None, shapes=None, shape_weight
             attributes[f"JOINTS_{s}"] = accessor([j for j, _ in jw], "VEC4", 5123, "<4H")
             attributes[f"WEIGHTS_{s}"] = accessor([w for _, w in jw], "VEC4", 5126, "<4f")
         attributes["_CAELUM_SLOT"] = accessor([float(v[5]) for v in vertices], "SCALAR", 5126, "<f")
-        primitives.append({"attributes": attributes, "material": materials[key],
+        primitives.append({"attributes": attributes, "material": len(gltf_materials) - 1,
                            "indices": accessor(group["indices"], "SCALAR", 5125, "<I", target=34963)})
         if targets:
             primitives[-1]["targets"] = targets

@@ -350,6 +350,17 @@ def material_signature(doc,material):
             tuple(material.get('emissiveFactor',[0]*3)),bool(texture),sampler.get('wrapS',10497),sampler.get('wrapT',10497))
 
 
+def allowed_signatures(base,stocks,matches):
+    """For a material of the file, the settings it may have. A texture the game draws with several wraps has a material
+    per wrap (model_export.split_wraps), told apart by name. A file exported before that has one, whose wrap was picked
+    per axis from the same ones."""
+    signatures={m.get('name'):material_signature(base,m) for m in stocks}
+    if len(stocks)==1 or set(signatures)<={m.get('name') for m in matches}:
+        return lambda match:{signatures[match.get('name')]} if match.get('name') in signatures else set(signatures.values())
+    either={(*sig[:-2],s[-2],t[-1]) for sig in signatures.values() for s in signatures.values() for t in signatures.values()}
+    return lambda match:either
+
+
 def triangles(doc,accessor,record,identities=False):
     node=record['node'];out=defaultdict(list)
     if 'mesh' not in node:return out
@@ -508,14 +519,17 @@ def _plan(report,asset_id,data,reader):
     materials=defaultdict(list)
     for material in doc.get('materials',[]):materials[material_slot(material)].append(material)
     changes=[];unchanged=0;new_images={};updates={}
-    for material in base['materials']:
-        slot=material_slot(material);matches=materials.pop(slot,[])
+    stock_materials=defaultdict(list)
+    for material in base['materials']:stock_materials[material_slot(material)].append(material)
+    for slot,stocks in stock_materials.items():
+        material=stocks[0];matches=materials.pop(slot,[])
+        allowed=allowed_signatures(base,stocks,matches)
         if not matches:raise FormatError('A scene material was removed')
         images=[]
         reference_texture=material.get('pbrMetallicRoughness',{}).get('baseColorTexture')
         reference=base_picture(reference_texture['index']) if reference_texture else None
         for match in matches:
-            if material_signature(doc,match)!=material_signature(base,material):raise FormatError('Scene material settings changed; only image pixels can be imported')
+            if material_signature(doc,match) not in allowed(match):raise FormatError('Scene material settings changed; only image pixels can be imported')
             if reference is not None:
                 texture=match['pbrMetallicRoughness']['baseColorTexture']['index'];entry=doc['images'][doc['textures'][texture]['source']]
                 view=doc['bufferViews'][entry['bufferView']];json_size=struct.unpack_from('<I',data,12)[0];start=28+json_size+view.get('byteOffset',0)
