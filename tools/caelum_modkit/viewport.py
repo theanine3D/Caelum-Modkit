@@ -112,15 +112,30 @@ class OrbitView(tk.Canvas):
             self.gpu.close();self.gpu = None
         self.gpu_mesh = self.gpu_vertices = None
 
+    def input_allowed(self):
+        """False while another window (a dialog, an open dropdown list or menu) holds the grab. Asks Tk for the path:
+        grab_current() raises KeyError for a ttk dropdown's popdown window, which tkinter has no widget for."""
+        current = str(self.tk.call("grab", "current", self._w) or "")
+        return current in ("", str(self), str(self.winfo_toplevel()))
+
     def poll_gpu(self):
         self.gpu_poll = None
         if not self.gpu:
             return
-        allowed = self.grab_current() in (None,self,self.winfo_toplevel())
+        try:
+            self.read_gpu_input()
+        finally:   # one failed round must not end the view's input and repaints for good
+            if self.gpu:
+                self.gpu_poll = self.after(8,self.poll_gpu)
+
+    def read_gpu_input(self):
+        allowed = self.input_allowed()
         self.gpu.allow_input(allowed)
         if not allowed:self.drag = None
         events = self.gpu.inputs()
-        for kind,x,y,delta in events if allowed else ():
+        for kind,x,y,delta in events:
+            if not allowed:
+                break   # (a repaint request still redraws below)
             if self.fly_mode:   # fly mode: a click captures, the wheel sets the speed, nothing drags
                 if kind == 1 and not self.flying:self.start_fly()
                 elif kind == 4:self.wheel(SimpleNamespace(delta=delta))
@@ -131,7 +146,6 @@ class OrbitView(tk.Canvas):
             elif kind == 4:self.wheel(SimpleNamespace(delta=delta))
         if events and self.vertices:
             self.destroy_pending();self.redraw()
-        self.gpu_poll = self.after(8,self.poll_gpu)
 
     def begin_drag(self, event, mode):
         if self.fly_mode:
@@ -679,13 +693,15 @@ class OrbitView(tk.Canvas):
         if self.gpu:
             try:
                 if w > 1 and h > 52:
+                    if not getattr(self, "gpu_readback", False):
+                        # Before drawing: X drops what is drawn into an unmapped window, and the view would keep the
+                        # canvas text behind it ("Loading the preview…") until its next repaint.
+                        self.gpu.show(True)
                     self.gpu.draw(w,h-52,self.yaw,self.pitch,self.zoom,self.pan_x,self.pan_y,self.target,self.clip,self.fov,self.distance)
                     if getattr(self, "gpu_readback", False):
                         from PIL import ImageTk
                         self.photo = ImageTk.PhotoImage(self.gpu.image())
                         self.create_image(0, 26, image=self.photo, anchor="nw")
-                    else:
-                        self.gpu.show(True)
                 backend = 'GPU' if self.gpu.accelerated else 'Native OpenGL (software)'
                 if not self.hide_title:
                     self.create_text(15,13,text=self.title_text() if self.fly_mode else self.TITLE+' · '+backend,anchor='w',fill='#9fc0dc')

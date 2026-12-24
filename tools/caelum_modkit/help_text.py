@@ -282,6 +282,11 @@ model files are replaced whole in the modpack; one Undo step. Named characters' 
 Note: no story chapter places the model-REL NPCs; change a placement's class to one of them (Edit → Placements…)
 to see it in the city, or use New NPC…, which also names it.
 
+BONE NAMES
+• Characters and NPCs are exported with descriptive bone names, as in Blender's human rig: spine, thigh.L, shin.L, foot.L, shoulder.L, upper_arm.L, forearm.L, hand.L, neck, head and so on. Tools such as Unity can use them to retarget the model and its animations.
+• Bones named attach_… are where the game hangs weapons, shields, armor, mags, the head and the hair.
+• Files exported by older versions, with numbered bones such as body_028 or model_028, still import with their weights and animations; their names are converted automatically. Creatures with arms and legs, such as Boomas, Rappies, Hildebears, Sinows, Dubchics, Gibbons, Belras and Delsaber, have descriptive names too; other creatures and the walking mekas keep numbered bones.
+
 GOOD TO KNOW
 • With "Include animations (if found)" ticked, the export carries the NPC's motions after a "Rest pose" animation; ANIMATIONS ARE EDITED THROUGH A MODEL below explains editing them. Rigging changes are not imported.
 • Some files are shared. Hair and cap files are used by every player character who picks that hair; the details panel \

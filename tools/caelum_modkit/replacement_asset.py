@@ -57,6 +57,9 @@ def read_glb(data,skinned=False):
     from . import units
     original=bytes(data);data=units.normalize_metres(data)   # files of every age at the 20 game units per metre used below (units.py)
     doc,accessor,_=scene_import.parse(data,replacement=True,skinned=skinned)
+    if skinned:
+        from . import bone_names
+        bone_names.to_numbered(doc)
     selected=doc.get('scene',0);scenes=doc.get('scenes',[]);nodes=doc.get('nodes',[])
     if type(selected) is not int or not 0<=selected<len(scenes) or not isinstance(scenes[selected],dict):
         raise FormatError('Replacement has no valid active glTF scene')

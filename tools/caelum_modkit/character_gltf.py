@@ -395,11 +395,14 @@ def export(assembly, report, table=None, origins=None, shapes=None, shape_weight
     if unit != 1.0:
         rigid_world = [m[:3] + [[c * unit for c in m[3][:3]] + [m[3][3]]] for m in rigid_world]
     nodes = []
+    from . import bone_names
+    named = {role: bone_names.for_part(part["nodes"]) for role, part in assembly["parts"].items() if role in ("body", "model")}
     for i, joint in enumerate(joints):
         node = joint["node"]
+        descriptive = named.get(joint["role"])   # the humanoid skeleton: spine, thigh.L, ... (bone_names)
         local = nj.mul(rigid_world[i], invert(rigid_world[parent_of[i]])) if i in parent_of else rigid_world[i]
         scale = [math.sqrt(sum(c * c for c in node["world_matrix"][r][:3])) for r in range(3)]
-        nodes.append({"name": f"{joint['role']}_{node['index']:03d}", "matrix": gltf_matrix(local),
+        nodes.append({"name": descriptive[node["index"]] if descriptive else f"{joint['role']}_{node['index']:03d}", "matrix": gltf_matrix(local),
                       "extras": {"part": joint["role"], "native_index": node["index"], "source_offset": node["offset"],
                                  "flags": node["flags"], "native_world_axis_scale": scale}})
     for i, parent in parent_of.items():

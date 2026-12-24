@@ -122,7 +122,7 @@ def _current(reader, asset_id):
 def plan(report, characters, npc, glb, reader, check_source=True):
     """Validated replacement of a field NPC's model (and texture bank) from a Blender GLB; mutates nothing.
     check_source=False accepts a GLB exported from another NPC on the same 64-bone town skeleton (npc_pool)."""
-    from . import character_catalog, character_gltf, character_import as ci, textures
+    from . import bone_names, character_catalog, character_gltf, character_import as ci, textures
     if npc.get('kind') not in ('bml', 'rel'):raise FormatError('Model replacement supports BML and model-REL field NPCs')
     if npc.get('texture_asset') is None:raise FormatError('This NPC model has no texture bank of its own')
     rel = npc['kind'] == 'rel'
@@ -181,7 +181,7 @@ def plan(report, characters, npc, glb, reader, check_source=True):
             k = index
             while k is not None and not drawn.get(k):
                 parent = by_index[k]['parent'];k = part['nodes'][parent]['index'] if parent is not None else None
-            if k is None:raise FormatError(f'Bone model_{index:03d} has no drawn ancestor to carry its weights')
+            if k is None:raise FormatError(f'Bone {bone_names.display(part["nodes"], index) or f"model_{index:03d}"} has no drawn ancestor to carry its weights')
             moved_to[index] = k
         return moved_to[index]
     new_textures, numbers, notes, tris = [], {}, [], []

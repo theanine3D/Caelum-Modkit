@@ -1368,6 +1368,16 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         threading.Thread(target=work, daemon=True).start()
 
     def poll(self):
+        """Handle the workers' events, every 16 ms. A failing handler is reported (console log) and the next round
+        still comes: the events after it, such as a finished preview, would otherwise wait forever."""
+        self.poll_after = None
+        try:
+            self.handle_events()
+        finally:
+            if self.root.winfo_exists():
+                self.poll_after = self.root.after(16, self.poll)
+
+    def handle_events(self):
         try:
             while True:
                 kind, generation, value = self.events.get_nowait()
@@ -1584,7 +1594,6 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         except queue.Empty:
             pass
         self.update_controls()
-        self.poll_after = self.root.after(16, self.poll)
 
     def cancel_poll(self,event=None):
         if event is not None and event.widget is not self.root:
@@ -3500,8 +3509,12 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         chosen = self.tree.selection()
         def run():
             self.auto_preview_after = None
-            # only while the 3D view is on screen (a hidden or minimised window starts no native viewport)
-            if self.tree.selection() == chosen and self.orbit.winfo_viewable():
+            if self.tree.selection() != chosen:
+                return
+            # only while the 3D view is on screen (a hidden or minimised window starts no native viewport): wait for it
+            if not self.orbit.winfo_viewable():
+                self.auto_preview_after = self.root.after(AUTO_PREVIEW_DELAY, run)
+            else:
                 self.auto_preview_quiet = self.preview_generation + 1   # its failure is shown in the 3D area, not a dialog
                 action()
         self.auto_preview_after = self.root.after(AUTO_PREVIEW_DELAY, run)

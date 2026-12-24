@@ -87,6 +87,8 @@ def is_model_glb(glb):
     except (struct.error, ValueError, UnicodeError):
         return False
     if source_of(doc) is not None:return True
+    from . import bone_names
+    bone_names.to_numbered(doc)
     names = [node.get('name', '') for node in doc.get('nodes', []) if isinstance(node, dict)]
     return bool(doc.get('skins')) and any(str(n).startswith('model_000') for n in names)
 

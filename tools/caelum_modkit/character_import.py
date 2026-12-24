@@ -29,12 +29,15 @@ COMPONENT = {5126: ("f", 4), 5125: ("I", 4), 5123: ("H", 2), 5121: ("B", 1), 512
 WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
 
-def parse_glb(data, game_units=False):
-    """(gltf json, accessor reader, image reader) for a .glb."""
+def parse_glb(data, game_units=False, role="model"):
+    """(gltf json, accessor reader, image reader) for a .glb. Humanoid bones get their numbered names (bone_names), as
+    part role when the file does not say which part they are."""
     if data[:4] != b"glTF" or len(data) < 20:
         raise FormatError("Not a binary glTF (.glb) file")
     length = struct.unpack_from("<I", data, 12)[0]
     gltf = json.loads(data[20:20 + length])
+    from . import bone_names
+    bone_names.to_numbered(gltf, role)
     rest = 20 + length
     blob = b""
     if rest + 8 <= len(data):
@@ -242,6 +245,7 @@ def motion_edits(report, entry, assembly, gltf, accessor, kind="npc"):
     NPC's town motions (PlyMotionNpcTown.cpt). Animations of motions the character does not play are refused."""
     import struct as _struct
     from . import character_motion as cm, motion_catalog as mc, motion_import as mi, motion_writer as mw
+    from . import bone_names
     from .character_assembly import current
     animations = mi.file_animations(gltf, accessor)
     if not animations:
@@ -260,7 +264,8 @@ def motion_edits(report, entry, assembly, gltf, accessor, kind="npc"):
     for node in body["nodes"]:
         name = f"{role}_{node['index']:03d}"
         if name not in names:
-            return None, [], [f"the file lacks the bone {name}: animations need the exported skeleton"]
+            shown = bone_names.display(body["nodes"], node["index"]) or name
+            return None, [], [f"the file lacks the bone {shown}: animations need the exported skeleton"]
         joint_nodes.append(names[name])
     def rest_of(node):
         if "matrix" in node:

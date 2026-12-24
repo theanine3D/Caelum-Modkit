@@ -136,7 +136,7 @@ def model_bytes(report, project, row):
 
 def export_model(report, project, row, name, motions=None):
     """GLB bytes and a report of a custom model as the Story Character's normal export (character_gltf): one skinned
-    model on the body's bones (body_000 .. body_063), its own textures, the class motions when given. Edited in
+    model on the body's bones (named as in bone_names), its own textures, the class motions when given. Edited in
     Blender, the file imports back through plan() like any export. Materials are named custom_slot<N> (N: the slot
     in the model's own texture list), so the import gives them the body's default draw state rather than the state
     of an unrelated stock slot with the same number."""
@@ -224,12 +224,12 @@ def plan(report, characters, entry, glb, new_card=None):
     {'card', 'name', 'bml', 'file', 'triangles', 'materials', 'textures', 'notes', 'stock_triangles'}.
     new_card: the id of a NEW Story Character card the model is for; entry is then its base character (the skeleton
     and the draw states come from it) and the result is listed under the new card."""
-    from . import bml_archive, character_assembly, character_gltf, character_import as ci, npc_replacement as nr, textures
+    from . import bml_archive, bone_names, character_assembly, character_gltf, character_import as ci, npc_replacement as nr, textures
     from .catalog import resolve
     from .prop_replacement import build_gjtl, chunk
     card = card_of(entry)
     if card is None:raise FormatError('Only the 24 Story Characters can take a single custom model')
-    gltf, accessor, picture = ci.parse_glb(glb, game_units=True)
+    gltf, accessor, picture = ci.parse_glb(glb, game_units=True, role='body')
     with character_assembly.baseline(None):   # the stock character: the skeleton and draw states come from the disc
         assembly = character_assembly.assemble(report, entry)
     body = assembly['parts']['body']
@@ -263,7 +263,7 @@ def plan(report, characters, entry, glb, new_card=None):
             k = index
             while k is not None and not drawn.get(k):
                 parent = by_index[k]['parent'];k = body['nodes'][parent]['index'] if parent is not None else None
-            if k is None:raise FormatError(f'Bone body_{index:03d} has no drawn parent bone to carry its weights')
+            if k is None:raise FormatError(f'Bone {bone_names.display(body["nodes"], index)} has no drawn parent bone to carry its weights')
             moved_to[index] = k
         return moved_to[index]
 

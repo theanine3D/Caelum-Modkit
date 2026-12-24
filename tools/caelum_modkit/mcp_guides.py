@@ -223,6 +223,11 @@ Two kinds of import:
   also_changes and notes: report them to the user.
 - A named character's body and head are stored as seven proportion shapes; adding or removing faces there rebuilds
   all seven, and body + head + hair + cap must fit the game's load slot (refused when too big).
+- Bones have descriptive names (spine, spine.001, thigh.L, shin.L, foot.L, upper_arm.L, forearm.L, hand.L, neck, head;
+  attach_… = where the game hangs weapons, shields, mags, head and hair). Files with the numbered names of older exports
+  (body_028, model_028) import too; the names are converted automatically. Creatures with arms and
+  legs (Booma, Rappy, Hildebear, Sinow, Dubchic, Gibbon, Belra, Delsaber families) are named the same way, with jaw, tail,
+  crest and so on where they have them; other creatures and the walking mekas keep model_NNN.
 - Animations use 24 frames per second. Animations missing from the file leave the motions as they are;
   include_animations: false ignores the file's animations.
 
