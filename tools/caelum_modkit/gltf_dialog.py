@@ -7,7 +7,7 @@ and file name."""
 import os
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, ttk
+from tkinter import filedialog, messagebox, ttk
 
 LABEL = 'Include animations (if found)'
 
@@ -27,9 +27,10 @@ MATERIAL_TIP = ("Copies a Python script for Blender (4.2 or newer) to the clipbo
                 "press Run Script. It sets every material up the way the game draws it: transparency, glow (additive) and "
                 "full-bright (unlit) parts, vertex colours multiplied onto the texture, cut-outs, both sides visible. For a "
                 "scene it also sets the World colour to the scene's ambient light. It reads the Modkit's custom properties "
-                "(caelum_render on each material, caelum_ambient on the sun), changes nothing else, and is safe to run "
+                "(caelum_render on each material, caelum_ambient on the sun) and is safe to run "
                 "again after importing more files. Scrolling and flipbook textures are animated with drivers on the "
-                "scene's current frame, so they play back without keyframes.")
+                "scene's current frame, so they play back without keyframes. It also repairs the shading once per mesh: "
+                "it clears the custom normals, merges vertices by distance (0.0001 m) and recalculates the normals.")
 REIMPORT_TIP = ("Copies a Python script for Blender (4.2 or newer) that prepares a scene for this import: run it in the Scripting "
                 "workspace before exporting the .glb for the Modkit (File > Export > glTF 2.0, Include > Custom "
                 "Properties on). It reads how each material is set up in Blender (transparency, glow, full-bright "
@@ -49,6 +50,90 @@ def material_script():
 def reimport_script():
     """The Blender reimport-properties script (blender_reimport_props.py beside this file), as text."""
     return (Path(__file__).with_name('blender_reimport_props.py')).read_text(encoding='utf-8')
+
+
+def valid_folder(text):
+    """True when `text` is the full path of a folder, or of one that can be made in an existing folder."""
+    text = (text or '').strip()
+    if not text or not os.path.isabs(text):return False
+    path = Path(text)
+    return path.is_dir() or not path.exists() and path.parent.is_dir()
+
+
+def script_button(window, frame, buttons, mode):
+    """Copy Material Fix Script (export) or Copy Reimport Script (import), with its "copied" line under the buttons."""
+    from . import uistate
+    copied = ttk.Label(frame, foreground='#2a6a2a');copied.grid(row=6, column=0, columnspan=3, sticky='e', pady=(6, 0))
+    def copy(text, what):
+        window.clipboard_clear();window.clipboard_append(text);window.update()
+        copied.configure(text=what + ' copied: paste it in Blender\'s Text Editor and Run Script')
+    if mode == 'save':
+        button = ttk.Button(buttons, text='Copy Material Fix Script', command=lambda: copy(material_script(), 'Material fix script'))
+        uistate.tooltip(button, MATERIAL_TIP)
+    else:   # import: the script that prepares a Blender scene for it
+        button = ttk.Button(buttons, text='Copy Reimport Script', command=lambda: copy(reimport_script(), 'Reimport script'))
+        uistate.tooltip(button, REIMPORT_TIP)
+    button.pack(side='left', padx=(18, 0))
+    window.copy_buttons = [button]
+
+
+def show(root, window, entry):
+    """Place the dialog over the main window and wait until it closes."""
+    window.update_idletasks()
+    try:
+        window.geometry(f'+{root.winfo_rootx() + 80}+{root.winfo_rooty() + 80}')
+        window.grab_set()
+    except tk.TclError:
+        pass
+    entry.focus_set()
+    window.wait_window()
+
+
+def ask_folder(root, title, names, suggestion='', include=True, available=True):
+    """(folder, include_animations) for an export of several models, or None when cancelled. names: the files it will
+    write; when the folder has some of them already, Export asks before replacing them. suggestion: the folder the field
+    starts with (the last one used). available=False greys the checkbox out (scenes: their animations always come)."""
+    window = tk.Toplevel(root)
+    window.title(title);window.transient(root);window.resizable(True, False)
+    frame = ttk.Frame(window, padding=14);frame.pack(fill='both', expand=True)
+    frame.columnconfigure(1, weight=1)
+    path = tk.StringVar(value=suggestion);animations = tk.BooleanVar(value=bool(include and available))
+    result = {}
+    ttk.Label(frame, text='Folder:').grid(row=0, column=0, sticky='w')
+    entry = ttk.Entry(frame, textvariable=path, width=60);entry.grid(row=0, column=1, sticky='ew', padx=6)
+    hint = ttk.Label(frame, foreground='#555');hint.grid(row=1, column=1, sticky='w', pady=(4, 0))
+
+    def browse():
+        chosen = filedialog.askdirectory(parent=window, title=title, mustexist=False,
+                                         **({'initialdir': path.get().strip()} if os.path.isdir(path.get().strip()) else {}))
+        if chosen:path.set(str(Path(chosen)))
+    ttk.Button(frame, text='Browse…', command=browse).grid(row=0, column=2)
+    check = ttk.Checkbutton(frame, text=LABEL, variable=animations);check.grid(row=2, column=1, sticky='w', pady=(10, 0))
+    if not available:check.state(['disabled'])
+    ttk.Label(frame, foreground='#555', wraplength=520, justify='left', text=(
+        'Each model is saved as its own .glb file, named after the model.')).grid(row=3, column=1, sticky='w', pady=(4, 0))
+    buttons = ttk.Frame(frame);buttons.grid(row=4, column=0, columnspan=3, sticky='e', pady=(14, 0))
+
+    def accept():
+        text = path.get().strip()
+        if not valid_folder(text):return
+        there = [name for name in names if (Path(text) / name).exists()]
+        if there and not messagebox.askokcancel(title, f'{len(there)} of the {len(names)} files are already in this folder and will be replaced.',
+                                                parent=window):
+            return
+        result['value'] = (text, animations.get());window.destroy()
+    action = ttk.Button(buttons, text='Export', command=accept);action.pack(side='left', padx=(0, 6))
+    ttk.Button(buttons, text='Cancel', command=window.destroy).pack(side='left')
+    script_button(window, frame, buttons, 'save')
+
+    def update(*_):
+        ok = valid_folder(path.get())
+        action.state(['!disabled'] if ok else ['disabled'])
+        hint.configure(text=f'Saves {len(names)} files to this folder' if ok else 'Choose a folder with Browse…')
+    path.trace_add('write', update);update()
+    window.bind('<Return>', lambda e: accept());window.bind('<Escape>', lambda e: window.destroy())
+    show(root, window, entry)
+    return result.get('value')
 
 
 def ask(root, title, mode, suggestion='', include=True, available=True, note=''):
@@ -101,20 +186,7 @@ def ask(root, title, mode, suggestion='', include=True, available=True, note='')
     action = ttk.Button(buttons, text='Export' if mode == 'save' else 'Import', command=accept)
     action.pack(side='left', padx=(0, 6))
     ttk.Button(buttons, text='Cancel', command=window.destroy).pack(side='left')
-    copied = ttk.Label(frame, foreground='#2a6a2a');copied.grid(row=6, column=0, columnspan=3, sticky='e', pady=(6, 0))
-    def copy(text, what):
-        window.clipboard_clear();window.clipboard_append(text);window.update()
-        copied.configure(text=what + ' copied: paste it in Blender\'s Text Editor and Run Script')
-    from . import uistate
-    if mode == 'save':
-        fix = ttk.Button(buttons, text='Copy Material Fix Script', command=lambda: copy(material_script(), 'Material fix script'))
-        fix.pack(side='left', padx=(18, 0))
-        uistate.tooltip(fix, MATERIAL_TIP)
-    else:   # import: the script that prepares a Blender scene for it
-        back = ttk.Button(buttons, text='Copy Reimport Script', command=lambda: copy(reimport_script(), 'Reimport script'))
-        back.pack(side='left', padx=(18, 0))
-        uistate.tooltip(back, REIMPORT_TIP)
-    window.copy_buttons = [fix] if mode == 'save' else [back]
+    script_button(window, frame, buttons, mode)
 
     def update(*_):
         ok = valid(mode, path.get())
@@ -128,12 +200,5 @@ def ask(root, title, mode, suggestion='', include=True, available=True, note='')
             hint.configure(text='Choose the file with Browse…')
     path.trace_add('write', update);update()
     window.bind('<Return>', lambda e: accept());window.bind('<Escape>', lambda e: window.destroy())
-    window.update_idletasks()
-    try:
-        window.geometry(f'+{root.winfo_rootx() + 80}+{root.winfo_rooty() + 80}')
-        window.grab_set()
-    except tk.TclError:
-        pass
-    entry.focus_set()
-    window.wait_window()
+    show(root, window, entry)
     return result.get('value')

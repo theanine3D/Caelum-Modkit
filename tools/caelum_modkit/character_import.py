@@ -101,9 +101,9 @@ UV_TOLERANCE = 1e-3
 
 
 def plain_material(gltf, prim):
-    """The texture slot's material name of a primitive. A slot drawn with several wraps has several materials
-    (character_gltf.material_wraps), compared as one: older exports have a single one, and the native strips keep the
-    wrap either way."""
+    """The texture slot's material name of a primitive. A slot drawn in several ways (wrap, blending, lighting) has
+    several materials (character_gltf.material_draws), compared as one: older exports have a single one, and the native
+    strips keep how they are drawn either way."""
     from .model_export import unsplit_name
     return unsplit_name(gltf["materials"][prim["material"]]["name"]) if "material" in prim else None
 
@@ -454,7 +454,10 @@ def _plan(report, characters, glb, selected=None, project=None, animations=True)
             refusals.append("the file lacks _CAELUM_SLOT vertex ids or the Shape 1..Shape 6 keys (in Blender's glTF "
                             "export, tick Include > Attributes and Shape Keys)")
         else:
-            mine_t, stock_t = by_topology(mine_slots), by_topology(slot_triangles(base, base_accessor))
+            stock_slots = slot_triangles(base, base_accessor)
+            if recalculated(gltf):
+                mine_slots = native_winding(mine_slots, stock_slots)
+            mine_t, stock_t = by_topology(mine_slots), by_topology(stock_slots)
             if {k: len(v) for k, v in mine_t.items()} != {k: len(v) for k, v in stock_t.items()}:
                 # Triangles added or removed: parts written again; body / head with all seven shapes (one layout).
                 files, geo_refusals, counts = rebuild_edits(report, characters, assembly, gltf, accessor, table, scale, entry=entry)
@@ -664,6 +667,37 @@ def by_topology(shapes):
     return keyed
 
 
+def recalculated(gltf):
+    """Whether the Blender Material Fix Script recalculated the character's normals (its mesh custom property)."""
+    return any((mesh.get("extras") or {}).get("caelum_normals") for mesh in gltf.get("meshes", []))
+
+
+def native_winding(shapes, stock):
+    """The Material Fix Script turns faces to agree with their neighbours. That is no edit (the game draws both sides):
+    a triangle that is only a stock triangle turned over gets the stock order back."""
+    import collections
+    left = collections.Counter({key: len(tris) for key, tris in by_topology(stock).items()})
+    out = {}
+    for name, tris in shapes.items():
+        rows, turned = [], []
+        for t in tris:
+            key = next(iter(by_topology({name: [t]})))
+            if left[key] > 0:
+                left[key] -= 1
+                rows.append(t)
+            else:
+                turned.append(t)
+        for t in turned:
+            back = (t[0], t[2], t[1])
+            key = next(iter(by_topology({name: [back]})))
+            if left[key] > 0:
+                left[key] -= 1
+                t = back
+            rows.append(t)
+        out[name] = rows
+    return out
+
+
 def njcm_offset(data):
     """File offset of the NJCM payload (the walk bml.iter_chunks does)."""
     pos = 0
@@ -782,6 +816,8 @@ def geometry_edits(report, characters, assembly, base, base_accessor, gltf, acce
     mine, stock = slot_triangles(gltf, accessor), slot_triangles(base, base_accessor)
     if mine is None:
         return None, [], {}
+    if recalculated(gltf):
+        mine = native_winding(mine, stock)
     mine_t, stock_t = by_topology(mine), by_topology(stock)
     if {k: len(v) for k, v in mine_t.items()} != {k: len(v) for k, v in stock_t.items()}:
         # Triangles added, removed or reconnected: the parts whose geometry differs are written again whole.
@@ -941,20 +977,37 @@ def rebuild_edits(report, characters, assembly, gltf, accessor, table, scale, en
     states, origins, draw_nodes = [], {}, []
     _, stock_tris, stock_materials = character_gltf.collect(assembly, origins, states, draw_nodes)
     stock_state, common, stock_shapes, stock_node, material_nodes = {}, {}, {}, {}, {}
-    stock_order, material_last = {}, {}
+    stock_order, material_last, stock_corners = {}, {}, {}
     split = character_gltf.triangle_names(stock_tris, stock_materials)
     for position, (((role, slot), corners), state, drawer, own) in enumerate(zip(stock_tris, states, draw_nodes, split)):
         name = f"{role}_slot{slot}"
-        if own != name:   # one wrap of a slot drawn with several: new faces of that material take its draw state
+        if own != name:   # one look of a slot drawn in several ways: new faces of that material take its draw state
             common.setdefault(own, collections.Counter())[state] += 1
         stock_order.setdefault((role, tuple(sorted(c[5][0] for c in corners))), position)
         material_last[name] = position
+        stock_corners.setdefault((role, tuple(sorted(c[5][0] for c in corners))), corners)
         stock_state[(role, tuple(sorted(c[5][0] for c in corners)))] = state
         stock_node[(role, tuple(sorted(c[5][0] for c in corners)))] = drawer
         material_nodes.setdefault(name, collections.Counter())[drawer] += 1
         common.setdefault(name, collections.Counter())[state] += 1
         stock_shapes.setdefault(name, []).append(tuple((c[0], c[2]) for c in corners))
     from .model_export import unsplit_name
+    if recalculated(gltf):
+        # Untouched triangles of a cleaned mesh (Material Fix Script) keep the game's own normals and winding.
+        for name, tris in mine.items():
+            role = material_role(name)
+            for k, t in enumerate(tris):
+                rows = [table.get(c["slot"]) for c in t]
+                if any(row is None or row["part"] != role for row in rows):
+                    continue
+                at = {row["generation"]: i for i, row in enumerate(rows)}
+                native = stock_corners.get((role, tuple(sorted(at))))
+                if native is None or len(at) != 3:
+                    continue
+                order = [at[c[5][0]] for c in native]
+                if all(max(abs(a - b) for a, b in zip(t[i]["position"], c[0])) <= POSITION_TOLERANCE * scale
+                       for i, c in zip(order, native)):
+                    tris[k] = [dict(t[i], normal=tuple(c[1]) if c[1] else t[i]["normal"]) for i, c in zip(order, native)]
     shapes = {}
     for name, tris in mine.items():
         shapes.setdefault(unsplit_name(name), []).extend(tuple((c["position"], c["uv"]) for c in t) for t in tris)

@@ -128,9 +128,77 @@ def split_name(name, wraps, index):
     return name if index == 0 else name + "_" + "_".join(WRAP_NAMES.get(w, "repeat") for w in wraps[index])
 
 
+# The words draw_suffix adds, after a name the Modkit gives (an artist's own "eye_additive" keeps its name).
+LOOK_SUFFIX = re.compile(r"^(.*(?:_slot(?:\d+|None)|texture_\d+))"
+                         r"((?:_(?:opaque|alpha|additive|multiply|custom|lit|unlit|vertexcolor|materialcolor|envmap|uvmap))+(?:_\d+)?)$")
+
+
+def unsplit_look(name):
+    """(name without wrap and look suffix, name without the wrap suffix only)."""
+    plain = WRAP_SUFFIX.sub("", name)
+    found = LOOK_SUFFIX.match(plain)
+    return (found[1] if found else plain), plain
+
+
 def unsplit_name(name):
-    """The plain name of a split_name (files exported before the split have only those)."""
-    return WRAP_SUFFIX.sub("", name) if isinstance(name, str) else name
+    """The plain name of a split material (files exported before the split have only those)."""
+    return unsplit_look(name)[0] if isinstance(name, str) else name
+
+
+def look_of(render):
+    """What makes a face need a material of its own, from its render state (ninja_reader.stamped): (GX source and
+    destination factor or None when opaque, lit, vertex colours, environment map). The material colour is not in it: it
+    varies by a few steps within most textures, and the most common one is written."""
+    if render is None:
+        return None
+    on, src, dst = render[3:6]
+    return (None if blend_class(on, src, dst) == "opaque" else (src, dst), bool(render[1]), bool(render[2]),
+            bool(len(render) > 8 and render[8]))
+
+
+def draw_suffix(look, main):
+    """The words that tell a look from the texture's main one: "_additive_unlit"."""
+    if look is None or main is None or look == main:
+        return ""
+    out = []
+    if look[0] != main[0]:
+        out.append("opaque" if look[0] is None else blend_class(True, *look[0]))
+    for at, yes, no in ((1, "lit", "unlit"), (2, "vertexcolor", "materialcolor"), (3, "envmap", "uvmap")):
+        if look[at] != main[at]:
+            out.append(yes if look[at] else no)
+    return "_" + "_".join(out)
+
+
+def split_draws(faces, first):
+    """The materials one texture needs: [(name suffix, wrap, look)]. The game sets blending, lighting and wrap with each
+    strip, a glTF material has one of each. faces: (wrap, reach, look) each; first(faces) gives the wrap of the material
+    that keeps the plain name. The look most faces have comes first; within a look the wraps split as split_wraps says."""
+    from collections import Counter
+    order = [look for look, _ in Counter(f[2] for f in faces).most_common()] or [None]
+    out, names = [], set()
+    for look in order:
+        own = [f[:2] for f in faces if f[2] == look]
+        wraps = split_wraps(first(own), own)
+        base = draw_suffix(look, order[0])
+        number = 2
+        while look != order[0] and base in names:   # two blends of one class
+            base = f"{draw_suffix(look, order[0])}_{number}";number += 1
+        names.add(base)
+        out += [(split_name(base, wraps, i), wrap, look) for i, wrap in enumerate(wraps)]
+    return out
+
+
+def draw_index(draws, wrap, reach, look):
+    """Index of the material (split_draws) that draws a face, or None."""
+    own = [i for i, draw in enumerate(draws) if draw[2] == look]
+    at = wrap_index([draws[i][1] for i in own], wrap, reach)
+    return None if at is None else own[at]
+
+
+def renders_like(counts, look):
+    """The render states (a Counter) with this look, for render_extras; all of them when none has it."""
+    from collections import Counter
+    return Counter({s: n for s, n in (counts or {}).items() if look_of(s) == look}) or counts
 
 
 def agrees_with_normals(corners):
@@ -226,6 +294,7 @@ class Groups:
         # blend on, source, destination, ...), else None
         group.setdefault("blend", []).append((render[4], render[5]) if render is not None and render[3] else None)
         group.setdefault("reach", []).append(uv_reach(corners))
+        group.setdefault("looks", []).append(look_of(render))
         for corner in corners:
             index = group["keys"].get(corner)
             if index is None:
@@ -391,24 +460,29 @@ def write_glb(groups, textures, name, assembly=None, provenance=None, material_e
         accessors.append(entry)
         return len(accessors)-1
 
-    material_of, wraps_of, image_of = {}, {}, {}   # (texture, wrap index) -> material; texture -> its wraps; -> its image
+    material_of, draws_of, image_of = {}, {}, {}   # (texture, index) -> material; texture -> split_draws; -> its image
     samplers = []
     every = groups   # a scene's whole set (scene_parts passes all_groups): materials are shared by its parts
     def primitives(groups):
         meshes_primitives = []
         for texture in sorted(groups.by_texture, key=lambda t: (t is None, t if t is not None else 0)):
             local = groups.by_texture[texture]
-            if texture not in wraps_of:
-                whole = every.by_texture.get(texture, local)
-                faces = list(zip(whole.get("wraps") or [wrap_of(texture)], whole.get("reach") or []))
-                wraps_of[texture] = [(1, 1)] if texture is None else \
-                    split_wraps(material_wrap(whole.get("wraps") or [wrap_of(texture)], whole.get("reach") or []), faces)
-            # The material of each face (a texture drawn with several wraps has one per wrap: split_wraps)
+            def faces_of(group):
+                return list(zip(group.get("wraps") or [], group.get("reach") or [], group.get("looks") or []))
+            if texture not in draws_of:
+                draws_of[texture] = [("", (1, 1), None)] if texture is None else split_draws(
+                    faces_of(every.by_texture.get(texture, local)),
+                    lambda own: material_wrap([w for w, _ in own], [r for _, r in own]) if own else wrap_of(texture))
+            # The material of each face (a texture drawn in several ways has one per way: split_draws)
             choice = []
-            for wrap, reach in zip(local.get("wraps") or [], local.get("reach") or []) if texture is not None else ():
-                index = wrap_index(wraps_of[texture], wrap, reach)
+            for wrap, reach, look in faces_of(local) if texture is not None else ():
+                index = draw_index(draws_of[texture], wrap, reach, look)
                 if index is None:   # a face the whole set dropped as another object's double
-                    index = len(wraps_of[texture]);wraps_of[texture].append(wrap)
+                    draws = draws_of[texture];index = len(draws)
+                    suffix = draw_suffix(look, draws[0][2])
+                    if any(d[2] == look for d in draws) or suffix in {d[0] for d in draws}:
+                        suffix = split_name(suffix, {1: wrap}, 1)
+                    draws.append((suffix, wrap, look))
                 choice.append(index)
             for index in sorted(set(choice)) or [0]:
                 add_primitive(meshes_primitives, groups, texture, index, material_for(groups, texture, index),
@@ -428,16 +502,16 @@ def write_glb(groups, textures, name, assembly=None, provenance=None, material_e
     def material_for(groups, texture, index):
             key = (texture, index)
             if key not in material_of:
-                wrap = wraps_of[texture][index]
+                suffix, wrap, look = draws_of[texture][index]
                 plain = f"texture_{texture}" if texture is not None else "untextured"
-                material = {"name": split_name(plain, wraps_of[texture], index), "doubleSided": True,
+                material = {"name": plain + suffix, "doubleSided": True,
                             "pbrMetallicRoughness": {"metallicFactor": 0.0, "roughnessFactor": 1.0}}
                 if assembly is not None:
                     material['extras']={'caelum_texture_index':texture if texture is not None else -1}
                     material['extras'].update((material_extras or {}).get(texture,{}))
                 if texture is not None:
                     material.setdefault('extras', {})['caelum_wrap'] = list(wrap)
-                    render = render_extras(getattr(every, "renders", {}).get(texture) or getattr(groups, "renders", {}).get(texture))
+                    render = render_extras(renders_like(getattr(every, "renders", {}).get(texture) or getattr(groups, "renders", {}).get(texture), look))
                     if render is not None:
                         material['extras']['caelum_render'] = render
                 image = textures.get(texture)

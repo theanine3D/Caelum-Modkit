@@ -122,6 +122,8 @@ workspace > New text > paste > Run Script; both are safe to run again):
 • Copy Material Fix Script (export windows), after importing a Modkit GLB: every
   material looks as it does in game (glow, transparency, full-bright parts, vertex
   colours); scrolling and flipbook textures play, driven by the current frame.
+  It also repairs the shading of each mesh once: clears the custom normals, merges
+  vertices by distance and recalculates the normals. The file can still be imported.
 • Copy Reimport Script (import windows), before exporting for the
   Modkit: reads each material's shader and writes the custom properties the import
   uses: caelum_render (blend: opaque, cut-out where the texture alpha is a hard step
@@ -1048,6 +1050,12 @@ PLUS_NOTE = ("\n\nEPISODE III PLUS\nFile → Convert Plus Mod… turns the files
              "caelum_game_rules.txt; the original game ignores them.")
 
 
+MULTI_EXPORT_NOTE = """
+
+EXPORTING SEVERAL MODELS
+Select several rows: Ctrl+click adds or removes one, Shift+click selects a range, and Ctrl+A selects every model in the open groups (use the search to narrow the list first). Export then shows Selected Models as glTF…, which saves each one as its own .glb file in a folder you choose, the same file its own export makes. A window shows the progress; Cancel stops after the current model. Files of the same name in that folder are replaced after you confirm. The preview and details follow the row you added last; to import, replace or edit, select a single row."""
+
+
 def text_for(tab):
     viewport = ''
     if tab in ('Scenes','Characters','NPCs','Creatures','Items'):
@@ -1059,7 +1067,7 @@ def text_for(tab):
     # paragraphs (then lines), so a help text built from several texts, or one paragraph changed later, still shows
     # the translations the tables hold.
     from .i18n import tr_text as tr
-    return (tr(HELP.get(tab, VIEW_ONLY)) + (tr(CITY_NOTE) if tab == 'Scenes' else '') + (tr(CHARACTER_NOTE) if tab == 'Characters' else '') + (tr(SOUND_NOTE) + tr(JUKEBOX_NOTE) if tab == 'Audio' else '') + tr(viewport) + (tr(FLY_NOTE) if tab == 'Scenes' else '') + "\n\n" + tr("PROJECTS AND PACKS") + "\n" + tr(GENERAL) + tr(ONLINE) + tr(PLUS_NOTE)
+    return (tr(HELP.get(tab, VIEW_ONLY)) + (tr(CITY_NOTE) if tab == 'Scenes' else '') + (tr(CHARACTER_NOTE) if tab == 'Characters' else '') + (tr(SOUND_NOTE) + tr(JUKEBOX_NOTE) if tab == 'Audio' else '') + tr(viewport) + (tr(MULTI_EXPORT_NOTE) if tab in ('Scenes', 'Characters', 'NPCs', 'Creatures', 'Items', 'Props') else '') + (tr(FLY_NOTE) if tab == 'Scenes' else '') + "\n\n" + tr("PROJECTS AND PACKS") + "\n" + tr(GENERAL) + tr(ONLINE) + tr(PLUS_NOTE)
             + "\n\n" + tr(LANGUAGE_NOTE))
 
 

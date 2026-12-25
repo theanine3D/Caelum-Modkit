@@ -156,27 +156,32 @@ def collect(assembly, origins=None, states=None, draw_nodes=None, renders=None):
     return joints, triangles, materials
 
 
-def material_wraps(triangles, materials):
-    """({material key: its wraps}, [index into them per triangle]). The game sets the wrap with each texture command, so
-    faces of one texture slot can need several: those become materials of their own (model_export.split_wraps). collect's
-    triangles carry their own texture command's wrap in their key; the slot's first one names the plain material."""
-    from .model_export import split_wraps, uv_reach, wrap_index, wrap_of
+def material_draws(triangles, materials):
+    """({material key: its model_export.split_draws}, [index into them per triangle]). The game sets wrap, blending and
+    lighting with each strip, so faces of one texture slot can need several materials. collect's triangles carry their
+    own strip's wrap and render state in their key; the slot's first wrap names the plain material."""
+    from .model_export import draw_index, look_of, split_draws, uv_reach, wrap_of
     first = {key: wrap_of(key[1]) for key in materials}
     faces, rows = {key: [] for key in materials}, []
     for key, corners in triangles:
-        face = (wrap_of(key[1]), uv_reach(corners) if key[1] is not None else (False, False))
+        face = (wrap_of(key[1]), uv_reach(corners) if key[1] is not None else (False, False),
+                look_of(getattr(key[1], "render", None)))
         rows.append((key, face))
         if len({c[0] for c in corners}) == 3:
             faces[key].append(face)
-    wraps = {key: split_wraps(first[key], faces[key]) for key in materials}
-    return wraps, [wrap_index(wraps[key], *face) or 0 for key, face in rows]
+    draws = {}
+    for key in materials:
+        # The plain material keeps the wrap of the slot's first texture command (asked for first); another look
+        # starts from its own first one.
+        asked = iter([first[key]])
+        draws[key] = split_draws(faces[key], lambda own: next(asked, own[0][0] if own else first[key]))
+    return draws, [draw_index(draws[key], *face) or 0 for key, face in rows]
 
 
 def triangle_names(triangles, materials):
     """The exported material name of each of collect's triangles."""
-    from .model_export import split_name
-    wraps, picked = material_wraps(triangles, materials)
-    return [split_name(f"{key[0]}_slot{key[1]}", wraps[key], index) for (key, _), index in zip(triangles, picked)]
+    draws, picked = material_draws(triangles, materials)
+    return [f"{key[0]}_slot{key[1]}{draws[key][index][0]}" for (key, _), index in zip(triangles, picked)]
 
 
 def texture_image(report, entry, banks):
@@ -279,7 +284,7 @@ def export(assembly, report, table=None, origins=None, shapes=None, shape_weight
     groups = {}
     weight_errors, max_influences, two_sided, seen = 0, 0, 0, set()
     slot_ids, origin_of = {}, {}
-    wraps, picked = material_wraps(triangles, materials)
+    draws, picked = material_draws(triangles, materials)
     for (key, corners), at in zip(triangles, picked):
         group = groups.setdefault((key, at), {"keys": {}, "vertices": [], "indices": []})
         positions = tuple(c[0] for c in corners)
@@ -321,11 +326,11 @@ def export(assembly, report, table=None, origins=None, shapes=None, shape_weight
                 table[slot_ids[origin]]["uvs"].setdefault(corner[2], set()).add((uv_at, uv_scale))
     sets = max(1, (max_influences + 3) // 4)
 
-    from .model_export import png, split_name
+    from .model_export import png, renders_like
     banks, images, textures_out, gltf_materials, primitives = {}, [], [], [], []
     samplers = []
     # A split slot's extra materials follow its plain one; one whose faces were all dropped as doubles is left out.
-    material_key = [(key, at) for key in sorted(materials, key=materials.get) for at in range(len(wraps[key]))
+    material_key = [(key, at) for key in sorted(materials, key=materials.get) for at in range(len(draws[key]))
                     if at == 0 or groups.get((key, at), {}).get("indices")]
     image_of = {}
     for key, at in material_key:
@@ -338,7 +343,8 @@ def export(assembly, report, table=None, origins=None, shapes=None, shape_weight
         factor = [struct.unpack(">f", struct.pack(">f", v * k))[0] for v in rgb] + [1.0]
         # Characters are drawn with culling off (Frame_End 800FC81C turns it off; cull-on draws switch it back).
         # A story model's parts (bm_cardplayer_*_parts.bml) mix windings, so viewers must show both sides of them.
-        material = {"name": split_name(f"{role}_slot{slot}", wraps[key], at), "doubleSided": bool(orient or part.get("story_model")),
+        suffix, wrap, look = draws[key][at]   # the wrap is the texture commands' (ninja_reader.Tex)
+        material = {"name": f"{role}_slot{slot}{suffix}", "doubleSided": bool(orient or part.get("story_model")),
                     "pbrMetallicRoughness": {"baseColorFactor": factor, "metallicFactor": 0.0, "roughnessFactor": 1.0},
                     "extras": {"part": role, "native_slot": slot, "texture": resource}}
         if slot in part.get("texture_images", {}):
@@ -349,11 +355,14 @@ def export(assembly, report, table=None, origins=None, shapes=None, shape_weight
             picture = texture_image(report, resource, banks)
         else:
             picture = None
-        wrap = wraps[key][at]   # the texture commands' wrap (ninja_reader.Tex)
         material["extras"]["caelum_wrap"] = list(wrap)
         from .model_export import render_extras
-        render = render_extras(renders.get(key))
+        render = render_extras(renders_like(renders.get(key), look))
         if render is not None:
+            if role == "hair" and "colour" in render:
+                # Hair is drawn in render mode 0x10 (port_Nj_EnvMapColourCmd; Episode I&II draw_colored_hair): the
+                # appearance's hair colour replaces the colour stored in the model, alpha included.
+                render["colour"], render["colour_set"] = [round(v, 4) for v in factor], True
             material["extras"]["caelum_render"] = render
         if picture is not None:
             if key not in image_of:

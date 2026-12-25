@@ -232,35 +232,6 @@ class PropsTab:
             return False
         return self.prop_motion_state(asset['id'])[1]
 
-    def export_prop_gltf(self, row):
-        """An animated prop on its node skeleton (prop_rig), with its motion when "Include animations" is ticked."""
-        from . import gltf_dialog, props, prop_rig
-        _, decodes, reason = self.prop_motion_state(row['model'])
-        title = props.title(self.report, row)
-        stem = ''.join(ch if ch.isalnum() or ch in '-_' else '_' for ch in self.report['assets'][row['model']]['name'].rsplit('.', 1)[0])
-        folder = Path(getattr(self, 'gltf_folder', None) or Path.home())
-        note = ('Exported on its node skeleton (bones model_000, …) in metres. With the box ticked its motion comes too, after a '
-                '"Rest pose" animation; model on the skeleton to replace it, and bring both back with Import → Model GLB….' if decodes else
-                f'Exported on its node skeleton in metres; its motion cannot be read yet ({reason}), so the file holds the rest pose.')
-        answer = gltf_dialog.ask(self.root, 'Export prop as glTF', 'save', str(folder / (stem + '.glb')),
-                                 include=getattr(self, 'include_animations', True) and decodes, available=decodes, note=note)
-        if not answer:
-            return
-        path, include = answer
-        if decodes:
-            self.include_animations = include
-        self.gltf_folder = str(Path(path).parent)
-        report, project = self.report, self.project
-        self.status.set(f'Exporting {title}…')
-        def work():
-            try:
-                glb, info = prop_rig.export(report, project, row, title, motions=include)
-                Path(path).write_bytes(glb)
-                self.events.put(('character_gltf', self.generation, (path, info)))
-            except Exception as error:
-                self.events.put(('gltf_error', self.generation, str(error)))
-        self.preview_pool.submit(work)
-
     def import_prop_motions(self):
         """Import Model GLB… on a chunk (.nj) prop, or a GX prop whose model is unchanged: the edited motion of an animated
         prop back into its motion member (one Undo step)."""

@@ -138,8 +138,14 @@ def plan(report, characters, npc, glb, reader, check_source=True):
     part = assembly['parts']['model']
     # Stock draw states, per texture slot and overall.
     states, origins, draw_nodes = [], {}, []
-    _, stock_tris, _ = character_gltf.collect(assembly, origins, states, draw_nodes)
+    _, stock_tris, stock_materials = character_gltf.collect(assembly, origins, states, draw_nodes)
     by_slot, overall, slot_nodes, node_textured = {}, collections.Counter(), {}, {}
+    # Per exported material (a slot drawn blended and opaque, lit and unlit... has one for each; the wrap comes from the
+    # GLB): its nodes and the states each used there.
+    from .model_export import unsplit_look
+    look_nodes = {}
+    for name, state, node in zip(character_gltf.triangle_names(stock_tris, stock_materials), states, draw_nodes):
+        look_nodes.setdefault(unsplit_look(name)[1], {}).setdefault(node, collections.Counter())[state] += 1
     for ((role, slot), _), state, node in zip(stock_tris, states, draw_nodes):
         by_slot.setdefault(slot, collections.Counter())[state] += 1;overall[state] += 1
         # Per texture slot, the nodes whose own lists drew it and the state each used there: a triangle is drawn
@@ -186,12 +192,17 @@ def plan(report, characters, npc, glb, reader, check_source=True):
         return moved_to[index]
     from .model_export import unsplit_name
     new_textures, numbers, notes, tris = [], {}, [], []
+    # A file exported before that split has only the plain materials: those take any state of their slot.
+    looks = {unsplit_look(n) for n in by_name if isinstance(n, str)}
+    split_slots = {plain for plain, own in looks if own != plain and own in look_nodes}
     for name, triangles in mine.items():
         material = by_name.get(name) or {}
         ref = (material.get('pbrMetallicRoughness') or {}).get('baseColorTexture')
         slot_name = unsplit_name(name) or ''   # a slot drawn with several wraps has several materials; each brings its wrap
         stock_slot = int(slot_name[len('model_slot'):]) if slot_name.startswith('model_slot') and slot_name[len('model_slot'):].isdigit() else None
-        base = (by_slot.get(stock_slot) or textured).most_common(1)[0][0]
+        own_nodes = look_nodes.get(unsplit_look(name)[1]) if slot_name in split_slots else None
+        nodes_here = own_nodes or slot_nodes.get(stock_slot) or {}
+        base = (sum(own_nodes.values(), collections.Counter()) if own_nodes else by_slot.get(stock_slot) or textured).most_common(1)[0][0]
         if base[0] is None:base = textured.most_common(1)[0][0]
         wrap = sampler_wrap(gltf, ref) if ref is not None else None   # Blender's Image Texture extension → wrap bits
         untextured = False
@@ -215,7 +226,7 @@ def plan(report, characters, npc, glb, reader, check_source=True):
             candidates = {node: c.most_common(1)[0][0] for node, c in (slot_nodes.get(None) or {}).items()}
             plain = by_slot[None].most_common(1)[0][0]
         else:
-            candidates = {node: c.most_common(1)[0][0] for node, c in (slot_nodes.get(stock_slot) or {}).items() if c.most_common(1)[0][0][0] is not None}
+            candidates = {node: c.most_common(1)[0][0] for node, c in nodes_here.items() if c.most_common(1)[0][0][0] is not None}
             if not candidates:candidates = {node: c.most_common(1)[0][0] for node, c in node_textured.items()}
         ranked = sorted(candidates, key=order.get)
         for t in triangles:

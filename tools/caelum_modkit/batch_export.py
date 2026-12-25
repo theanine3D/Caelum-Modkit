@@ -48,7 +48,9 @@ import threading
 from pathlib import Path, PurePosixPath
 
 CARDS, MUSIC, TEXTURES = 'cards', 'music', 'textures'
-TITLES = {CARDS: 'Export All Card Artwork', MUSIC: 'Export All Music Tracks', TEXTURES: 'Export All Textures'}
+MODELS = 'models'   # the selected models of a tab (gltf_exports.export_selected brings its own run)
+TITLES = {CARDS: 'Export All Card Artwork', MUSIC: 'Export All Music Tracks', TEXTURES: 'Export All Textures',
+          MODELS: 'Export selected models as glTF'}
 _RESERVED = {'CON', 'PRN', 'AUX', 'NUL', *(f'COM{i}' for i in range(1, 10)), *(f'LPT{i}' for i in range(1, 10))}
 
 
@@ -480,7 +482,7 @@ def export(kind, report, project, folder, progress=lambda done, total, name: Non
 
 def summary(kind, result, folder):
     """The text the window shows when the export ends."""
-    what = {CARDS: 'card pictures', MUSIC: 'music tracks', TEXTURES: 'textures'}[kind]
+    what = {CARDS: 'card pictures', MUSIC: 'music tracks', TEXTURES: 'textures', MODELS: 'models'}[kind]
     lines = [f'Exported {result["written"]} {what} to {folder}.' if not result['cancelled'] else
              f'Cancelled: {result["written"]} {what} were exported to {folder} before it stopped.']
     if kind == TEXTURES:
@@ -510,11 +512,13 @@ def summary(kind, result, folder):
 # ---- the window ----
 
 class BatchWindow:
-    """Progress bar, the file being written, Cancel; at the end the count of exported files and OK."""
-    def __init__(self, root, kind, report, project, folder, on_close=None):
+    """Progress bar, the file being written, Cancel; at the end the count of exported files and OK. run(progress, cancel)
+    -> result does the work (default: export of this kind)."""
+    def __init__(self, root, kind, report, project, folder, on_close=None, run=None):
         import tkinter as tk
         from tkinter import ttk
         self.kind, self.folder, self.on_close = kind, str(folder), on_close
+        self.run = run or (lambda progress, cancel: export(kind, report, project, folder, progress, cancel))
         self.window = window = tk.Toplevel(root)
         window.title(TITLES[kind])
         window.transient(root)
@@ -540,14 +544,13 @@ class BatchWindow:
         window.geometry(f'+{max(x, 0)}+{max(y, 0)}')
         self.events = queue.Queue()
         self.result = None
-        self.thread = threading.Thread(target=self._run, args=(report, project), daemon=True)
+        self.thread = threading.Thread(target=self._run, daemon=True)
         self.thread.start()
         window.after(50, self._poll)
 
-    def _run(self, report, project):
+    def _run(self):
         try:
-            result = export(self.kind, report, project, self.folder,
-                            lambda done, total, name: self.events.put(('progress', done, total, name)), self.cancel)
+            result = self.run(lambda done, total, name: self.events.put(('progress', done, total, name)), self.cancel)
             self.events.put(('done', result))
         except Exception as error:
             self.events.put(('error', str(error)))

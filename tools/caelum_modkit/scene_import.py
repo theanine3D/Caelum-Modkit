@@ -430,6 +430,45 @@ def same_triangle(actual,expected):
     return False
 
 
+def recalculated(doc,record):
+    """Whether the Blender Material Fix Script recalculated this mesh's normals (its mesh custom property)."""
+    node=record['node']
+    return 'mesh' in node and bool((doc['meshes'][node['mesh']].get('extras') or {}).get('caelum_normals'))
+
+
+def restore_facing(shapes,stock_shapes,identities=False):
+    """The Material Fix Script turns faces and replaces their normals for a clean look in Blender; neither is an edit.
+    Each triangle gets back the winding and normals of the native triangle it came from: the one with the same vertex
+    ids, else the same corners. A triangle without one is left as it is, for the comparison to judge."""
+    tolerance=interchange.POSITION_TOLERANCE;cell=tolerance*4;out={}
+    for slot,mine in shapes.items():
+        by=defaultdict(list);stock=stock_shapes.get(slot,[]);used=set()
+        def cells(t):return tuple(int(sum(c[0][i] for c in t)/3//cell) for i in range(3))
+        def ids(t):return tuple(sorted(c[1][-1] for c in t))
+        for n,t in enumerate(stock):by[ids(t) if identities else cells(t)].append(n)
+        def match(a,b):
+            """b's corner order in a's corners, or None"""
+            for order in ((0,1,2),(1,2,0),(2,0,1),(0,2,1),(2,1,0),(1,0,2)):
+                pairs=[(a[i],q) for i,q in zip(order,b)]
+                if identities:
+                    if all(p[1][-1]==q[1][-1] for p,q in pairs):return pairs
+                elif all(max(abs(x-y) for x,y in zip(p[0],q[0]))<=tolerance and
+                         max(abs(x-y) for x,y in zip(p[1][4:7],q[1][4:7]))<=.0001 for p,q in pairs):return pairs
+        rows=[]
+        for t in mine:
+            if identities:near=by.get(ids(t),())
+            else:
+                k=cells(t);near=[n for x in (-1,0,1) for y in (-1,0,1) for z in (-1,0,1) for n in by.get((k[0]+x,k[1]+y,k[2]+z),())]
+            found=None
+            for n in near:
+                if n in used:continue
+                found=match(t,stock[n])
+                if found:used.add(n);break
+            rows.append(tuple((p[0],q[1][:4]+p[1][4:]) for p,q in found) if found else t)
+        out[slot]=rows
+    return out
+
+
 def same_triangles(actual,expected):
     # Blender can merge a native front/back duplicate into one double-sided face.
     # Only orientations already present in the source are accepted, at most once.
@@ -513,6 +552,7 @@ def _plan(report,asset_id,data,reader):
             if mine['node']['extras'].get(key)!=value:raise FormatError('Scene source metadata changed: '+ident)
         if any(abs(mine['world'][i][j]-reference['world'][i][j])>(.002 if i==3 else .00001) for i in range(4) for j in range(4)):raise FormatError('Scene placement or transforms changed; native placement editing is not supported')
         shapes=triangles(doc,accessor,mine,bool(surface));stock_shapes=triangles(base,base_accessor,reference,bool(surface))
+        if recalculated(doc,mine):shapes=restore_facing(shapes,stock_shapes,bool(surface))
         if exchange:exchange.compare(shapes,stock_shapes,reference['world'])
         elif set(shapes)!=set(stock_shapes) or any(not same_triangles(shapes[k],stock_shapes[k]) for k in shapes):raise FormatError('Scene geometry changed; export with UV/color reimport enabled to edit surfaces')
     native,surface_changes,shared_users=exchange.finish() if exchange else (source,[],[])

@@ -246,11 +246,14 @@ def plan(report, characters, entry, glb, new_card=None):
     stock_file = stock_file[:njcm_at] + bytes(body['payload']) + stock_file[njcm_at + njcm_size:]
     # Stock draw states: per (part, texture slot), and the body's most used textured state as the default.
     states = []
-    _, stock_tris, _ = character_gltf.collect(assembly, {}, states)
+    _, stock_tris, stock_materials = character_gltf.collect(assembly, {}, states)
     by_material, body_textured = {}, collections.Counter()
-    for ((role, slot), _), state in zip(stock_tris, states):
+    from .model_export import unsplit_look
+    for ((role, slot), _), state, own in zip(stock_tris, states, character_gltf.triangle_names(stock_tris, stock_materials)):
         if state is None or state[0] is None:continue
         by_material.setdefault(f'{role}_slot{slot}', collections.Counter())[state] += 1
+        look = unsplit_look(own)[1]   # a slot's extra material for another blending or lighting (split_draws)
+        if look != f'{role}_slot{slot}':by_material.setdefault(look, collections.Counter())[state] += 1
         if role == 'body':body_textured[state] += 1
     if not body_textured:raise FormatError('The stock body draws no textured triangles to take a draw state from')
     default = body_textured.most_common(1)[0][0]
@@ -308,7 +311,8 @@ def plan(report, characters, entry, glb, new_card=None):
             texture, note = nr._texture(image, f'sc{card:03x}_{len(new_textures):02d}')
             numbers[key] = count + len(new_textures);new_textures.append(texture)
             if note:notes.append(note)
-        base = by_material[plain].most_common(1)[0][0] if by_material.get(plain) else default
+        states_here = by_material.get(unsplit_look(name)[1]) or by_material.get(plain)
+        base = states_here.most_common(1)[0][0] if states_here else default
         state = nr._with_texture(base, numbers[key], nr.sampler_wrap(gltf, ref))
         for t in triangles:
             corners = []

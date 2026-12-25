@@ -213,6 +213,7 @@ def plan(report,asset_id,data,reader):
             changed.append(ident);continue
         try:
             shapes=imp.triangles(doc,accessor,record,True);stock_shapes=imp.triangles(base,base_accessor,reference,True)
+            if imp.recalculated(doc,record):shapes=imp.restore_facing(shapes,stock_shapes,True)
             Exchange(source,asset['name'],scene.surface_data,positions=True,stock=source,normals=True).compare(shapes,stock_shapes,reference['world'])
         except FormatError:
             changed.append(ident);continue

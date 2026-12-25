@@ -20,6 +20,7 @@ from .table_sort import SortableTreeview
 from .props_tab import PropsTab
 from .cards_tab import CardsTab
 from .audio_tab import AudioTab, MUSIC_ACTIONS
+from .gltf_exports import GltfExports
 from . import VERSION
 from .catalog import CAPABILITIES, Cancelled, atomic_json, capabilities, resolve
 from .index_cache import load_index
@@ -246,7 +247,7 @@ def leftover_quest_list(data):
         return "No named entries (an empty Episode I/II list)"
     return f"{len(titles)} Episode I/II offline quests: " + ", ".join(titles[:12]) + (" …" if len(titles) > 12 else "")
 
-class Modkit(PropsTab, CardsTab, AudioTab):
+class Modkit(GltfExports, PropsTab, CardsTab, AudioTab):
     def __init__(self, root, disc=None, report=None):
         set_window_icon(root)
         # Finalize abandoned Tk cycles on the UI thread before new preview
@@ -461,6 +462,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         add_scrollbars(self.tree, vertical=scroll)
         self.tree.bind("<<TreeviewSelect>>", self.selection)
         self.tree.bind("<Double-Button-1>", self.tree_double_click)
+        self.tree.bind("<Control-a>", self.select_all_models)
         self.orbit = OrbitView(self.view_host)
         # BML preview: one model member at a time, stepped with these arrows (bml_members / bml_step)
         self.bml_bar = ttk.Frame(self.view_host, padding=(4, 2))
@@ -656,6 +658,9 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             uistate.tooltip(button, tip)
             self.actions.append({"name": name, "group": group, "order": order, "button": button,
                                  "applies": applies, "project": project, "files": files})
+        self.export_selected_button = ttk.Button(self.action_frame, text="Selected Models as glTF…", command=self.export_selected)
+        self.export_selected_count = None
+        uistate.tooltip(self.export_selected_button, "Export every selected model as its own .glb into a folder you choose")
         self.rename_lobby_button = ttk.Button(self.action_frame, text="Rename Lobby…", command=self.rename_lobby)
         self.delete_card_button = ttk.Button(self.action_frame, text="Delete Card", command=self.delete_custom_card)
         self.renumber_card_button = ttk.Button(self.action_frame, text="Change Card Number…", command=self.renumber_custom_card)
@@ -913,8 +918,14 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         asset = self.report["assets"][self.selected] if self.report and self.selected is not None else None
         busy = self.scanning
         visible, needs_project = [], False
+        if self.multi_targets:   # several rows: the folder export; what works on one asset waits for a single row
+            visible.append({"group": "Export", "order": 0, "button": self.export_selected_button})
+            if self.export_selected_count != len(self.multi_targets):
+                self.export_selected_count = len(self.multi_targets)
+                self.export_selected_button.configure(text=f"Selected Models as glTF… ({self.export_selected_count})")
+            uistate.set_enabled(self.export_selected_button, not busy)
         for action in self.action_tabs():
-            if category not in action["tabs"]:
+            if category not in action["tabs"] or self.multi_selected and action["group"] != "View":
                 continue
             needs_project = needs_project or action["project"]
             if action["name"] in CHARACTER_ACTIONS:
@@ -929,7 +940,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             visible.append(action)
             # Edit buttons stay usable without a project: pressing one offers to create it (with_project).
             uistate.set_enabled(action["button"], not busy)
-        if self.selected_lobby() is not None:
+        if not self.multi_selected and self.selected_lobby() is not None:
             visible.append({"group": "Edit", "order": 0, "button": self.rename_lobby_button})
             uistate.set_enabled(self.rename_lobby_button, not busy)
             needs_project = True
@@ -1507,10 +1518,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                             self.card_models_error = value[1]
                             self.status.set("Card models unavailable: " + value[1])
                         if self.category() in ("Creatures", "Items", "Cards"):
-                            chosen = self.tree.selection()   # keep the row the user picked meanwhile
-                            self.refresh()
-                            if chosen and self.tree.exists(chosen[0]):
-                                self.tree.selection_set(chosen[0]);self.tree.see(chosen[0]);self.selection()
+                            self.refresh_keeping_rows()
                     continue
                 if kind == "npc_quests":
                     key, data = value
@@ -1518,10 +1526,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                         self.npc_quests_building = None
                         self.npc_quests_key, self.npc_quests_cache = key, data
                         if self.category() == "NPCs":
-                            chosen = self.tree.selection()   # keep the row the user picked meanwhile
-                            self.refresh()
-                            if chosen and self.tree.exists(chosen[0]):
-                                self.tree.selection_set(chosen[0]);self.tree.see(chosen[0]);self.selection()
+                            self.refresh_keeping_rows()
                     continue
                 if kind in ("characters", "characters_error"):
                     if value[0] is self.report:
@@ -1679,10 +1684,20 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         finally:
             self.refresh_tab = None
 
+    def refresh_keeping_rows(self):
+        """refresh() after a catalog arrived, with the rows the user picked meanwhile still selected."""
+        rows, shown = self.tree.selection(), self.shown_row
+        self.refresh()
+        rows = [iid for iid in rows if self.tree.exists(iid)]
+        if rows:
+            self.shown_row = shown if shown in rows else rows[0]
+            self.tree.selection_set(rows);self.tree.see(self.shown_row);self.selection()
+
     def refresh_list(self):
         if not hasattr(self, "tree"):
             return
         self.imported_selection = None
+        self.selected_rows, self.shown_row, self.multi_selected, self.multi_targets = (), None, False, ()
         self.selected_card_row = None;self.selected_new_card = False
         self.root.after_idle(self.list_imported_files)
         self.root.after_idle(self.update_tree_buttons)   # after this refresh (or the tab's early return) fills the list
@@ -1706,6 +1721,8 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             return
         category, query = self.category(), self.search.get().lower()
         self.tree.set_sort_context(category)
+        # Tabs with a 3D preview: several rows can be selected, for the folder export (gltf_exports)
+        self.tree.configure(selectmode="extended" if category in MODEL_TABS else "browse")
         self.selected_npc = None
         if category == "NPCs":
             self.list_characters(query)
@@ -2641,9 +2658,10 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         card = next((c for t, c in users or () if t == tab), None)
         return self.card_model_row(tab, card) if card is not None else None
 
-    def card_of_model(self, asset_id):
-        """(tab, card) of the selected card row when it shows this model, else the first card using the model."""
-        chosen = getattr(self, "selected_card", None)
+    def card_of_model(self, asset_id, chosen=None):
+        """(tab, card) of the card row `chosen` (default: the selected one) when it shows this model, else the first card
+        using the model."""
+        chosen = chosen or getattr(self, "selected_card", None)
         if chosen and self.card_model_row(*chosen) and self.card_model_row(*chosen).get("model") == asset_id:
             return chosen
         users = ((self.card_models or {}).get("by_model") or {}).get(asset_id) or []
@@ -2659,34 +2677,6 @@ class Modkit(PropsTab, CardsTab, AudioTab):
             try:cache[row["model"]] = card_replacement.item_animated(self.report, row)
             except Exception:cache[row["model"]] = False
         return cache[row["model"]]
-
-    def export_item_gltf(self, tab, card):
-        """An item card's model: the dialog with "Include animations" (only the four animated items have one)."""
-        from . import card_models, card_replacement, gltf_dialog
-        row = self.card_model_row(tab, card)
-        title = card_models.title(self.card_models["names"], card)
-        animated = self.item_is_animated(self.report["assets"][row["model"]])
-        stem = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in title.split("· ", 1)[-1]) or "item"
-        folder = Path(getattr(self, "gltf_folder", None) or Path.home())
-        answer = gltf_dialog.ask(self.root, "Export item as glTF", "save", str(folder / (stem + ".glb")),
-                                 include=getattr(self, "include_animations", True) and animated, available=animated,
-                                 note="" if animated else "This item has no animations in the game files: the file holds its model and textures.")
-        if not answer:
-            return
-        path, include = answer
-        if animated:
-            self.include_animations = include
-        self.gltf_folder = str(Path(path).parent)
-        report, project = self.report, self.project
-        self.status.set(f"Exporting {title}…")
-        def work():
-            try:
-                glb, info = card_replacement.export_item(report, project, row, title, motions=include)
-                Path(path).write_bytes(glb)
-                self.events.put(("character_gltf" if include else "gltf", self.generation, (path, info)))
-            except Exception as error:
-                self.events.put(("gltf_error", self.generation, str(error)))
-        self.preview_pool.submit(work)
 
     def import_card_motions(self):
         """Import Creature / Item glTF…: edited animations back into the creature's motion files or the item model."""
@@ -2769,36 +2759,6 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                 events.put(("card_replace", generation, (project, report, plan)))
             except Exception as error:
                 events.put(("card_replace_error", generation, str(error)))
-        self.preview_pool.submit(work)
-
-    def export_creature(self):
-        if self.custom_row(("creature",)) is not None:
-            return self.export_custom_creature()
-        if self.selected is None or self.card_models is None:
-            return
-        found = self.card_of_model(self.selected)
-        if not found or found[0] != "Creatures":
-            return
-        from . import card_models, card_replacement, gltf_dialog
-        tab, card = found;row = self.card_model_row(tab, card)
-        title = card_models.title(self.card_models["names"], card)
-        stem = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in title.split("· ", 1)[-1]) or "creature"
-        folder = Path(getattr(self, "gltf_folder", None) or Path.home())
-        answer = gltf_dialog.ask(self.root, "Export creature as skinned glTF", "save", str(folder / (stem + ".glb")),
-                                 include=getattr(self, "include_animations", True))
-        if not answer:
-            return
-        path, self.include_animations = answer
-        self.gltf_folder = str(Path(path).parent)
-        report, project, include = self.report, self.project, self.include_animations
-        self.status.set(f"Exporting {title}…")
-        def work():
-            try:
-                glb, info = card_replacement.export_creature(report, project, row, title, motions=include)
-                Path(path).write_bytes(glb)
-                self.events.put(("character_gltf", self.generation, (path, info)))
-            except Exception as error:
-                self.events.put(("gltf_error", self.generation, str(error)))
         self.preview_pool.submit(work)
 
     def replace_card_model(self):
@@ -3086,7 +3046,7 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                 from . import model_export
                 banks, _ = model_export.candidate_banks(assets, assets[row["model"]])
                 if not banks and row.get("textures") is not None:   # a bank the figure class loads by name (R boss)
-                    banks = [assets[row["textures"]]];self.card_banks[row["model"]] = ([row["textures"]], True)   # no texture names: bound by position
+                    banks = [assets[row["textures"]]];self.card_banks[row["model"]] = self.card_row_banks(tab, row)   # no texture names: bound by position
                     self.card_bank_motions.add(row["model"])   # a creature keeps its animation picker (r_boss_vn.nj)
                 for b in banks[:4]:
                     self.related_list.insert("end", f"Textures:  {b['name']}");self.related_targets.append(b["id"])
@@ -3546,6 +3506,11 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         selection = self.tree.selection()
         if not selection:
             return
+        row = self.pick_row(selection, _)   # with several rows selected, the one to show
+        if row is None:
+            self.update_controls()
+            return
+        selection = (row,)
         iid = selection[0]   # a Custom Creatures / Custom Sounds row, for custom_row (cheap: no Tk call per button check)
         self.custom_selection = (("creature", int(iid[3:])) if iid.startswith("ccr") and iid[3:].isdigit() else
                                  ("sound",) + tuple(int(x) for x in iid[3:].split("_")) if iid.startswith("csd") else None)
@@ -3854,83 +3819,6 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                            "with their texture banks. Preview, export, import and replace them as on Episode III.\n"
                            "Not yet for Episode I&II: which game class loads each NPC model, where quests place them, "
                            "and the NPC models' animations.")
-
-    def export_character(self):
-        """Skinned rest-pose .glb of the selected NPC (character_gltf), written in the worker."""
-        if self.selected_npc is None or self.characters is None:
-            return
-        kind, index = self.selected_npc
-        entry = self.npc_record(kind, index)
-        if entry is None:
-            return
-        stem = "".join(c if c.isalnum() or c in "-_" else "_" for c in entry["name"]) or "character"
-        from . import gltf_dialog, story_chars
-        # A Story Character with a custom model (a new card's own model too): the export is that model, the one the
-        # preview shows and Caelum draws; edited, it imports back as the character's model (story_chars.export_model).
-        custom = story_chars.model_of(self.project, entry) if kind != "fld" and self.project else None
-        folder = Path(getattr(self, "gltf_folder", None) or Path.home())
-        answer = gltf_dialog.ask(self.root, "Export character as skinned glTF", "save", str(folder / (stem + ".glb")),
-                                 include=getattr(self, "include_animations", True))
-        if not answer:
-            return
-        path, self.include_animations = answer
-        self.gltf_folder = str(Path(path).parent)
-        report, project = self.report, self.project
-        library = self.motion_library() if kind != "fld" and self.include_animations else None
-        town = self.town_motions() if kind == "fld" and self.include_animations and self.town_plays(entry) else None
-        from . import motion_catalog as _mc
-        own_bml = kind == "fld" and self.include_animations and entry.get("cls") in _mc.OWN_BML
-        self.status.set(f"Exporting {entry['name']}" + (" with its motions (about 15 s)…" if library else " with the town NPC motions…" if town else "…"))
-        def work():
-            try:
-                if custom:
-                    motions = None
-                    if library is not None:
-                        from . import motion_catalog, character_motion
-                        motions = motion_catalog.export_motions(report, library, entry.get("class_index"), character_motion.decode)
-                    glb, info = story_chars.export_model(report, project, custom, entry["name"], motions=motions)
-                    Path(path).write_bytes(glb)
-                    self.events.put(("character_gltf", self.generation, (path, info)))
-                    return
-                # The character as the project has it (its edited parts, shapes and textures); the file records
-                # which edits, and its import compares against that state (character_import.plan).
-                edits = (character_assembly.npc_project_overrides(report, project, entry) if kind == "fld"
-                         else character_assembly.project_overrides(report, project, entry))
-                with character_assembly.baseline(edits):
-                    if kind == "fld":
-                        assembly = character_catalog.npc_assembly(report, entry)
-                        motions = None
-                        if town is not None:   # the town NPC motions its class plays (motion_catalog)
-                            from . import motion_catalog, character_motion
-                            motions = motion_catalog.export_town_motions(report, town, character_motion.decode)
-                        elif own_bml:          # the walking mekas: the motions in their own BML
-                            from . import motion_catalog, character_motion
-                            motions = motion_catalog.export_own_motions(report, entry, character_motion.decode_nmdm)
-                        elif self.include_animations and entry.get("model_asset") is not None:
-                            # the motions of BML files the 3D preview plays on its model (model_motions)
-                            from . import model_motions
-                            members = model_motions.merged_members(report, report["assets"][entry["model_asset"]])
-                            motions = model_motions.export_entries(report, project, members) or None
-                        glb, info = character_gltf.export(assembly, report, motions=motions)
-                    else:
-                        # Named characters: native shape 0 as the mesh, proportion shapes 1-6 as shape keys valued
-                        # with this character's weights (character_shapes), so edits to the morph come back.
-                        assembly = character_assembly.assemble(report, entry)
-                        shapes, weights = character_gltf.shape_keys(report, entry)
-                        # The motions the character plays (motion_catalog): animations after a "Rest pose" one.
-                        from . import motion_catalog, character_motion
-                        motions = None
-                        if library is not None:
-                            motions = motion_catalog.export_motions(report, library, entry.get("class_index"), character_motion.decode)
-                        glb, info = character_gltf.export(assembly, report, shapes=shapes, shape_weights=weights, motions=motions)
-                        info["shape_keys"] = {character_gltf.SHAPE_KEY.format(s): round(w, 3) for s, w in enumerate(weights) if s and w}
-                if edits:
-                    info["project_edits"] = len(edits)
-                Path(path).write_bytes(glb)
-                self.events.put(("character_gltf", self.generation, (path, info)))
-            except Exception as error:
-                self.events.put(("gltf_error", self.generation, str(error)))
-        self.preview_pool.submit(work)
 
     def npc_placements(self):
         """{field NPC index: [(set asset, record, where, position)]} for the open catalog/project (npc_links), cached."""
@@ -4459,86 +4347,6 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                 self.events.put(("preview_texture_error", generation, str(error)))
         self.preview_future = self.preview_pool.submit(work)
 
-    def export_gltf(self):
-        if self.selected is None or self.report["assets"][self.selected]["kind"] not in ("Ninja model", "Scene render/set REL"):
-            return
-        asset = self.report["assets"][self.selected]
-        if asset["kind"] == "Scene render/set REL":
-            return self.export_scene_gltf(asset)
-        if character_parts.is_part(self.report, asset):   # a Characters tab part: with provenance for Import glTF…
-            return self.export_part_gltf(asset)
-        found = self.card_of_model(asset["id"]) if self.card_models else None
-        if found and found[0] == "Items":   # an item card's model: with its textures, its animation when it has one
-            return self.export_item_gltf(*found)
-        row = self.prop_motion_state(asset["id"])[0]
-        if row is not None and (row.get("motion") is not None or row.get("paths") or row.get("motion_members")):
-            return self.export_prop_gltf(row)   # an animated prop: on its node skeleton (prop_rig), with every motion
-        if self.anim_motions(asset):   # what the 3D preview plays, the GLB carries (model_motions)
-            return self.export_model_motions_gltf(asset)
-        stem = asset["name"].rsplit(".", 1)[0]
-        from . import gltf_dialog   # the export window (with Copy Material Fix Script)
-        folder = Path(getattr(self, "gltf_folder", None) or Path.home())
-        answer = gltf_dialog.ask(self.root, "Export model as glTF", "save", str(folder / (stem + ".glb")), include=False, available=False)
-        if not answer:
-            return
-        path = answer[0];self.gltf_folder = str(Path(path).parent)
-        report, project = self.report, self.project
-        banks, positional = model_export.candidate_banks(report["assets"], asset)
-        if self.card_banks.get(asset["id"]):   # a card's texture bank (card_models): an item's ItemTexture.afs member
-            ids, positional = self.card_banks[asset["id"]]
-            banks = [report["assets"][b] for b in ids]
-        edits = {b["id"]: project.edits.get(str(b["id"])) for b in banks} if project else {}
-        model_edit = project.edits.get(str(asset["id"])) if project else None
-        card_model = self.is_object_model(asset["id"])   # faces turned to their normals (card models, props; read_model)
-        self.status.set(f"Exporting {asset['name']}…")
-        def work():
-            try:
-                # Read-only on this thread: edited banks come from project objects, stock from the disc.
-                sources = [(b["name"], project.object(edits[b["id"]]) if edits.get(b["id"]) else resolve(report, b["id"])) for b in banks]
-                data = project.object(model_edit) if model_edit else resolve(report, asset["id"])
-                glb, info = model_export.export(data, stem, sources, positional, **({"orient": True} if card_model else {}))
-                Path(path).write_bytes(glb)
-                self.events.put(("gltf", self.generation, (path, info)))
-            except Exception as error:
-                self.events.put(("gltf_error", self.generation, str(error)))
-        self.preview_pool.submit(work)
-
-    def export_model_motions_gltf(self, asset, static=None):
-        """A model with motions (the animation picker's): on its skeleton with every motion (model_motions.export_glb), or,
-        with "Include animations" off, the plain model export."""
-        from . import gltf_dialog, model_motions
-        motions = self.anim_motions(asset)
-        stem = asset["name"].rsplit("/", 1)[-1].rsplit(".", 1)[0]
-        folder = Path(getattr(self, "gltf_folder", None) or Path.home())
-        note = (f"With the box ticked, its {len(motions)} motion(s) come too (the ones the 3D preview plays, wherever the game keeps "
-                "them), after a \"Rest pose\" animation, on the model's skeleton; Import → Animations glTF… writes edited ones "
-                "back into their own files.")
-        answer = gltf_dialog.ask(self.root, "Export model as glTF", "save", str(folder / (stem + ".glb")),
-                                 include=getattr(self, "include_animations", True), available=True, note=note)
-        if not answer:
-            return
-        path, include = answer
-        self.include_animations = include;self.gltf_folder = str(Path(path).parent)
-        report, project = self.report, self.project
-        row = self.prop_row(asset["id"])
-        self.status.set(f"Exporting {asset['name']}…")
-        def work():
-            try:
-                if include:
-                    glb, info = model_motions.export_glb(report, project, asset, asset["name"], row=row)
-                else:
-                    banks, positional = model_export.candidate_banks(report["assets"], asset)
-                    edits = {b["id"]: project.edits.get(str(b["id"])) for b in banks} if project else {}
-                    sources = [(b["name"], project.object(edits[b["id"]]) if edits.get(b["id"]) else resolve(report, b["id"])) for b in banks]
-                    model_edit = project.edits.get(str(asset["id"])) if project else None
-                    data = project.object(model_edit) if model_edit else resolve(report, asset["id"])
-                    glb, info = model_export.export(data, stem, sources, positional)
-                Path(path).write_bytes(glb)
-                self.events.put(("character_gltf" if include else "gltf", self.generation, (path, info)))
-            except Exception as error:
-                self.events.put(("gltf_error", self.generation, str(error)))
-        self.preview_pool.submit(work)
-
     def model_motion_import(self, asset):
         """Import → Animations glTF… applies: a model with motions that no other import of its tab brings back."""
         if asset.get("kind") != "Ninja model" or character_parts.is_part(self.report, asset):
@@ -4578,35 +4386,6 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                 events.put(("prop_motions_error", generation, (project, str(error))))
         self.preview_pool.submit(work)
 
-    def export_part_gltf(self, asset):
-        """Characters tab: the part file as a one-part character GLB (character_parts.export) that Import glTF… takes
-        back; the project's edits to the part included."""
-        stem = asset["name"].rsplit("/", 1)[-1].rsplit(".", 1)[0]
-        from . import gltf_dialog
-        folder = Path(getattr(self, "gltf_folder", None) or Path.home())
-        motions = bool(self.anim_motions(asset))
-        answer = gltf_dialog.ask(self.root, "Export character part as glTF", "save", str(folder / (stem + ".glb")),
-                                 include=motions and getattr(self, "include_animations", True), available=motions,
-                                 note="Edit positions, normals, UVs or vertex colours and keep the topology; Import glTF… "
-                                      "writes the part file back. The part's textures come from the character wearing it."
-                                      + (" With the box ticked, the motions the 3D preview plays on it come too; edited ones "
-                                         "are written back by Import glTF…." if motions else ""))
-        if not answer:
-            return
-        path, include = answer[0], answer[1] and motions;self.gltf_folder = str(Path(path).parent)
-        if motions:
-            self.include_animations = answer[1]
-        report, project = self.report, self.project
-        self.status.set(f"Exporting {asset['name']}…")
-        def work():
-            try:
-                glb, info = character_parts.export(report, project, asset, motions=include)
-                Path(path).write_bytes(glb)
-                self.events.put(("character_gltf", self.generation, (path, info)))
-            except Exception as error:
-                self.events.put(("gltf_error", self.generation, str(error)))
-        self.preview_pool.submit(work)
-
     def import_part_gltf(self):
         """Characters tab Import glTF…: a part exported with Export glTF… (or a whole character exported from the NPCs
         tab), checked and planned by character_import (character_parts.plan), then confirmed as on the NPCs tab."""
@@ -4632,29 +4411,6 @@ class Modkit(PropsTab, CardsTab, AudioTab):
                 self.events.put(("character_import_error", self.generation, str(error)))
         self.preview_pool.submit(work)
 
-    def export_scene_gltf(self, asset):
-        """The whole scene as one GLB for Blender (scene_roundtrip.export): geometry with re-import identities,
-        textures, texture animation, sun/ambient/fog and the collision group."""
-        stem = asset["name"].rsplit("/", 1)[-1].rsplit(".", 1)[0]
-        from . import gltf_dialog   # the export window (with Copy Material Fix Script)
-        folder = Path(getattr(self, "gltf_folder", None) or Path.home())
-        answer = gltf_dialog.ask(self.root, "Export scene as glTF", "save", str(folder / (stem + ".glb")), include=False, available=False,
-                                 note="The scene's texture animations, sun, ambient light, fog and collision are included.")
-        if not answer:
-            return
-        path = answer[0];self.gltf_folder = str(Path(path).parent)
-        report, project = self.report, self.project
-        self.status.set(f"Exporting the whole scene {asset['name']}…")
-        def work():
-            try:
-                from . import scene_roundtrip, scene_parts
-                glb, info = scene_roundtrip.export(report, asset, project)
-                scene_parts.atomic_bytes(path, glb)
-                info["textures_embedded"] = info.get("textures_embedded", [])
-                self.events.put(("gltf", self.generation, (path, info)))
-            except Exception as error:
-                self.events.put(("gltf_error", self.generation, str(error)))
-        self.preview_pool.submit(work)
     def edit_scene_culling(self):
         if self.project is None or self.selected is None:return
         from .scene_culling_window import SceneCullingWindow
@@ -4865,29 +4621,6 @@ class Modkit(PropsTab, CardsTab, AudioTab):
         for iid in self.tree.get_children(parent):
             yield iid
             yield from self.all_tree_rows(iid)
-
-    def export_custom_creature(self):
-        card = self.custom_row(("creature",))[1]
-        from . import custom_cards, gltf_dialog
-        record = custom_cards.card(self.project, card)
-        stem = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in record.get("name_en", "")) or f"card{card}"
-        folder = Path(getattr(self, "gltf_folder", None) or Path.home())
-        answer = gltf_dialog.ask(self.root, "Export creature as skinned glTF", "save", str(folder / (stem + ".glb")),
-                                 include=getattr(self, "include_animations", True))
-        if not answer:
-            return
-        path, self.include_animations = answer
-        self.gltf_folder = str(Path(path).parent)
-        project, include = self.project, self.include_animations
-        self.status.set(f"Exporting {record.get('name_en', '')}…")
-        def work():
-            try:
-                glb, info = custom_cards.export_glb(project, card, motions=include)
-                Path(path).write_bytes(glb)
-                self.events.put(("character_gltf", self.generation, (path, info)))
-            except Exception as error:
-                self.events.put(("gltf_error", self.generation, str(error)))
-        self.preview_pool.submit(work)
 
     def import_custom_creature(self):
         card = self.custom_row(("creature",))[1]

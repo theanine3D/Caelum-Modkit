@@ -2,8 +2,9 @@
 
 Run it after importing a Modkit .glb (File > Import > glTF 2.0): Scripting workspace > New text > paste > Run Script.
 It rebuilds every material that carries the Modkit's "caelum_render" custom property so it looks as it does in
-Episode III, and sets the World colour to the scene's ambient light when the file has one ("caelum_ambient" on the
-sun). Running it again is safe. Nothing else in the scene is changed.
+Episode III, sets the World colour to the scene's ambient light when the file has one ("caelum_ambient" on the
+sun), and repairs the shading of the Modkit's meshes (below). Running it again is safe. Nothing else in the scene is
+changed.
 
 How the game draws a material (from the ported draw code; the Modkit writes these facts on each material):
 - the texture is multiplied by a colour, alpha included (GX_MODULATE);
@@ -12,7 +13,8 @@ How the game draws a material (from the ported draw code; the Modkit writes thes
 - "blend" says how it is blended over what is behind it: opaque (cut out where the texture is transparent), alpha
   (transparency), additive (glow: added to what is behind), multiply (darkens what is behind) or custom (treated as
   alpha);
-- every face is visible from both sides (the game draws characters and objects with culling off).
+- every face is visible from both sides (the game draws characters and objects with culling off);
+- a character's hair takes the hair colour of the character, not the colour stored in the hair model.
 - "env_map": the texture is an environment map: its UVs come from the normal in view space (the cape of the
   Chaos Sorcerer, mags), rebuilt here with Geometry > Vector Transform (to camera) > Mapping.
 
@@ -25,8 +27,23 @@ Texture animation (material custom properties; the game steps it once per game f
 - caelum_flipbook_durations = game frames per frame (repeating), else caelum_flipbook_fps (default 10).
 They are played with nodes driven by the scene's current frame ("Caelum time" = frame_current / fps, a simple driver
 expression that needs no Python auto-run), so they move on playback and on any frame without keyframes.
+
+Shading: the game's normals are fine, but many of its triangles are wound the other way round than their normals
+point. The game never shows it (it draws both sides); Blender and game engines shade those faces wrong. Each mesh with
+a Modkit material gets, once (mesh custom property "caelum_normals"; delete it to run this again):
+1. Clear Custom Split Normals Data;
+2. Merge by Distance (MERGE_DISTANCE), except where it would delete a face (front and back faces on the same points)
+   or join vertices with different bone weights or shape keys. Vertex attributes move to the face corners first, so the
+   Modkit's vertex ids survive and the file can still be imported;
+3. Recalculate normals (consistent). Each connected piece then faces the side the game's own normals point to: plain
+   "outside" is wrong for rooms and for open sheets such as hair and capes.
+Set FIX_NORMALS = False below to leave the meshes alone.
 """
+import bmesh
 import bpy
+
+FIX_NORMALS = True
+MERGE_DISTANCE = 0.0001   # metres (Blender's own default for Merge by Distance)
 
 CLIP = 0x1F / 255   # the game's alpha test for opaque textures with transparency (alpha reference 0x1F)
 GAME_FPS = 30       # texture animation steps once per game frame (scene_replacement.GAME_FPS in the Modkit)
@@ -245,10 +262,34 @@ def animate(material, tree, texture, colour, alpha):
     return colour, alpha
 
 
+def hair_colour(material, render):
+    """Modkits up to 1.1.3 wrote the hair model's stored colour here, which the game never shows: it draws hair with
+    the character's hair colour instead. That colour is the file's base colour factor, which Blender's importer put in
+    a colour-multiply node or the shader's Base Color. Newer files mark the right colour with "colour_set"."""
+    if material.get("part") != "hair" or render.get("colour_set") or not render.get("colour"):
+        return render
+    colour = [1.0, 1.0, 1.0]
+    if material.get("caelum_fixed"):   # an older version of this script already removed the importer's nodes
+        NOTES.append(f"{material.name}: hair colour lost by an earlier run of this script; import the GLB again if it should be tinted")
+    else:
+        for n in material.node_tree.nodes:
+            if n.type == "MIX" and n.data_type == "RGBA" and n.blend_type == "MULTIPLY":
+                free = [i for i in (n.inputs[6], n.inputs[7]) if not i.is_linked]
+                if free:
+                    colour = list(free[0].default_value)[:3]
+                    break
+            elif n.type == "BSDF_PRINCIPLED" and not n.inputs["Base Color"].is_linked:
+                colour = list(n.inputs["Base Color"].default_value)[:3]
+    render = dict(render, colour=[round(float(c), 4) for c in colour] + [render["colour"][3]], colour_set=True)
+    material["caelum_render"] = render
+    return render
+
+
 def fix_material(material):
     render = props(material, "caelum_render")
     if not isinstance(render, dict) or material.node_tree is None:
         return False
+    render = hair_colour(material, render)
     tree = material.node_tree
     nodes, links = tree.nodes, tree.links
     clear_animation(tree)
@@ -418,12 +459,132 @@ def fix_world():
     return True
 
 
+def to_corners(mesh):
+    """Move the vertex attributes a file brought (ids, colours) to the face corners: merging vertices keeps them all."""
+    kinds = {"FLOAT": ("value", 1), "INT": ("value", 1), "FLOAT2": ("vector", 2), "FLOAT_VECTOR": ("vector", 3),
+             "FLOAT_COLOR": ("color", 4), "BYTE_COLOR": ("color", 4)}
+    colours = mesh.color_attributes
+    active, shown = colours.active_color_name, colours.render_color_index
+    shown = colours[shown].name if 0 <= shown < len(colours) else None
+    names = [a.name for a in mesh.attributes if a.domain == "POINT" and a.data_type in kinds and not a.is_internal
+             and not a.is_required]
+    corner_vertices = [l.vertex_index for l in mesh.loops]
+    for name in names:
+        attribute = mesh.attributes[name]
+        kind = attribute.data_type
+        field, width = kinds[kind]
+        values = [0.0] * (len(mesh.vertices) * width) if kind != "INT" else [0] * len(mesh.vertices)
+        attribute.data.foreach_get(field, values)
+        mesh.attributes.remove(attribute)
+        moved = mesh.attributes.new(name, kind, "CORNER")
+        moved.data.foreach_set(field, [v for i in corner_vertices for v in values[i * width:(i + 1) * width]])
+    if names and active and active in colours:
+        colours.active_color_name = active
+    if names and shown and shown in colours:
+        colours.render_color_index = colours.find(shown)
+
+
+def merge_map(bm):
+    """Merge by Distance's vertex pairs, without those that would join different bone weights or shape keys, or cost
+    a face (one whose corners meet, or a second face on the same points: the back of a two-sided surface)."""
+    pairs = bmesh.ops.find_doubles(bm, verts=bm.verts, dist=MERGE_DISTANCE)["targetmap"]
+    weights = bm.verts.layers.deform.active
+    shapes = bm.verts.layers.shape.values()
+
+    def alike(a, b):
+        if weights is not None:
+            x, y = a[weights], b[weights]
+            if any(abs(x.get(k, 0.0) - y.get(k, 0.0)) > 0.01 for k in set(x.keys()) | set(y.keys())):
+                return False
+        return all((a[layer] - b[layer]).length <= 2 * MERGE_DISTANCE for layer in shapes)
+
+    pairs = {a: b for a, b in pairs.items() if a is not b and alike(a, b)}
+    while pairs:
+        seen, keep = {}, set()
+        for face in bm.faces:
+            corners = frozenset(pairs.get(v, v) for v in face.verts)
+            if len(corners) < len(face.verts) or corners in seen:
+                keep.update([v for v in face.verts if v in pairs] or
+                            [v for v in seen.get(corners, face).verts if v in pairs])
+            seen.setdefault(corners, face)
+        if not keep:
+            break
+        for v in keep:
+            del pairs[v]
+    return pairs
+
+
+def pieces(bm):
+    """The faces connected through edges that exactly two faces share."""
+    left = set(bm.faces)
+    for first in bm.faces:
+        if first not in left:
+            continue
+        left.discard(first)
+        piece, stack = [], [first]
+        while stack:
+            face = stack.pop()
+            piece.append(face)
+            for edge in face.edges:
+                if len(edge.link_faces) == 2:
+                    for other in edge.link_faces:
+                        if other in left:
+                            left.discard(other)
+                            stack.append(other)
+        yield piece
+
+
+def fix_normals(obj):
+    mesh = obj.data
+    if mesh.get("caelum_normals") or not mesh.polygons or mesh.library is not None:
+        return False
+    corners = [n.vector.copy() for n in mesh.corner_normals]
+    game = [sum((corners[i] for i in p.loop_indices), start=corners[0] * 0.0) for p in mesh.polygons]
+    to_corners(mesh)
+    if mesh.has_custom_normals:
+        with bpy.context.temp_override(object=obj, active_object=obj, mesh=mesh):
+            bpy.ops.mesh.customdata_custom_splitnormals_clear()
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    origin = bm.faces.layers.int.new("caelum_origin")   # merging makes new faces; their layers are copied
+    for number, face in enumerate(bm.faces):
+        face[origin] = number
+    bmesh.ops.weld_verts(bm, targetmap=merge_map(bm))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    turned = []
+    for piece in pieces(bm):
+        if sum(face.calc_area() * face.normal.dot(game[face[origin]]) for face in piece) < 0:
+            turned += piece
+    if turned:
+        bmesh.ops.reverse_faces(bm, faces=turned)
+    bm.faces.layers.int.remove(origin)
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+    mesh["caelum_normals"] = "recalculated"   # scene import: the direction of the faces is not an edit
+    return True
+
+
+def fix_meshes():
+    if not FIX_NORMALS:
+        return 0
+    if bpy.context.mode != "OBJECT":
+        bpy.ops.object.mode_set(mode="OBJECT")
+    count = 0
+    for obj in bpy.data.objects:
+        if obj.type == "MESH" and any(m is not None and "caelum_render" in m for m in obj.data.materials):
+            count += fix_normals(obj)
+    return count
+
+
 def main():
     NOTES.clear()
     fixed = sum(fix_material(m) for m in bpy.data.materials)
+    smoothed = fix_meshes()
     animated = sum(1 for m in bpy.data.materials if m.get("caelum_animated"))
     world = fix_world()
     message = (f"Caelum material fix: {fixed} material(s) set up" + (f", {animated} animated" if animated else "")
+               + (f"; normals of {smoothed} mesh(es) recalculated" if smoothed else "")
                + ("; World colour = the scene's ambient light" if world else ""))
     print(message)
     for note in NOTES:
