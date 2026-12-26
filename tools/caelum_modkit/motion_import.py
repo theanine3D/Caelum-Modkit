@@ -7,6 +7,10 @@ motion as the game draws it (character_motion.rigid_locals). Joints that did not
 a changed joint gets a key per frame: its angles solved from the edited pose through the game's node transform
 (translate, rotate XYZ / ZXY, scale, times the parent's world) and its position when it moved. Animations the file
 does not have are left alone; so are all of them when the import is told to skip animations.
+
+A motion that scales parts (character_motion.scales) is exported with scale channels and the game's own local transforms
+(scaled_locals); such an animation (scaled_form) is compared and written back in that form, scale keys included
+(edit_scaled). Files from before 2026-12-26 have no scale channels: they are read as before and keep the scale keys.
 """
 import math
 import re
@@ -52,12 +56,17 @@ def _slerp(a, b, t):
     n = math.sqrt(sum(c * c for c in out));return tuple(c / n for c in out)
 
 
+SAME_TIME = 2e-5   # seconds (a frame is 0.04)
+
+
 def sampler_value(times, values, interpolation, path, t):
     """glTF sampler at time t (LINEAR / STEP / CUBICSPLINE value part)."""
     if interpolation == 'CUBICSPLINE':values = values[1::3]
     if t <= times[0]:return values[0]
     if t >= times[-1]:return values[-1]
     hi = next(i for i, x in enumerate(times) if x >= t);lo = hi - 1
+    if times[hi] - t < SAME_TIME:return values[hi]   # on a key: file times are 32-bit, and the key before may be far off
+    if t - times[lo] < SAME_TIME:return values[lo]
     if interpolation == 'STEP' or times[hi] == times[lo]:return values[lo]
     u = (t - times[lo]) / (times[hi] - times[lo])
     if path == 'rotation':return _slerp(values[lo], values[hi], u)
@@ -73,12 +82,13 @@ def file_animations(gltf, accessor):
         tracks, duration = {}, 0.0
         for channel in animation.get('channels', []):
             target = channel.get('target', {});path = target.get('path')
-            if path not in ('translation', 'rotation') or 'node' not in target:continue
+            if path not in ('translation', 'rotation', 'scale') or 'node' not in target:continue
             sampler = animation['samplers'][channel['sampler']]
             times = [v[0] for v in accessor(sampler['input'])];values = [tuple(v) for v in accessor(sampler['output'])]
             tracks.setdefault(target['node'], {})[path] = (times, values, sampler.get('interpolation', 'LINEAR'))
             duration = max(duration, times[-1] if times else 0.0)
         if chunk in out:raise FormatError(f'Two animations name motion {chunk}')
+        if (animation.get('extras') or {}).get('caelum_scale'):tracks['scaled'] = True
         out[chunk] = (animation.get('name') or f'#{chunk:03d}', tracks, duration)
     return out
 
@@ -177,10 +187,121 @@ def _refine(starts, zxy, scale, pw, target_r):
     return best
 
 
+SCALE_TOLERANCE = 2e-3
+
+
+def scaled_form(payload, nodes, stock, joint_nodes, tracks):
+    """True when the file's animation has the scaled form (character_motion.scaled_locals): the motion scales parts, and
+    the file says so (extras caelum_scale) or, when an editor dropped the extras, scales a joint."""
+    said = tracks.get('scaled') or any(max(abs(c - 1.0) for c in value) > SCALE_TOLERANCE for node in joint_nodes
+                                       for value in tracks.get(node, {}).get('scale', ((), ()))[1])
+    return bool(said) and cm.scales(payload, nodes, stock)
+
+
+def target_of(joint_nodes, rest, tracks):
+    """(joint, frame) -> the file's (translation, rotation, scale) of the joint."""
+    def at(k, f):
+        node = joint_nodes[k];tr = tracks.get(node, {});t = f / cm.FPS
+        return (tuple(sampler_value(*tr['translation'], 'translation', t) if 'translation' in tr else rest[node][0]),
+                tuple(sampler_value(*tr['rotation'], 'rotation', t) if 'rotation' in tr else rest[node][1]),
+                tuple(sampler_value(*tr['scale'], 'scale', t) if 'scale' in tr else (1.0, 1.0, 1.0)))
+    return at
+
+
+def _resized(a, b):
+    """How far two scales are apart, in proportion for large ones (the photon chairs open from 1e-5 to 1: a joint scale of
+    100,000 over the rest pose)."""
+    return max(abs(x - y) / max(1.0, abs(x)) for x, y in zip(a, b))
+
+
+def _hidden(scale):
+    return min(abs(c) for c in scale) < 1e-6
+
+
+def edit_scaled(payload, nodes, stock, joint_nodes, rest, tracks, frames):
+    """edit() for an animation in the scaled form: each changed joint's own position, angles and scale follow from its
+    local transform directly (scaled_locals turned round), so no joint depends on another."""
+    at = target_of(joint_nodes, rest, tracks);bases = cm.rest_frames(nodes)
+    wanted = [[at(k, f) for k in range(len(nodes))] for f in range(frames)]
+    have = [cm.scaled_locals(payload, nodes, stock, min(f, stock['frames'] - 1), bases) for f in range(frames)]
+    row_of, count = {}, 0
+    for k, node in enumerate(nodes):
+        if not node['flags'] & 0x40:row_of[k] = count;count += 1
+    apart = lambda a, b: max(abs(x - y) for x, y in zip(a, b))
+    turned = {k for k in range(len(nodes)) if any(not _hidden(have[f][k][2]) and not _hidden(wanted[f][k][2]) and
+              _angle_between(have[f][k][1], wanted[f][k][1]) > ROTATION_TOLERANCE for f in range(frames))}
+    moved = {k for k in range(len(nodes)) if any(apart(have[f][k][0], wanted[f][k][0]) > TRANSLATION_TOLERANCE for f in range(frames))}
+    sized = {k for k in range(len(nodes)) if any(_resized(have[f][k][2], wanted[f][k][2]) > SCALE_TOLERANCE for f in range(frames))}
+    fixed = [k for k in turned | moved | sized if k not in row_of]
+    if fixed:
+        raise FormatError(f'the game does not animate node {nodes[fixed[0]]["index"]} of this model')
+    if frames != stock['frames']:   # every keyed node follows the new length
+        for k, r in row_of.items():
+            row = stock['rows'][r]
+            if row['pos']:moved.add(k)
+            if row['ang'] or row.get('quat'):turned.add(k)
+            if row.get('scl'):sized.add(k)
+    changed = turned | moved | sized
+    if not changed:return None, [], frames
+    if turned and not stock['type'] & 0x2002:
+        raise FormatError('this motion has no rotation keys, so a turned bone cannot be written')
+    if moved and not stock['type'] & 1:
+        raise FormatError('this motion has no position keys, so a moved bone cannot be written')
+    quaternions = bool(stock['type'] & 0x2000)
+    identity = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+    rows = [dict(r) for r in stock['rows']]
+    for k in changed:
+        node, r = nodes[k], row_of[k];stock_row = stock['rows'][r]
+        base = bases[node['parent']][0] if node['parent'] is not None else identity
+        own = cm.node_values(payload, node)
+        pos, ang, scl = [], [], []
+        for f in range(frames):
+            t, q, s = wanted[f][k];sf = min(f, stock['frames'] - 1)
+            stock_ang = cm.angles(stock_row['ang'], sf) if stock_row['ang'] else own[1]
+            pos.append((f, tuple(cm._f32(t[0] * base[0][j] + t[1] * base[1][j] + t[2] * base[2][j]) for j in range(3))))
+            matrix = _quat_matrix(q)
+            local = cm._m3(cm._m3(bases[k][1], [[s[i] * matrix[i][j] for j in range(3)] for i in range(3)]), base)
+            size = [math.sqrt(sum(c * c for c in v)) for v in local]
+            sign = [-1.0 if s[i] * own[2][i] < 0 else 1.0 for i in range(3)]
+            scl.append((f, tuple(cm._f32(a * b) for a, b in zip(size, sign))))
+            if min(size) < 1e-6:   # nothing to see at this frame: the game's own angle is kept
+                ang.append((f, stock_ang if not quaternions else cm.quaternion_key(stock_row['quat'], sf) if stock_row.get('quat') else (1.0, 0.0, 0.0, 0.0)))
+                continue
+            rot = cm._orthonormal([[c * g for c in v] for v, g in zip(local, sign)])
+            if quaternions:
+                x, y, z, w = cm.quaternion_of([v + [0.0] for v in rot] + [[0, 0, 0, 1]])
+                key = tuple(cm._f32(c) for c in (w, x, y, z))
+                if ang and sum(a * b for a, b in zip(ang[-1][1], key)) < 0:key = tuple(-c for c in key)
+                ang.append((f, key))
+            else:
+                near = ang[-1][1] if ang else stock_ang
+                best = min(_euler_options(rot, node['flags'] & 0x20), key=lambda e: sum(
+                    abs(((_bams(a, b) - b + 0x8000) & 0xFFFF) - 0x8000) for a, b in zip(e, near)))
+                ang.append((f, tuple(_bams(a, b) for a, b in zip(best, near))))
+        if k in moved:rows[r]['pos'] = pos
+        if k in turned:rows[r]['quat' if quaternions else 'ang'] = ang
+        if k in sized:rows[r]['scl'] = scl
+    return dict(stock, rows=rows, frames=frames), sorted(changed), frames
+
+
+def check_scaled(payload, nodes, motion, target, frames):
+    """check() for the scaled form: the largest rotation, translation and scale errors."""
+    bases = cm.rest_frames(nodes);worst = [0.0, 0.0, 0.0]
+    for f in range(frames):
+        for k, (t, q, s) in enumerate(cm.scaled_locals(payload, nodes, motion, f, bases)):
+            tt, tq, ts = target(k, f)
+            if not _hidden(s) and not _hidden(ts):worst[0] = max(worst[0], _angle_between(q, tq))
+            worst[1] = max(worst[1], max(abs(a - b) for a, b in zip(t, tt)))
+            worst[2] = max(worst[2], _resized(s, ts))
+    return tuple(worst)
+
+
 def edit(payload, nodes, stock, joint_nodes, rest, tracks, duration, node_names=None):
     """(new motion or None when unchanged, changed node indices, frames). joint_nodes: body node index -> file node;
     rest: file node -> (translation, rotation) rest TRS (used where a joint has no channel)."""
     frames = max(1, int(round(duration * cm.FPS)) + 1) if duration > 0 else stock['frames']
+    if scaled_form(payload, nodes, stock, joint_nodes, tracks):
+        return edit_scaled(payload, nodes, stock, joint_nodes, rest, tracks, frames)
     resized = frames != stock['frames']
     def local(k, f):
         node = joint_nodes[k];tr = tracks.get(node, {});t = f / cm.FPS

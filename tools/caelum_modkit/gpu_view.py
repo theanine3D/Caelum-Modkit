@@ -34,6 +34,8 @@ def library():
             lib.mk_gpu_env.restype=C.c_int;lib.mk_gpu_env.argtypes=[C.c_void_p,C.c_void_p,C.c_void_p,C.c_int]
         if hasattr(lib,'mk_gpu_blends'):   # per-face game blend (a library built before 0.7.7 lacks it)
             lib.mk_gpu_blends.restype=C.c_int;lib.mk_gpu_blends.argtypes=[C.c_void_p,C.c_void_p,C.c_int]
+        if hasattr(lib,'mk_gpu_colours'):   # vertex colours (a library built before 1.1.4's rebuild of 2026-12-26 lacks it)
+            lib.mk_gpu_colours.restype=C.c_int;lib.mk_gpu_colours.argtypes=[C.c_void_p,C.c_void_p,C.c_int]
         _library=lib
     return _library
 
@@ -107,6 +109,10 @@ class GpuView:
         if blends and hasattr(self.lib,'mk_gpu_blends') and len(blends)==len(faces):
             codes=array('i',(b[0]*8+b[1] if b and len(b)==2 and all(0<=c<=7 for c in b) else -1 for b in blends))
             self.lib.mk_gpu_blends(self.handle,pointer(codes),len(codes))
+        # Vertex colours the game multiplies the texture by (model_export.preview_mesh face_colours: RGBA per corner).
+        colours=mesh.get('face_colours')
+        if colours and hasattr(self.lib,'mk_gpu_colours') and len(colours)==len(faces)*12:
+            self.lib.mk_gpu_colours(self.handle,pointer(colours),len(faces))
         if not self.lib.mk_gpu_mesh(self.handle,pointer(positions),len(vertices),pointer(indices),pointer(material),pointer(coords),len(faces)):
             raise RuntimeError('Cannot upload preview mesh')
 

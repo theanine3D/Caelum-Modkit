@@ -155,6 +155,7 @@ class PropsTab:
             how = {'own': 'its own texture member', 'loaded': 'opened by its loader', 'shared': 'shared list bound by its draw code'}[row['bank_kind']]
             fields.append(('Textures', f"{assets[bank]['name']} ({how})"))
             self.card_banks[model_id] = ([bank], True)
+            self.__dict__.setdefault('card_bank_motions', set()).add(model_id)   # and keeps its animation picker
         else:
             fields.append(('Textures', 'not worked out (several texture files load with this stage; the preview matches by name)'))
             self.card_banks.pop(model_id, None)

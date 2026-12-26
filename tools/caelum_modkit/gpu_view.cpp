@@ -23,14 +23,14 @@
 #define API extern "C" __attribute__((visibility("default")))
 #endif
 
-struct Vertex { float x,y,z,u,v,nx,ny,nz; };
+struct Vertex { float x,y,z,u,v,nx,ny,nz; unsigned char c[4]; };   // c: vertex colour, multiplied with the texture
 // wrap = S*3+T, GX codes 0 clamp 1 repeat 2 mirror; env: the game makes the UVs from the view-space normal (Ninja strip
 // flag 0x40; GXSetTexCoordGen NRM with translate(0.5,0.5) x scale(-0.5,-0.5) x the normal matrix: u = 0.5 - 0.5 nx,
 // v = 0.5 - 0.5 ny). Drawn with GL_NORMAL_MAP texgen (eye-space normal) and that texture matrix (GL 1.3 and up).
 // blend: how the game blends the face, GX source factor * 8 + destination factor (ninja_reader.stamped; GX codes 0 zero,
 // 1 one, 2 colour, 3 inverse colour, 4 source alpha, 5 inverse source alpha, 6 destination alpha, 7 inverse destination
 // alpha; as a source factor "colour" is the destination colour), or -1: blended only where the texture has partial alpha.
-struct Triangle { Vertex v[3]; int texture; int wrap; int env; int blend; };
+struct Triangle { Vertex v[3]; int texture; int wrap; int env; int blend; int faded; };
 #ifndef GL_NORMAL_MAP
 #define GL_NORMAL_MAP 0x8511
 #endif
@@ -57,6 +57,7 @@ struct View {
     float pan_x=0,pan_y=0;
     float target[3]={0,0,0},clip=0;   // camera centre (model space) and near clip in front of it (0 = whole model)
     float fov=0,distance=1;            // fov > 0: perspective (vertical field of view, radians), eye `distance`/zoom from the target
+    std::vector<unsigned char> colours;   // RGBA per triangle corner, for the next mk_gpu_mesh (mk_gpu_colours)
     std::vector<int> wraps;            // per triangle, for the next mk_gpu_mesh (mk_gpu_wraps)
     std::vector<int> env;              // per triangle, for the next mk_gpu_mesh (mk_gpu_env)
     std::vector<int> blends;           // per triangle, for the next mk_gpu_mesh (mk_gpu_blends)
@@ -292,6 +293,10 @@ API int mk_gpu_blends(void* h,const int* blends,int triangles){
     for(int& b:v->blends)if(b<0 || b>63)b=-1;
     return 1;
 }
+API int mk_gpu_colours(void* h,const unsigned char* colours,int triangles){
+    auto* v=static_cast<View*>(h);if(!v || triangles<0 || triangles>500000 || (triangles && !colours))return 0;
+    v->colours.assign(colours,colours+static_cast<size_t>(triangles)*12);return 1;
+}
 static const int kAlphaBlend=4*8+5;   // source alpha, inverse source alpha: the texture's own alpha decides (-1)
 static void apply_blend(int blend){
     // GX blend factors (GXSetBlendMode) as GL factors: the source "colour" is the destination colour, the destination
@@ -325,37 +330,45 @@ API int mk_gpu_mesh(void* h,const float* vertices,int count,const int* faces,con
     const bool wrapped=static_cast<int>(v->wraps.size())==triangles;
     const bool mapped=v->gl_version>=13 && static_cast<int>(v->env.size())==triangles;
     const bool blended=static_cast<int>(v->blends.size())==triangles;
+    const bool coloured=v->colours.size()==static_cast<size_t>(triangles)*12;
     v->triangles.reserve(triangles);
     for(int f=0;f<triangles;f++){
         Triangle t={};t.texture=textures[f];t.wrap=wrapped?v->wraps[f]:4;t.env=mapped && v->env[f];
         t.blend=blended?v->blends[f]:-1;
+        const bool grey=!coloured && v->textures.find(t.texture)==v->textures.end();
+        if(coloured && t.blend==kAlphaBlend){   // see-through by its vertex colours
+            for(int k=0;k<3;k++)if(v->colours[static_cast<size_t>(f)*12+k*4+3]<255)t.faded=1;
+        }
+        const bool opaque=t.blend<0;   // the game does not blend: the alpha of the colours has no effect
         if(t.blend==kAlphaBlend)t.blend=-1;
         for(int k=0;k<3;k++){
             int i=faces[f*3+k];if(i<0 || i>=count)return 0;
             const float* n=t.env?&v->normals[static_cast<size_t>(f)*9+k*3]:nullptr;
-            t.v[k]={vertices[i*3],vertices[i*3+1],vertices[i*3+2],uv[f*6+k*2],uv[f*6+k*2+1],n?n[0]:0,n?n[1]:0,n?n[2]:1};
+            t.v[k]={vertices[i*3],vertices[i*3+1],vertices[i*3+2],uv[f*6+k*2],uv[f*6+k*2+1],n?n[0]:0,n?n[1]:0,n?n[2]:1,{255,255,255,255}};
+            for(int c=0;c<4;c++)t.v[k].c[c]=coloured?v->colours[static_cast<size_t>(f)*12+k*4+c]:(grey && c<3)?148:255;
+            if(opaque)t.v[k].c[3]=255;
             const auto& p=t.v[k];
             if(!std::isfinite(p.x)||!std::isfinite(p.y)||!std::isfinite(p.z)||!std::isfinite(p.u)||!std::isfinite(p.v))return 0;
         }
         v->triangles.push_back(t);
     }
-    v->wraps.clear();v->env.clear();v->normals.clear();v->blends.clear();
+    v->wraps.clear();v->env.clear();v->normals.clear();v->blends.clear();v->colours.clear();
     std::map<std::pair<int,int>,std::vector<Triangle>> groups;   // key: texture, wrap + 9 * env
     for(const auto& t:v->triangles){
         // Blended faces: the game's own blend (additive glow, multiply...) or, for the standard alpha blend, a texture
         // with partial alpha; they draw after the opaque ones, back to front, without writing depth.
-        if(t.blend>=0 || v->alpha[t.texture])v->transparent.push_back(t);else groups[{t.texture,t.wrap+9*t.env}].push_back(t);
+        if(t.blend>=0 || t.faded || v->alpha[t.texture])v->transparent.push_back(t);else groups[{t.texture,t.wrap+9*t.env}].push_back(t);
     }
     v->opaque=glGenLists(1);if(!v->opaque)return 0;
     glNewList(v->opaque,GL_COMPILE);
     for(const auto& group:groups){
         const auto found=v->textures.find(group.first.first);
-        if(found==v->textures.end()){glDisable(GL_TEXTURE_2D);glColor3f(0.58f,0.58f,0.58f);}
-        else{glEnable(GL_TEXTURE_2D);glBindTexture(GL_TEXTURE_2D,found->second);apply_wrap(v,group.first.second%9);glColor3f(1,1,1);}
+        if(found==v->textures.end())glDisable(GL_TEXTURE_2D);
+        else{glEnable(GL_TEXTURE_2D);glBindTexture(GL_TEXTURE_2D,found->second);apply_wrap(v,group.first.second%9);}
         const bool env=group.first.second>=9 && found!=v->textures.end();
         if(env)env_begin();
         glBegin(GL_TRIANGLES);
-        for(const auto& t:group.second)for(const auto& p:t.v){glTexCoord2f(p.u,p.v);glNormal3f(p.nx,p.ny,p.nz);glVertex3f(p.x,p.y,p.z);}
+        for(const auto& t:group.second)for(const auto& p:t.v){glColor4ubv(p.c);glTexCoord2f(p.u,p.v);glNormal3f(p.nx,p.ny,p.nz);glVertex3f(p.x,p.y,p.z);}
         glEnd();
         if(env)env_end();
     }
@@ -400,15 +413,15 @@ API int mk_gpu_draw(void* h,int width,int height,float yaw,float pitch,float zoo
         const float sy=std::sin(yaw),cy=std::cos(yaw),sp=std::sin(pitch),cp=std::cos(pitch);
         auto depth=[&](const Triangle& t){float z=0;for(const auto& p:t.v)z+=p.y*sp+(p.z*cy-p.x*sy)*cp;return z;};
         std::sort(v->transparent.begin(),v->transparent.end(),[&](const Triangle& a,const Triangle& b){return depth(a)<depth(b);});
-        glEnable(GL_BLEND);glDepthMask(GL_FALSE);glEnable(GL_TEXTURE_2D);glColor3f(1,1,1);
+        glEnable(GL_BLEND);glDepthMask(GL_FALSE);glEnable(GL_TEXTURE_2D);
         for(const auto& t:v->transparent){
             const auto found=v->textures.find(t.texture);
-            if(found==v->textures.end()){glDisable(GL_TEXTURE_2D);glColor3f(0.58f,0.58f,0.58f);}
-            else{glEnable(GL_TEXTURE_2D);glBindTexture(GL_TEXTURE_2D,found->second);apply_wrap(v,t.wrap);glColor3f(1,1,1);}
+            if(found==v->textures.end())glDisable(GL_TEXTURE_2D);
+            else{glEnable(GL_TEXTURE_2D);glBindTexture(GL_TEXTURE_2D,found->second);apply_wrap(v,t.wrap);}
             apply_blend(t.blend);
             if(t.env)env_begin();
             glBegin(GL_TRIANGLES);
-            for(const auto& p:t.v){glTexCoord2f(p.u,p.v);glNormal3f(p.nx,p.ny,p.nz);glVertex3f(p.x,p.y,p.z);}glEnd();
+            for(const auto& p:t.v){glColor4ubv(p.c);glTexCoord2f(p.u,p.v);glNormal3f(p.nx,p.ny,p.nz);glVertex3f(p.x,p.y,p.z);}glEnd();
             if(t.env)env_end();
         }
         apply_blend(-1);glDepthMask(GL_TRUE);glDisable(GL_BLEND);

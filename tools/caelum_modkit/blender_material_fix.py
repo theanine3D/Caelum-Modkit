@@ -357,7 +357,12 @@ def fix_material(material):
         colour, alpha = animate(material, tree, texture, colour, alpha)
     if render.get("vertex_colors"):
         attribute = node("ShaderNodeVertexColor", (-700, -150))   # the mesh's active colour attribute (COLOR_0)
-        colour = multiply(colour, attribute.outputs["Color"], (-400, 150)) if colour else attribute.outputs["Color"]
+        # The game multiplies the stored colours as they are; Blender reads them as linear light, which looks washed out
+        # (the lobby pumpkin: yellow instead of orange). Gamma 2.2 gives the game's result.
+        gamma = node("ShaderNodeGamma", (-550, -150))
+        gamma.inputs["Gamma"].default_value = 2.2
+        links.new(attribute.outputs["Color"], gamma.inputs["Color"])
+        colour = multiply(colour, gamma.outputs["Color"], (-400, 150)) if colour else gamma.outputs["Color"]
         alpha = times(alpha, attribute.outputs["Alpha"], (-400, -100)) if alpha else attribute.outputs["Alpha"]
     material_colour = render.get("colour")
     if material_colour:

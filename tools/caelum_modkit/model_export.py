@@ -6,6 +6,7 @@ Texture N of the model's texture list is image N of the paired GVM. export() wri
 the unit every GLB import of the Modkit reads (replacement_asset.read_glb, scene_roundtrip.in_metres), so an exported
 model comes back at its own size through Replace Prop / Item Model.
 """
+from array import array
 import io
 import json
 import math
@@ -746,11 +747,13 @@ def export(data, name, banks=(), positional=False, orient=False):
 def preview_mesh(groups, textures):
     """The 3D viewport's mesh: shared vertices, faces, and per face its texture index and three UVs."""
     vertices, faces, face_textures, uvs, face_wraps, face_env, normals, face_blend = [], [], [], [], [], [], [], []
+    colours, coloured = array("B"), False
     for texture, group in groups.by_texture.items():
         base = len(vertices)
         vertices.extend(v[0] for v in group["vertices"])
         bound = texture if texture in textures else None
-        env_list, blend_list = group.get("env", []), group.get("blend", [])
+        env_list, blend_list, looks = group.get("env", []), group.get("blend", []), group.get("looks", [])
+        plain = bytes((255, 255, 255, 255) if bound is not None else (148, 148, 148, 255)) * 3   # grey: no texture
         for i in range(0, len(group["indices"]), 3):
             corner = group["indices"][i:i+3]
             faces.append(tuple(base + c for c in corner))
@@ -760,10 +763,21 @@ def preview_mesh(groups, textures):
             env = bool(i // 3 < len(env_list) and env_list[i // 3])
             face_env.append(env)
             face_blend.append(blend_list[i // 3] if i // 3 < len(blend_list) else None)
+            # The vertex colours, where the game multiplies the texture by them (the orange of the lobby pumpkin's grey
+            # skin). Not where it takes the material colour: hair models store one the game replaces.
+            look = looks[i // 3] if i // 3 < len(looks) else None
+            tint = [group["vertices"][c][3] for c in corner] if look is None or look[2] else (None,)
+            if None in tint:
+                colours.frombytes(plain)
+            else:
+                coloured = True
+                for c in tint:colours.extend(c)
             # environment-mapped faces: the corner normals, so the viewport makes their UVs from the view
             normals.append(tuple(tuple(group["vertices"][c][1] or (0.0, 0.0, 1.0)) for c in corner) if env else None)
     mesh = {"vertices": vertices, "faces": faces, "face_textures": face_textures, "uvs": uvs, "textures": textures, "cull": groups.cull,
             "face_wraps": face_wraps}
+    if coloured:
+        mesh["face_colours"] = colours   # RGBA bytes of each face's three corners
     if any(face_env):
         mesh["face_env"], mesh["normals"] = face_env, normals
     if any(face_blend):

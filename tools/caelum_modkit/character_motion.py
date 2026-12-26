@@ -300,6 +300,84 @@ def rigid_locals(payload, nodes, motion, frame):
     return out
 
 
+SCALE_TOLERANCE = 1e-4   # a scale key this close to its node's own scale does not scale it
+
+
+def scales(payload, nodes, motion):
+    """True when the motion scales a node away from the scale it has at rest (its scale keys, not only their presence:
+    many motions carry scale keys of 1) and joints can show it (scaled_locals: no part needs a shear)."""
+    row = 0
+    for node in nodes:
+        if node['flags'] & 0x40:continue
+        if row >= len(motion['rows']):return False
+        keys = motion['rows'][row].get('scl');row += 1
+        if keys:
+            own = node_values(payload, node)[2]
+            if any(abs(a - b) > SCALE_TOLERANCE for _, value in keys for a, b in zip(value, own)):break
+    else:
+        return False
+    bases = rest_frames(nodes)
+    if all(abs(a[i][j] - (i == j)) < SCALE_TOLERANCE for a, _ in bases for i in range(3) for j in range(3)):
+        return True   # every part has scale 1 at rest: exact
+    shear = []
+    for frame in range(max(1, motion['frames'])):
+        scaled_locals(payload, nodes, motion, frame, bases, shear)
+    return max(shear) < 1e-2
+
+
+def _inverse3(m):
+    from .character_gltf import invert
+    return [r[:3] for r in invert([list(r) + [0.0] for r in m] + [[0.0, 0.0, 0.0, 1.0]])[:3]]
+
+
+def rest_frames(nodes):
+    """Per node (A, inverse of A), A = rigid(W0) * W0^-1 with W0 its world matrix at rest (3x3): the export writes its
+    joints without the rest scale (character_gltf.rigid), so the joint that draws the native pose W is A * W. The
+    identity for a node drawn at scale 1, which is nearly all of them."""
+    out = []
+    for node in nodes:
+        world = [list(r[:3]) for r in node['world_matrix'][:3]]
+        try:
+            a = _m3(_orthonormal(world), _inverse3(world))
+        except FormatError:   # a part with no size at rest: nothing of it is in the mesh
+            a = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+        out.append((a, _inverse3(a)))
+    return out
+
+
+def scaled_locals(payload, nodes, motion, frame, frames=None, shear=None):
+    """Per node (translation, rotation quaternion, scale) of a motion that scales nodes (scales()): the joint's local
+    transform in glTF terms, where a parent's scale carries on to its children as in the game (scale, rotate, translate,
+    times the parent: Nj_Motion_NodeTransform). With J = A W (rest_frames), local = A (S R) Aparent^-1. Exact when the
+    rest scales are 1. A part that is stretched at rest and turns inside a stretched parent (the Morfos' arm, the R boss)
+    would need a shear, which a joint cannot hold: scales() leaves those motions out."""
+    frames = rest_frames(nodes) if frames is None else frames
+    identity = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+    out, row = [], 0
+    for k, node in enumerate(nodes):
+        pos, ang, scale = node_values(payload, node)
+        if not node['flags'] & 0x40:
+            r = motion['rows'][row];row += 1
+            pos, rot, scale = row_values(payload, node, r, motion, frame)
+        else:
+            rot = _rot3(*ang, node['flags'] & 0x20)
+        a = frames[k][0];up = frames[node['parent']][1] if node['parent'] is not None else identity
+        local = _m3(_m3(a, [[scale[i] * rot[i][j] for j in range(3)] for i in range(3)]), up)
+        place = tuple(pos[0] * up[0][j] + pos[1] * up[1][j] + pos[2] * up[2][j] for j in range(3))
+        size = [math.sqrt(sum(c * c for c in v)) for v in local]
+        if min(size) < 1e-9:   # scaled to nothing (motions hide parts that way): the rotation without the scale
+            turn = _orthonormal(_m3(_m3(a, rot), up))
+        else:
+            own = node_values(payload, node)[2]
+            sign = [-1.0 if scale[i] * own[i] < 0 else 1.0 for i in range(3)]
+            size = [s * g for s, g in zip(size, sign)]
+            turn = _orthonormal([[c * g for c in v] for v, g in zip(local, sign)])
+        if shear is not None:
+            shear.append(max(abs(size[i] * turn[i][j] - local[i][j]) for i in range(3) for j in range(3)))
+        out.append((place, quaternion_of([v + [0.0] for v in turn] + [[0, 0, 0, 1]]), tuple(size)))
+    return out
+
+
 def _angle_stride(body, lists, frames):
     """8 or 16: which of the two ported angle interpolators the motion's angle keys are laid out for.
 

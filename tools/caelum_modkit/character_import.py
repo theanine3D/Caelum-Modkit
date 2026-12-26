@@ -350,7 +350,11 @@ def motion_edits(report, entry, assembly, gltf, accessor, kind="npc"):
             node = joint_nodes[k];tr = tracks.get(node, {});t = f / cm.FPS
             return (mi.sampler_value(*tr["translation"], "translation", t) if "translation" in tr else rest[node][0],
                     mi.sampler_value(*tr["rotation"], "rotation", t) if "rotation" in tr else rest[node][1])
-        worst_r, worst_t = mi.check(body["payload"], body["nodes"], motion, target, frames)
+        if mi.scaled_form(body["payload"], body["nodes"], stock, joint_nodes, tracks):   # a motion that scales parts
+            worst_r, worst_t, worst_s = mi.check_scaled(body["payload"], body["nodes"], motion, mi.target_of(joint_nodes, rest, tracks), frames)
+            worst_t = max(worst_t, worst_s)
+        else:
+            worst_r, worst_t = mi.check(body["payload"], body["nodes"], motion, target, frames)
         if worst_r > 0.01 or worst_t > 0.01:
             refusals.append(f'animation "{name}": the game\'s motion cannot reproduce it closely enough '
                             f'({worst_r:.4f} rad, {worst_t:.4f} units off); keep bone lengths, animate rotations')

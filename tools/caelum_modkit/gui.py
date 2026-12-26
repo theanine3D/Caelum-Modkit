@@ -473,17 +473,20 @@ class Modkit(GltfExports, PropsTab, CardsTab, AudioTab):
         from . import uistate as _ui
         _ui.tooltip(self.bml_prev, "Previous model in this BML file");_ui.tooltip(self.bml_next, "Next model in this BML file")
         self.bml_preview = (None, 0)   # (BML asset id, model index) of the last BML preview
-        # Animation picker (lower left of the 3D preview): the reference pose, then each motion that fits the shown
+        # Animation picker (bottom centre of the 3D preview): the reference pose, then each motion that fits the shown
         # model (model_motions.motions_for), stepped with ◀ ▶; ⏸ pauses on a frame (then ◀ ▶ under it step frames),
         # the clipboard button copies the motion's name (for the pets list of the Teaserv pets package).
         self.anim_bar = ttk.Frame(self.view_host, padding=(4, 2))
-        self.anim_prev = ttk.Button(self.anim_bar, text="◀", width=3, command=lambda: self.anim_step(-1))
+        self.anim_prev = ttk.Button(self.anim_bar, text="◀", width=2, command=lambda: self.anim_step(-1))
         self.anim_label = ttk.Label(self.anim_bar, text="", anchor="w")
-        self.anim_next = ttk.Button(self.anim_bar, text="▶", width=3, command=lambda: self.anim_step(1))
-        self.anim_pause = ttk.Button(self.anim_bar, text="⏸", width=3, command=self.anim_toggle)
-        self.anim_copy = ttk.Button(self.anim_bar, text="⧉", width=3, command=self.anim_copy_name)
-        self.anim_prev.pack(side="left");self.anim_label.pack(side="left", padx=6);self.anim_next.pack(side="left")
-        self.anim_pause.pack(side="left", padx=(6, 0));self.anim_copy.pack(side="left", padx=(6, 0))
+        self.anim_next = ttk.Button(self.anim_bar, text="▶", width=2, command=lambda: self.anim_step(1))
+        self.anim_pause = ttk.Button(self.anim_bar, text="⏸", width=2, command=self.anim_toggle)
+        self.anim_copy = ttk.Button(self.anim_bar, text="⧉", width=2, command=self.anim_copy_name)
+        # (the label last: in a preview narrower than the bar the motion's name is cut short, not the buttons)
+        self.anim_prev.pack(side="left");self.anim_copy.pack(side="right", padx=(6, 0))
+        self.anim_pause.pack(side="right", padx=(6, 0));self.anim_next.pack(side="right")
+        self.anim_label.pack(side="left", padx=6)
+        self.view_host.bind("<Configure>", lambda _: self.place_anim_bar() if self.anim_bar.winfo_manager() else None, add="+")
         _ui.tooltip(self.anim_prev, "Previous motion (or the reference pose); while paused: previous frame")
         _ui.tooltip(self.anim_next, "Next motion; while paused: next frame")
         _ui.tooltip(self.anim_pause, "Pause or play the motion")
@@ -4895,7 +4898,7 @@ class Modkit(GltfExports, PropsTab, CardsTab, AudioTab):
 
     def show_anim_bar(self, asset, motions, choice):
         self.anim_shown = (asset["id"], motions, choice)
-        # One short line (the axis widget stays visible to its left): the reference pose or "Motion x of y: name".
+        # One short line: the reference pose or "Motion x of y: name".
         if choice == 0:
             self.anim_text = "Reference pose"
         else:
@@ -4904,8 +4907,17 @@ class Modkit(GltfExports, PropsTab, CardsTab, AudioTab):
         self.anim_pause.configure(text="▶" if self.orbit.anim_paused_at is not None else "⏸")
         for button in (self.anim_pause, self.anim_copy):
             button.state(["!disabled"] if choice else ["disabled"])
-        self.anim_bar.place(relx=0, rely=1, x=100, y=-6, anchor="sw");self.anim_bar.lift()   # right of the axis widget
+        self.place_anim_bar();self.anim_bar.lift()
         self.orbit.hide_stats = True   # the bar covers the vertex / triangle / texture count
+
+    def place_anim_bar(self):
+        """The animation picker at the bottom centre of the 3D preview (below the axis widget), at most as wide as it."""
+        self.anim_bar.update_idletasks()
+        room = self.view_host.winfo_width()
+        if 1 < room < self.anim_bar.winfo_reqwidth():
+            self.anim_bar.place(relx=0, rely=1, y=-6, anchor="sw", relwidth=1)
+        else:
+            self.anim_bar.place(relx=0.5, rely=1, y=-6, anchor="s", relwidth="")
 
     def anim_step(self, delta):
         model_id, motions, choice = self.anim_shown

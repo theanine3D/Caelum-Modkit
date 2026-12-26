@@ -235,7 +235,7 @@ def frame_count(report, motion_id, data=None):
     return cm.decode_nmdm(data if data is not None else resolve(report, motion_id))["frames"]
 
 
-def animated_mesh(model_data, banks, positional, motion_data, orient=False, max_samples=120):
+def animated_mesh(model_data, banks, positional, motion_data, orient=False, max_samples=None):
     """The preview mesh at frame 0 of the motion, with every sampled frame's vertices in mesh["animation"]
     ({'frames': [array('f') x, y, z per vertex], 'motion_frames', 'step'}; OrbitView plays it). Faces, UVs and textures
     are frame 0's: a node motion moves vertices, it does not change which faces exist."""
@@ -245,10 +245,14 @@ def animated_mesh(model_data, banks, positional, motion_data, orient=False, max_
     payload = prop_rig.model_payload(model_data)
     motion = motion_data if isinstance(motion_data, dict) else cm.decode_nmdm(motion_data)   # (a decoded player motion)
     frames = max(1, motion["frames"])
-    step = max(1, -(-frames // max_samples))
     first = prop_rig.rest_groups(payload, orient=orient, motion=motion, frame=0)
     groups, images, _ = model_export.textured(model_data, banks, positional, groups=first)
     mesh = model_export.preview_mesh(groups, images)
+    # small models get more samples: 300 for up to about 500 vertices, so a long motion (the 600 frames of the lobby
+    # pumpkin) does not play in jumps
+    if max_samples is None:
+        max_samples = max(120, min(300, 150000 // max(1, len(mesh["vertices"]))))
+    step = max(1, -(-frames // max_samples))
     samples = []
     for frame in range(0, frames, step):
         posed = mesh if frame == 0 else model_export.preview_mesh(

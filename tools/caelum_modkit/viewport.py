@@ -582,13 +582,27 @@ class OrbitView(tk.Canvas):
             return "multiply"
         return None
 
+    def tint(self, face):
+        """The face's vertex colour (mean of its corners, RGB), or None when it has none (white)."""
+        mesh = getattr(self, "source_mesh", None)
+        colours = mesh.get("face_colours") if isinstance(mesh, dict) else None
+        if not colours or len(colours) < face * 12 + 12:
+            return None
+        c = colours[face * 12:face * 12 + 12]
+        mean = tuple((c[k] + c[k + 4] + c[k + 8]) // 3 for k in range(3))
+        return None if mean == (255, 255, 255) else mean
+
+    @staticmethod
+    def tinted(colour, tint):
+        return tuple(colour) if tint is None else tuple(a * b // 255 for a, b in zip(colour, tint))
+
     def warp(self, base, screen, face):
         """Paste the face's texture onto base between its three screen points. False if it has no usable texture."""
         from PIL import Image, ImageChops, ImageDraw
         texture, uv = self.face_textures[face], self.uvs[face]
         if texture not in self.tiled or not uv or None in uv:
             return False
-        blend = self.blend_of(face)
+        blend, tint = self.blend_of(face), self.tint(face)
         wrap = tuple(self.face_wraps[face]) if face < len(self.face_wraps) and self.face_wraps[face] else (1, 1)
         tiled, tw, th = self.tiles(texture, wrap)
         u0, v0 = math.floor(min(c[0] for c in uv)), math.floor(min(c[1] for c in uv))
@@ -600,7 +614,7 @@ class OrbitView(tk.Canvas):
         if max(x for x, _ in src) > tiled.width or max(y for _, y in src) > tiled.height:
             # Repeats more often than the tiled copy holds (long walls, floors): the texture's average colour.
             if blend is None:
-                ImageDraw.Draw(base).polygon(screen, fill=self.average[texture])
+                ImageDraw.Draw(base).polygon(screen, fill=self.tinted(self.average[texture], tint))
             return True
         x0, y0 = max(int(min(x for x, _ in screen)), 0), max(int(min(y for _, y in screen)), 0)
         x1 = min(int(math.ceil(max(x for x, _ in screen))) + 1, base.width)
@@ -612,7 +626,7 @@ class OrbitView(tk.Canvas):
             r, g, b, a = tiled.getpixel((min(int(sum(x for x, _ in src) / 3), tiled.width - 1),
                                          min(int(sum(y for _, y in src) / 3), tiled.height - 1)))
             if a >= 128 and blend is None:
-                ImageDraw.Draw(base).polygon(screen, fill=(r, g, b))
+                ImageDraw.Draw(base).polygon(screen, fill=self.tinted((r, g, b), tint))
             return True
         (ax, ay), (bx, by), (cx, cy) = [(x - x0, y - y0) for x, y in screen]
         det = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
@@ -627,6 +641,8 @@ class OrbitView(tk.Canvas):
             coeffs += [a, b, s0 - a * ax - b * ay]
         size = (x1 - x0, y1 - y0)
         patch = tiled.transform(size, Image.AFFINE, coeffs, resample=Image.BILINEAR)
+        if tint is not None:   # texture x vertex colour, as the game draws it (one colour per face here)
+            patch = ImageChops.multiply(patch, Image.new("RGBA", size, tint + (255,)))
         mask = Image.new("L", size, 0)
         ImageDraw.Draw(mask).polygon([(ax, ay), (bx, by), (cx, cy)], fill=255)
         if blend is not None:
@@ -673,6 +689,8 @@ class OrbitView(tk.Canvas):
                 depth = sum(points[i][2] for i in self.faces[f]) / 3
                 grey = int(max(80, min(190, 135 + depth * 65)))
                 colour = (grey, grey, grey)
+            else:
+                colour = self.tinted(colour, self.tint(f))
             draw.polygon(corners, fill=colour)
         return base
 

@@ -456,8 +456,10 @@ def export(assembly, report, table=None, origins=None, shapes=None, shape_weight
         animated = "body" if "body" in assembly["parts"] else "model"   # a named character's body / a field NPC's model
         body = assembly["parts"][animated]
         body_joints = [index_of[(animated, node["index"])] for node in body["nodes"]]
+        scaled_joints = set()   # joints some motion scales: every other animation puts them back to scale 1
         def channels_for(name, samples, extras):
-            """samples: per frame [per body joint (t, r)]; one animation with the channels that differ from rest."""
+            """samples: per frame [per body joint (t, r) or (t, r, s)]; one animation with the channels that differ from
+            rest."""
             times = [f / cm.FPS for f in range(len(samples))]
             time_accessor = accessor(times, "SCALAR", 5126, "<f", target=None)
             accessors[time_accessor]["min"], accessors[time_accessor]["max"] = [min(times)], [max(times)]
@@ -470,11 +472,37 @@ def export(assembly, report, table=None, origins=None, shapes=None, shape_weight
                     samplers.append({"input": time_accessor, "interpolation": "LINEAR",
                                      "output": accessor([tuple(float(c) for c in v) for v in values], kind, 5126, fmt, target=None)})
                     channels.append({"sampler": len(samplers) - 1, "target": {"node": joint, "path": path}})
+                if k in scaled_joints:
+                    values = [frame[k][2] for frame in samples] if len(samples[0][k]) > 2 else [(1.0, 1.0, 1.0)]
+                    if all(max(abs(c - 1.0) for c in v) < 1e-6 for v in values):
+                        values = [(1.0, 1.0, 1.0)]
+                    when = time_accessor
+                    if len(values) != len(samples):   # one key: scale 1 throughout
+                        when = accessor([0.0], "SCALAR", 5126, "<f", target=None)
+                        accessors[when]["min"], accessors[when]["max"] = [0.0], [0.0]
+                    samplers.append({"input": when, "interpolation": "LINEAR",
+                                     "output": accessor([tuple(float(c) for c in v) for v in values], "VEC3", 5126, "<3f", target=None)})
+                    channels.append({"sampler": len(samplers) - 1, "target": {"node": joint, "path": "scale"}})
             animations.append({"name": name, "samplers": samplers, "channels": channels, "extras": extras})
+        # Motions that scale parts are written with scale channels and the game's own local transforms (scaled_locals);
+        # all others as before, rigid (rigid_locals).
+        scaled_samples, frames_at_rest = {}, None
+        for at, item in enumerate(motions):
+            motion = item["motion"]
+            if cm.scales(body["payload"], body["nodes"], motion):
+                frames_at_rest = frames_at_rest or cm.rest_frames(body["nodes"])
+                scaled_samples[at] = [[(tuple(c * unit for c in t), q, s) for t, q, s in
+                                       cm.scaled_locals(body["payload"], body["nodes"], motion, frame, frames_at_rest)]
+                                      for frame in range(max(1, motion["frames"]))]
+                scaled_joints |= {k for frame in scaled_samples[at] for k, v in enumerate(frame)
+                                  if max(abs(c - 1.0) for c in v[2]) > 1e-6}
         animations_rest = [[rest_trs[j] for j in body_joints]]
         channels_for("Rest pose", animations_rest, {"caelum_motion": None})
-        for item in motions:
+        for at, item in enumerate(motions):
             motion = item["motion"];samples = []
+            if at in scaled_samples:
+                channels_for(item["name"], scaled_samples[at], {"caelum_motion": item.get("source"), "caelum_scale": True})
+                continue
             for frame in range(max(1, motion["frames"])):
                 # each body joint's rigid local (as the rest joints above), from the game's node transform
                 samples.append([(tuple(c * unit for c in t), q) for t, q in cm.rigid_locals(body["payload"], body["nodes"], motion, frame)])
