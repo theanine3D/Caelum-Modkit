@@ -368,7 +368,10 @@ def fix_material(material):
     if material_colour:
         rgb = node("ShaderNodeRGB", (-700, -400))
         rgb.outputs[0].default_value = (*material_colour[:3], 1.0)
-        colour = multiply(colour, rgb.outputs[0], (-200, 150)) if colour else rgb.outputs[0]
+        gamma = node("ShaderNodeGamma", (-550, -400))   # as for the vertex colours above (Ash's brown hair came out pale)
+        gamma.inputs["Gamma"].default_value = 2.2
+        links.new(rgb.outputs[0], gamma.inputs["Color"])
+        colour = multiply(colour, gamma.outputs["Color"], (-200, 150)) if colour else gamma.outputs["Color"]
         alpha = times(alpha, float(material_colour[3]), (-200, -100)) if alpha else None
         if alpha is None and material_colour[3] < 1.0:
             value = node("ShaderNodeValue", (-400, -400));value.outputs[0].default_value = float(material_colour[3])
